@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-0/03-scaffold
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-0/04-rules-bot-harness
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** none
 **Completed phases:** none
 
@@ -28,13 +28,22 @@ Rules: CLAUDE.md → "Session order".
 | --- | --- | --- |
 | [01-toolchain](steps/phase-0/01-toolchain.md) | done | 74a43a6 |
 | [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | f1d5206 |
-| [03-scaffold](steps/phase-0/03-scaffold.md) | pending | |
+| [03-scaffold](steps/phase-0/03-scaffold.md) | done | HASH |
 | [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | pending | |
 | [05-gates-v0](steps/phase-0/05-gates-v0.md) | pending | |
 | [06-web-demo](steps/phase-0/06-web-demo.md) | pending | |
 | [07-phase-1-plan](steps/phase-0/07-phase-1-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 03-scaffold — done (HASH)
+- Has: tools/newgame.py (`create(id, title, template, theme, root)`), tools/scaffold/ (base files),
+  templates/blank/ (rules.gd: `new(seed)`, `legal_actions()`, `apply(a)`, `is_won()`), kit/VERSION,
+  tools/kit_sync.py (`sync(game_dir)` → change list)
+- Next step uses: rules API above; run tests via `godot.run(["--script", <abs tests/x.gd>], project)`
+- Run: python3 tools/newgame.py <id> --title T --template blank (no game committed yet)
+- Decision: D-019 project layout; runtime script errors exit 0 → gates must check `error_lines`
+- Open/issue: export presets parse (Web/Android) but are untested until templates (step 06)
 
 ### 02-manifest-registry — done (f1d5206)
 - Has: tools/manifest.py (`load(path)`, `validate(data, path, folder_id)`, `ManifestError.errors`,
@@ -53,13 +62,6 @@ Rules: CLAUDE.md → "Session order".
 - Run: tools/setup_godot.sh && python3 -m unittest discover -s tools -q
 - Decision: D-017 Godot 4.8-stable pinned (D-015); upgrade only as an explicit step
 - Open/issue: `--templates` path written but not exercised (out of scope until web export)
-
-### bootstrap — done
-- Has: CLAUDE.md, docs/ (PROJECT, DECISIONS, SCHEDULED, steps/phase-0), tools/progress.py
-  (+ test), .github/workflows/ci.yml, empty games/, ideas/, kit/, templates/
-- Next step uses: tools/ for new Python tools; CI job "tools" to extend
-- Run: python3 tools/progress.py
-- Open/issue: Godot is not installed yet; version is pinned in step 01
 
 ## Tried and dropped
 

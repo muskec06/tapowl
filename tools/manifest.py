@@ -33,7 +33,7 @@ from pathlib import Path
 SCHEMA = 1
 STAGES = ("brief", "greybox", "content", "polish", "verified", "demo", "release")
 STATES = ("active", "partial", "paused")
-TEMPLATES = ("sort", "block", "merge")
+TEMPLATES = ("blank", "sort", "block", "merge")  # blank: pipeline tests only
 GATES = ("launch", "rules", "solvable", "difficulty", "input", "onboarding",
          "readability", "i18n", "size", "monetization")
 GATE_RESULTS = ("pass", "fail")

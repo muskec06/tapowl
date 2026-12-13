@@ -44,5 +44,5 @@ jobs:
           key: godot-${{ hashFiles('tools/godot-version.json') }}
       - name: Setup Godot
         run: tools/setup_godot.sh
-      - name: Smoke test
-        run: python3 -m unittest discover -s tools -p test_godot.py -q
+      - name: Tool tests with Godot (smoke, scaffold headless)
+        run: python3 -m unittest discover -s tools -q
