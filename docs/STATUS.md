@@ -26,7 +26,7 @@ Rules: CLAUDE.md → "Session order".
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-toolchain](steps/phase-0/01-toolchain.md) | done | HASH |
+| [01-toolchain](steps/phase-0/01-toolchain.md) | done | 74a43a6 |
 | [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | pending | |
 | [03-scaffold](steps/phase-0/03-scaffold.md) | pending | |
 | [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | pending | |
@@ -36,7 +36,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 01-toolchain — done (HASH)
+### 01-toolchain — done (74a43a6)
 - Has: tools/godot-version.json (pin 4.8-stable + sha512), tools/setup_godot.sh
   (`--templates` installs export templates; cache `$TAPOWL_CACHE`, default ~/.cache/tapowl),
   tools/godot.py (`run(args, project, timeout, log)`, `binary_path()`, `error_lines()`)
