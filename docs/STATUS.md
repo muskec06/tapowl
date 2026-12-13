@@ -28,7 +28,7 @@ Rules: CLAUDE.md → "Session order".
 | --- | --- | --- |
 | [01-toolchain](steps/phase-0/01-toolchain.md) | done | 74a43a6 |
 | [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | f1d5206 |
-| [03-scaffold](steps/phase-0/03-scaffold.md) | done | HASH |
+| [03-scaffold](steps/phase-0/03-scaffold.md) | done | e25b864 |
 | [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | pending | |
 | [05-gates-v0](steps/phase-0/05-gates-v0.md) | pending | |
 | [06-web-demo](steps/phase-0/06-web-demo.md) | pending | |
@@ -36,7 +36,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 03-scaffold — done (HASH)
+### 03-scaffold — done (e25b864)
 - Has: tools/newgame.py (`create(id, title, template, theme, root)`), tools/scaffold/ (base files),
   templates/blank/ (rules.gd: `new(seed)`, `legal_actions()`, `apply(a)`, `is_won()`), kit/VERSION,
   tools/kit_sync.py (`sync(game_dir)` → change list)
