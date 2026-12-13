@@ -11,7 +11,7 @@ any game's rules and report one JSON line. No game is in the repo yet (by design
 | 01-toolchain | Godot 4.8-stable pinned, headless wrapper, smoke test, CI job | 74a43a6 |
 | 02-manifest-registry | game.json v1 validator, REGISTRY.md, `next`, `changed` | ed504a9 |
 | 03-scaffold | newgame tool, blank template, kit vendoring and sync | 1f6324a |
-| 04-rules-bot-harness | rules contract, runner, 3 bots, playtest tool | see STATUS |
+| 04-rules-bot-harness | rules contract, runner, 3 bots, playtest tool | 9181467 |
 
 ## Numbers
 - Steps: 4/7

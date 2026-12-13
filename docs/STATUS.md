@@ -29,14 +29,14 @@ Rules: CLAUDE.md → "Session order".
 | [01-toolchain](steps/phase-0/01-toolchain.md) | done | 74a43a6 |
 | [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | f1d5206 |
 | [03-scaffold](steps/phase-0/03-scaffold.md) | done | e25b864 |
-| [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | done | HASH |
+| [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | done | 9181467 |
 | [05-gates-v0](steps/phase-0/05-gates-v0.md) | pending | |
 | [06-web-demo](steps/phase-0/06-web-demo.md) | pending | |
 | [07-phase-1-plan](steps/phase-0/07-phase-1-plan.md) | pending | |
 
 ## Latest handoff notes
 
-### 04-rules-bot-harness — done (HASH)
+### 04-rules-bot-harness — done (9181467)
 - Has: kit/bridge/runner.gd (prints `PLAYTEST {json}`), kit/bridge/bots.gd (random, idle, greedy),
   tools/playtest.py (`run(id, bot, episodes, seed, level, max_steps, root)` → dict),
   rules contract in kit/README.md, implemented by templates/blank/project/rules/rules.gd
