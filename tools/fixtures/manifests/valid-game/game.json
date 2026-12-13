@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "valid-game",
+  "title": "Valid Game",
+  "template": "sort",
+  "theme": "Spice jars on a market shelf",
+  "stage": "greybox",
+  "state": "active",
+  "created": "2026-12-01",
+  "updated": "2026-12-10",
+  "version": "0.1.0",
+  "kit_version": "0.1.0",
+  "locales": ["en", "tr"],
+  "viewport": {"width": 720, "height": 1280, "orientation": "portrait"},
+  "playtest": {"episodes": 50, "max_steps": 200, "seed": 1},
+  "monetization": {
+    "rewarded": ["hint", "undo", "extra_container"],
+    "interstitial": {"first_level": 5, "every_levels": 3},
+    "products": [
+      {"id": "remove_ads", "type": "non_consumable", "price_usd": 2.99},
+      {"id": "coins_small", "type": "consumable", "price_usd": 0.99}
+    ]
+  },
+  "gates": {"launch": "pass", "rules": "pass", "solvable": "fail"}
+}

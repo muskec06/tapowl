@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-0/02-manifest-registry
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-0/03-scaffold
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** none
 **Completed phases:** none
 
@@ -27,7 +27,7 @@ Rules: CLAUDE.md → "Session order".
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-toolchain](steps/phase-0/01-toolchain.md) | done | 74a43a6 |
-| [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | pending | |
+| [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | HASH |
 | [03-scaffold](steps/phase-0/03-scaffold.md) | pending | |
 | [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | pending | |
 | [05-gates-v0](steps/phase-0/05-gates-v0.md) | pending | |
@@ -35,6 +35,15 @@ Rules: CLAUDE.md → "Session order".
 | [07-phase-1-plan](steps/phase-0/07-phase-1-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 02-manifest-registry — done (HASH)
+- Has: tools/manifest.py (`load(path)`, `validate(data, path, folder_id)`, `ManifestError.errors`,
+  STAGES/TEMPLATES/GATES), tools/registry.py (`build`, `pick_next`, `changed_ids`),
+  fixture tools/fixtures/manifests/valid-game/game.json (copy it as the scaffold base)
+- Next step uses: game.json v1 fields per manifest.py docstring; `registry.py build` after scaffold
+- Run: python3 tools/registry.py next && python3 -m unittest discover -s tools -q
+- Decision: D-018 game.json v1 (state active|partial|paused; gates in manifest; `next` prints id,
+  `idea:<file>` or `none`)
 
 ### 01-toolchain — done (74a43a6)
 - Has: tools/godot-version.json (pin 4.8-stable + sha512), tools/setup_godot.sh
