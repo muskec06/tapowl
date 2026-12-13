@@ -30,13 +30,13 @@ Rules: CLAUDE.md → "Session order".
 | [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | f1d5206 |
 | [03-scaffold](steps/phase-0/03-scaffold.md) | done | e25b864 |
 | [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | done | 9181467 |
-| [05-gates-v0](steps/phase-0/05-gates-v0.md) | done | HASH |
+| [05-gates-v0](steps/phase-0/05-gates-v0.md) | done | 123666a |
 | [06-web-demo](steps/phase-0/06-web-demo.md) | pending | |
 | [07-phase-1-plan](steps/phase-0/07-phase-1-plan.md) | pending | |
 
 ## Latest handoff notes
 
-### 05-gates-v0 — done (HASH)
+### 05-gates-v0 — done (123666a)
 - Has: tools/verify.py (`verify(id, gates, root, record)`, `GATES`, `STAGE_GATES`), gates launch,
   rules, solvable, difficulty, i18n, size; templates/<name>/template.json manifest overrides;
   CI job "games" runs `verify.py <id> --stage` for `registry.py changed` ids
