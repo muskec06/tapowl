@@ -1,0 +1,32 @@
+# Scheduled tasks
+
+Prompts for the scheduled sessions. They are created in Phase 5; until then this file
+is the specification. Each run starts a fresh session with no memory, so each prompt
+is complete on its own.
+
+## advance (daily)
+
+> In muskec06/tapowl read CLAUDE.md, then do one game step: run
+> `python3 tools/registry.py next` to get the game id, read only that game's
+> game.json and STATUS.md, do the next step for its stage, run its gates, update its
+> STATUS.md, regenerate games/REGISTRY.md, commit and push to main. If no game is in
+> progress, start one from the oldest file in ideas/. Do one step only.
+
+Selection order (implemented by `tools/registry.py next`):
+1. a game marked "partial"
+2. the game at the latest stage that is not yet "demo"
+3. the oldest idea in ideas/
+
+## scout (weekly)
+
+> In muskec06/tapowl read CLAUDE.md and ideas/README.md, then add 3 to 5 new idea
+> files to ideas/ based on public market data (store charts, public reports). Each
+> idea names the core mechanic, an original theme, why it fits an existing or planned
+> template and one risk. Do not copy names, art or level designs of existing games and
+> do not write notes about specific competitor games. Commit and push to main.
+
+## Limits
+
+- One step per run. A run that cannot finish follows "Unfinished step" in CLAUDE.md.
+- A run never publishes to a store, changes the license, adds a paid service or
+  creates an account; it stops and leaves a note in the game's STATUS.md instead.

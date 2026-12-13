@@ -1,0 +1,25 @@
+# Godot
+.godot/
+export_presets.local.cfg
+android/build/
+
+# Build outputs (never committed, D-014)
+build/
+dist/
+*.apk
+*.aab
+*.pck
+*.wasm
+
+# Secrets (never committed, D-006)
+.env
+*.keystore
+*.jks
+
+# Python
+__pycache__/
+*.pyc
+
+# Logs and local caches
+*.log
+.cache/

@@ -1,0 +1,22 @@
+# Lasting decisions
+
+Every session reads this. One line each: `D-NNN | date | step | decision | reason`.
+A changed decision is not deleted; "→ changed by D-MMM" is appended.
+
+| No | Date | Step | Decision | Reason |
+| --- | --- | --- | --- | --- |
+| D-001 | 2026-12-13 | planning | Godot 4 + GDScript is the only engine; Compatibility renderer; no engine migration plan | Text project files and headless CLI suit agent work and CI; user wants to stay on Godot |
+| D-002 | 2026-12-13 | planning | Rules in pure GDScript under project/rules/, headless and deterministic per seed; scenes only render and forward input | Bots and gates can play without a display |
+| D-003 | 2026-12-13 | planning | One folder per game (games/<id>/) with game.json and its own STATUS.md; REGISTRY.md generated from manifests | Constant reading cost per session as the number of games grows |
+| D-004 | 2026-12-13 | planning | kit/ is vendored into each game at scaffold with a pinned version; a tool syncs updates | Godot addons must live inside the project; games stay reproducible |
+| D-005 | 2026-12-13 | planning | Tests run only in the session container or GitHub Actions; Android emulator only in Actions | No dependency on the user's devices; container has no KVM |
+| D-006 | 2026-12-13 | planning | Public repo; secrets only in GitHub Secrets or environment; no competitor notes in the repo | Free Actions minutes and Pages demos; avoid leaks |
+| D-007 | 2026-12-13 | planning | License AGPL-3.0-or-later, copyright Mustafa Keceli; game names, art and audio are not licensed; commercial licensing reserved. Provisional until the user confirms | Protect rights while public |
+| D-008 | 2026-12-13 | planning | Hybrid monetization: rewarded video first, capped interstitials at level end, remove-ads and consumable IAP; no banners by default; all behind kit interfaces with fake providers until Phase 6 | Standard for casual puzzle; keeps feel and testability |
+| D-009 | 2026-12-13 | planning | Art starts as Claude-authored SVG; generated or sourced art and audio come later through a provider interface (user-supplied API or MCP); every asset recorded in assets.json | Small repo, clear licensing, easy to upgrade |
+| D-010 | 2026-12-13 | planning | Any game may enter the repo; store release only for games that pass all gates and do well as a web demo, and only on the user's decision | Store policy on repetitive low-quality apps |
+| D-011 | 2026-12-13 | planning | First template is a sort puzzle; target cadence one new game per week and one advance step per day, adjustable to the usage limit | Simplest rule set; easiest for bots |
+| D-012 | 2026-12-13 | planning | Everything in the repository is English; chat with the user is Turkish; games ship EN and TR | User preference |
+| D-013 | 2026-12-13 | planning | CI tests only changed games plus the tools; full matrix runs nightly | Actions time stays flat as games are added |
+| D-014 | 2026-12-13 | planning | No build outputs committed; at most 5 MB committed per game | Avoid repo bloat seen in similar projects |
+| D-015 | 2026-12-13 | planning | Godot and plugin versions are pinned in the repo and upgraded only as an explicit step | Community plugins break across engine versions |
