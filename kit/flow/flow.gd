@@ -1,0 +1,97 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Flow (autoload): screen changes with a fade, history for back, pause overlay.
+# Screens are scenes the template provides at res://scenes/<name>.tscn:
+# menu, level, result (required) and pause (optional). A screen reads Flow.params
+# in its _ready().
+extends CanvasLayer
+
+signal screen_changed(screen: String)
+
+const SCREENS_DIR := "res://scenes/"
+
+var fade_time := 0.2
+var params := {}
+var current := ""
+var history: Array[String] = []
+var busy := false
+var _curtain := ColorRect.new()
+var _pause_layer: CanvasLayer
+
+
+func _ready() -> void:
+	layer = 100
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	_curtain.color = Color(0, 0, 0, 0)
+	_curtain.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_curtain)
+
+
+func screen_path(screen: String) -> String:
+	return SCREENS_DIR + screen + ".tscn"
+
+
+func has_screen(screen: String) -> bool:
+	return ResourceLoader.exists(screen_path(screen))
+
+
+## Fade out, change to the screen, fade in. Returns false if busy or missing.
+func goto(screen: String, screen_params := {}) -> bool:
+	if busy:
+		return false
+	if not has_screen(screen):
+		push_error("flow: no screen %s" % screen_path(screen))
+		return false
+	busy = true
+	params = screen_params
+	await _fade(1.0)
+	if get_tree().paused:
+		pause(false)
+	get_tree().change_scene_to_file(screen_path(screen))
+	await get_tree().process_frame
+	await get_tree().process_frame
+	current = screen
+	if history.is_empty() or history.back() != screen:
+		history.append(screen)
+	if OS.has_feature("editor"):
+		print("FLOW %s" % screen)  # headless gates check that screens are reached
+	await _fade(0.0)
+	busy = false
+	screen_changed.emit(screen)
+	return true
+
+
+## Go to the previous screen in history; false when there is none.
+func back() -> bool:
+	if history.size() < 2:
+		return false
+	history.pop_back()
+	var previous: String = history.pop_back()
+	return await goto(previous)
+
+
+func pause(on: bool) -> void:
+	get_tree().paused = on
+	if on and _pause_layer == null and has_screen("pause"):
+		_pause_layer = CanvasLayer.new()
+		_pause_layer.layer = 50
+		_pause_layer.process_mode = Node.PROCESS_MODE_ALWAYS
+		_pause_layer.add_child(load(screen_path("pause")).instantiate())
+		get_tree().root.add_child(_pause_layer)
+	elif not on and _pause_layer != null:
+		_pause_layer.queue_free()
+		_pause_layer = null
+
+
+func is_paused() -> bool:
+	return get_tree().paused
+
+
+func _fade(alpha: float) -> void:
+	_curtain.mouse_filter = Control.MOUSE_FILTER_STOP if alpha > 0 else Control.MOUSE_FILTER_IGNORE
+	if fade_time <= 0:
+		_curtain.color.a = alpha
+		return
+	var tween := create_tween()
+	tween.tween_property(_curtain, "color:a", alpha, fade_time)
+	await tween.finished

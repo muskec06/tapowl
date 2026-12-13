@@ -5,6 +5,7 @@ Usage: python3 tools/kit_sync.py <game-id>... | --all
 """
 
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -12,6 +13,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "kit"
 ADDON = Path("project") / "addons" / "tapowl_kit"
+KIT_PREFIX = "res://addons/tapowl_kit/"
+SECTION = re.compile(r"^\[([^\]]+)\]\s*$")
 
 
 def kit_version(kit=KIT):
@@ -25,8 +28,47 @@ def _files(folder):
             for p in sorted(folder.rglob("*")) if p.is_file()}
 
 
+def kit_autoloads(kit=KIT):
+    path = kit / "autoloads.json"
+    if not path.exists():
+        return []
+    return [(a["name"], a["path"]) for a in json.loads(path.read_text())["autoloads"]]
+
+
+def ensure_autoloads(project_file, autoloads):
+    """Make the [autoload] section list the kit autoloads first, in order.
+
+    Non-kit autoloads are kept after them; kit autoloads no longer listed are
+    dropped. Returns report lines ("autoload <name>") when the file changed.
+    """
+    text = Path(project_file).read_text()
+    lines = text.splitlines()
+    start = next((i for i, l in enumerate(lines) if l.strip() == "[autoload]"), None)
+    existing = []
+    if start is not None:
+        end = next((i for i in range(start + 1, len(lines)) if SECTION.match(lines[i])),
+                   len(lines))
+        existing = [l for l in lines[start + 1:end] if l.strip()]
+        del lines[start:end]
+    else:
+        start = len(lines)
+    wanted = [f'{name}="*{path}"' for name, path in autoloads]
+    names = {name for name, _ in autoloads}
+    others = [l for l in existing
+              if l.split("=", 1)[0] not in names and KIT_PREFIX not in l]
+    body = wanted + others
+    if body == existing:
+        return []
+    block = ["[autoload]", ""] + body + [""] if body else []
+    while start > 0 and not lines[start - 1].strip():
+        start -= 1
+    lines[start:start] = [""] + block if block else []
+    Path(project_file).write_text("\n".join(lines).rstrip("\n") + "\n")
+    return [f"autoload {name}" for name, _ in autoloads if f'{name}="*' not in "\n".join(existing)]
+
+
 def sync(game_dir, kit=KIT):
-    """Copy kit into the game; set kit_version in game.json if present.
+    """Copy kit into the game, register its autoloads, set kit_version in game.json.
 
     Returns a sorted list of "added|changed|removed <path>" lines.
     """
@@ -40,6 +82,10 @@ def sync(game_dir, kit=KIT):
         if dest.exists():
             shutil.rmtree(dest)
         shutil.copytree(kit, dest)
+    project_file = game_dir / "project" / "project.godot"
+    if project_file.exists():
+        changes = ensure_autoloads(project_file, kit_autoloads(kit))
+        report += changes or []
     manifest_path = game_dir / "game.json"
     if manifest_path.exists():
         data = json.loads(manifest_path.read_text())

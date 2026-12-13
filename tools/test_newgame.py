@@ -33,7 +33,7 @@ class ScaffoldTest(unittest.TestCase):
         self.assertEqual(data["kit_version"], kit_sync.kit_version())
         for rel in ("STATUS.md", "assets.json", "design", "store", "tests/test_rules.gd",
                     "project/project.godot", "project/export_presets.cfg",
-                    "project/rules/rules.gd", "project/scenes/main.tscn",
+                    "project/rules/rules.gd", "project/scenes/level.tscn",
                     "project/i18n/en.po", "project/i18n/tr.po",
                     "project/addons/tapowl_kit/VERSION"):
             self.assertTrue((self.game / rel).exists(), rel)
@@ -45,6 +45,8 @@ class ScaffoldTest(unittest.TestCase):
                 self.assertNotIn("{{", path.read_text(), path)
         project = (self.game / "project" / "project.godot").read_text()
         self.assertIn("config/name=\"My 'Test' Game\"", project)
+        self.assertIn('Flow="*res://addons/tapowl_kit/flow/flow.gd"', project)
+        self.assertIn('run/main_scene="res://addons/tapowl_kit/flow/boot.tscn"', project)
         self.assertIn('package/unique_name="com.tapowl.test_game"',
                       (self.game / "project" / "export_presets.cfg").read_text())
 
@@ -89,7 +91,9 @@ class ScaffoldTest(unittest.TestCase):
                                project=project, timeout=60)
         self.assertEqual(code, 0, text[-2000:])
         self.assertIn("RULES PASS", text)
-        code, text = godot.run(["--quit-after", "30"], project=project, timeout=60)
+        code, text = godot.run(["--fixed-fps", "60", "--quit-after", "120"], project=project,
+                               timeout=60)
+        self.assertIn("FLOW menu", text)
         self.assertEqual(code, 0, text[-2000:])
         self.assertEqual(godot.error_lines(text), [], text[-2000:])
 

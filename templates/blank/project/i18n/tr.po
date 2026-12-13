@@ -11,3 +11,18 @@ msgstr "Çözüldü!"
 
 msgid "LOST"
 msgstr "Fazla gittin!"
+
+msgid "PLAY"
+msgstr "Oyna"
+
+msgid "LEVEL"
+msgstr "Seviye"
+
+msgid "NEXT"
+msgstr "Sonraki"
+
+msgid "RETRY"
+msgstr "Tekrar"
+
+msgid "MENU"
+msgstr "Menü"

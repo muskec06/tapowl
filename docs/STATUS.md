@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-1/01-kit-flow-save
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-1/02-kit-ui-theme
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-13-phase-0-final.md
 **Completed phases:** 0 (table in docs/history/phase-0.md)
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md → "Session order".
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | pending | |
+| [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | done | HASH |
 | [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | pending | |
 | [03-kit-feel](steps/phase-1/03-kit-feel.md) | pending | |
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | pending | |
@@ -39,6 +39,14 @@ Rules: CLAUDE.md → "Session order".
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 01-kit-flow-save — done (HASH)
+- Has: kit/save/save.gd (Save), kit/flow/flow.gd (Flow), kit/flow/boot.tscn (main scene),
+  kit/autoloads.json + kit_sync `ensure_autoloads()`, kit/tests/ (run by tools/test_kit.py),
+  blank screens menu/level/result; kit 0.2.0
+- Next step uses: screens built in code under templates/blank/project/scenes/; theme goes in kit/ui
+- Run: python3 -m unittest discover -s tools -q (with TAPOWL_REQUIRE_GODOT=1 for kit tests)
+- Decision: D-023 kit autoloads via autoloads.json; launch gate = --fixed-fps 60, 120 frames
 
 ### 07-phase-1-plan — done (ca15779)
 - Has: docs/steps/phase-1/01..11 (kit flow/save, ui, feel, audio, i18n, monetization, sort
@@ -57,15 +65,6 @@ Rules: CLAUDE.md → "Session order".
 - Decision: D-022 web template by range request, sha512 pinned on first fetch
 - Open/issue: USER must set Settings → Pages → Source = "GitHub Actions"; until then the
   web workflow's deploy job fails (404)
-
-### 05-gates-v0 — done (123666a)
-- Has: tools/verify.py (`verify(id, gates, root, record)`, `GATES`, `STAGE_GATES`), gates launch,
-  rules, solvable, difficulty, i18n, size; templates/<name>/template.json manifest overrides;
-  CI job "games" runs `verify.py <id> --stage` for `registry.py changed` ids
-- Next step uses: `verify.py <id> --stage` before a web export; log in build/logs/verify-<id>.log
-- Run: python3 tools/verify.py <id> [--only launch,size | --stage] [--record]
-- Decision: D-021 cumulative stage→gates map; playtest.levels/difficulty in game.json
-- Open/issue: games job is a no-op until a game exists; nightly full matrix (D-013) not built yet
 
 ## Tried and dropped
 

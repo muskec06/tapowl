@@ -55,3 +55,12 @@
 - Next step uses: `playtest.run(...)` for the rules/solvable gates; `godot.error_lines` for launch
 - Run: python3 tools/playtest.py <id> --bot greedy --episodes 50
 - Decision: D-020 rules contract (instance script, dict state, timeout = no win)
+
+### 05-gates-v0 — done (123666a)
+- Has: tools/verify.py (`verify(id, gates, root, record)`, `GATES`, `STAGE_GATES`), gates launch,
+  rules, solvable, difficulty, i18n, size; templates/<name>/template.json manifest overrides;
+  CI job "games" runs `verify.py <id> --stage` for `registry.py changed` ids
+- Next step uses: `verify.py <id> --stage` before a web export; log in build/logs/verify-<id>.log
+- Run: python3 tools/verify.py <id> [--only launch,size | --stage] [--record]
+- Decision: D-021 cumulative stage→gates map; playtest.levels/difficulty in game.json
+- Open/issue: games job is a no-op until a game exists; nightly full matrix (D-013) not built yet

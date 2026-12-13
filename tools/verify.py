@@ -23,6 +23,8 @@ SIZE_LIMIT = 5 * 1024 * 1024  # D-014
 SKIP_DIRS = {".godot", "build", "dist", "__pycache__"}
 TR_CALL = re.compile(r"""\btr\(\s*"([^"]+)"\s*\)""")
 PO_ENTRY = re.compile(r'^msgid "(.*)"\s*\nmsgstr "(.*)"', re.M)
+LAUNCH_ARGS = ["--fixed-fps", "60", "--quit-after", "120"]  # 2 s of game time
+KIT_BOOT = 'run/main_scene="res://addons/tapowl_kit/flow/boot.tscn"'
 DEFAULT_DIFFICULTY = {"random_max_win": 0.3, "greedy_min_win": 0.9}
 
 # Gates required to leave each stage (cumulative). Brief also needs the reviewer
@@ -91,12 +93,18 @@ def _first_error(text):
 
 @_needs_godot
 def gate_launch(ctx):
-    """Main scene starts headless and runs 30 frames without errors."""
-    code, text = ctx.godot(["--quit-after", "30"])
+    """Main scene starts headless, reaches the first screen, runs 2 s without errors."""
+    code, text = ctx.godot(LAUNCH_ARGS)
     error = _first_error(text)
     if code != 0 or error:
         return False, error or f"exit {code}"
-    return True, "main scene ran 30 frames"
+    project = (ctx.project / "project.godot").read_text()
+    if KIT_BOOT in project:
+        screens = re.findall(r"^FLOW (\w+)", text, re.M)
+        if not screens:
+            return False, "no screen reached (kit flow printed no FLOW line)"
+        return True, f"reached {screens[0]}, ran 2 s"
+    return True, "main scene ran 2 s"
 
 
 @_needs_godot

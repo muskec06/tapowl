@@ -75,7 +75,7 @@ class PlainGatesTest(Base):
         self.assertIn("FAIL i18n gate-game tr: 1 missing (WON)", out)
 
     def test_i18n_fails_on_key_used_in_code(self):
-        self.edit("project/scenes/main.gd", 'tr("TITLE")', 'tr("HEADLINE")')
+        self.edit("project/scenes/menu.gd", 'tr("TITLE")', 'tr("HEADLINE")')
         self.assertIn("en: 1 missing (HEADLINE)", self.run_gates("i18n")[1])
 
     def test_size_fails_over_budget(self):
@@ -97,8 +97,8 @@ class GodotGatesTest(Base):
         self.assertEqual(set(results.values()), {"pass"}, out)
 
     def test_launch_fails_on_runtime_error(self):
-        self.edit("project/scenes/main.gd", "\t_refresh()\n\n\nfunc _on_action",
-                  "\t_refresh()\n\tlabel.no_such_call()\n\n\nfunc _on_action")
+        self.edit("project/scenes/menu.gd", "\tcenter.add_child(box)\n",
+                  "\tcenter.add_child(box)\n\tbox.no_such_call()\n")
         results, out = self.run_gates("launch")
         self.assertEqual(results["launch"], "fail", out)
         self.assertIn("no_such_call", out)

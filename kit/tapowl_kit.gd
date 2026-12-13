@@ -2,4 +2,4 @@
 # tapowl kit: shared addon vendored into each game (D-004). Modules arrive in Phase 1.
 extends RefCounted
 
-const VERSION := "0.1.0"
+const VERSION := "0.2.0"

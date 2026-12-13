@@ -4,7 +4,20 @@ Shared Godot addon used by every game: flow, save, ui, feel, audio, i18n, and th
 ads / iap / analytics / consent interfaces. It is vendored into a game at scaffold time
 (`project/addons/tapowl_kit/`) with a pinned version (D-004).
 
-Empty until Phase 1. Module list: docs/PROJECT.md section 6.
+Module list: docs/PROJECT.md section 6. Version in `kit/VERSION` (bump on every kit change;
+`tapowl_kit.gd` VERSION must match). Autoloads are listed in `kit/autoloads.json` and written
+into each game's project.godot by `tools/kit_sync.py`. Kit tests live in `kit/tests/` and run
+inside a scaffolded game (tools/test_kit.py).
+
+## Modules
+
+- `save/save.gd` (autoload `Save`): `data` with version, settings, progress; `load_data()`
+  returns new|loaded|migrated|corrupt; `save_data()` writes atomically; `migrations` maps
+  from-version → Callable; `record_level(level, stars)`, `setting()`, `set_setting()`.
+- `flow/flow.gd` (autoload `Flow`): `await goto(screen, params)` with fade; screens are
+  `res://scenes/<name>.tscn` (menu, level, result; pause optional) and read `Flow.params`
+  in `_ready`; `back()`, `pause(on)`. Prints `FLOW <screen>` in editor builds (launch gate).
+- `flow/boot.tscn`: every game's main scene; goes to `menu`.
 
 ## Rules contract (D-002)
 

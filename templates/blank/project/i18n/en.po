@@ -11,3 +11,18 @@ msgstr "Solved!"
 
 msgid "LOST"
 msgstr "Too far!"
+
+msgid "PLAY"
+msgstr "Play"
+
+msgid "LEVEL"
+msgstr "Level"
+
+msgid "NEXT"
+msgstr "Next"
+
+msgid "RETRY"
+msgstr "Retry"
+
+msgid "MENU"
+msgstr "Menu"
