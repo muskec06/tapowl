@@ -40,11 +40,13 @@ jobs:
       - name: Cache Godot
         uses: actions/cache@v4
         with:
-          path: ${{ github.workspace }}/../tapowl-cache
-          key: godot-${{ hashFiles('tools/godot-version.json') }}
-      - name: Setup Godot
-        run: tools/setup_godot.sh
-      - name: Tool tests with Godot (smoke, scaffold headless)
+          path: |
+            ${{ github.workspace }}/../tapowl-cache
+            ~/.local/share/godot/export_templates
+          key: godot-web-${{ hashFiles('tools/godot-version.json') }}
+      - name: Setup Godot and web template
+        run: tools/setup_godot.sh --web
+      - name: Tool tests with Godot (smoke, scaffold, gates, web export)
         run: python3 -m unittest discover -s tools -q
 
   games:

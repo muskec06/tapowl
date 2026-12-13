@@ -9,5 +9,12 @@
   "export_templates": {
     "archive": "Godot_v4.8-stable_export_templates.tpz",
     "sha512": "1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307"
+  },
+  "web_templates": {
+    "note": "Entries taken from export_templates by range request (tools/remote_zip.py); sha512 pinned at first fetch",
+    "files": {
+      "version.txt": "b1d37ee01dcb783a3cced4e715ac55b26c2af716fecfa113de291ca3d2c79dce07fa7dd29fcc8d16873e3b1237a91380943eda798e8becedd617ef8b644b52f8",
+      "web_nothreads_release.zip": "599a58ae0d190d395eac4daafb2ad0b769bafb575c9b57ed9eeff2a4af9f73212348585181dfc5f7305bbd3d1939c29d0155860a5054b8a15b658ffea14292fe"
+    }
   }
 }
