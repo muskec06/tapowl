@@ -51,7 +51,7 @@ def export(game_id, out=None, root=ROOT, log=None):
         raise ExportError(f"web template missing at {template_path()} (setup_godot.sh --web)")
     game_dir = Path(root) / "games" / game_id
     manifest.load(game_dir / "game.json")
-    out = Path(out or default_out(game_id))
+    out = Path(out or default_out(game_id)).resolve()
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)

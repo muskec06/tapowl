@@ -68,6 +68,20 @@ class ExportTest(unittest.TestCase):
         with self.assertRaisesRegex(export_web.ExportError, "(?i)parse"):
             export_web.export("web-game", root / "out", root=root)
 
+    def test_relative_site_dir(self):
+        cwd = os.getcwd()
+        os.chdir(self.root)
+        try:
+            reports = export_web.build_site("site", root=self.root)
+        finally:
+            os.chdir(cwd)
+        self.assertEqual(reports, [])
+        self.assertIn("No demos yet.", (self.root / "site" / "index.html").read_text())
+        report = export_web.export("web-game", Path(os.path.relpath(self.root / "rel")),
+                                   root=self.root)
+        self.assertTrue(Path(report["out"]).is_absolute())
+        self.assertTrue((self.root / "rel" / "index.pck").exists())
+
     @unittest.skipUnless(has_playwright(), "Node Playwright not available")
     def test_screenshot(self):
         png = self.root / "shot.png"
