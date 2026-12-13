@@ -17,9 +17,10 @@ Rules: CLAUDE.md → "Session order".
 | 2 | First game end to end | pending |
 | 3 | Android (build, emulator, size) | pending |
 | 4 | Asset pipeline (audio, generated art) | pending |
-| 5 | Automation (idea queue, scheduled tasks) | pending |
-| 6 | Release (ads, billing, consent, closed test) | pending |
-| 7 | Scale (more templates, tuning, iOS) | pending |
+| 5 | More templates (block, merge) | pending |
+| 6 | Automation (idea queue, scheduled tasks) | pending |
+| 7 | Release (ads, billing, consent, closed test) | pending |
+| 8 | Scale (further templates, tuning, iOS) | pending |
 
 ## Phase 0 — Foundation
 

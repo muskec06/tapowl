@@ -1,6 +1,6 @@
 # Scheduled tasks
 
-Prompts for the scheduled sessions. They are created in Phase 5; until then this file
+Prompts for the scheduled sessions. They are created in Phase 6; until then this file
 is the specification. Each run starts a fresh session with no memory, so each prompt
 is complete on its own.
 
@@ -15,7 +15,7 @@ is complete on its own.
 Selection order (implemented by `tools/registry.py next`):
 1. a game marked "partial"
 2. the game at the latest stage that is not yet "demo"
-3. the oldest idea in ideas/
+3. the oldest idea in ideas/ whose template differs from the last two new games (D-016)
 
 ## scout (weekly)
 

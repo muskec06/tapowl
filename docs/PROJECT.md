@@ -135,9 +135,20 @@ See docs/SCHEDULED.md for the scheduled task prompts.
 | 2 | First game end to end | idea to verified to web demo; store text and screenshots |
 | 3 | Android | APK/AAB in Actions, emulator smoke test, size measurement, slim export template |
 | 4 | Asset pipeline | audio and generated-art providers, asset manifest checks |
-| 5 | Automation | idea queue, reviewer rubric, scheduled scout and advance tasks |
-| 6 | Release | real ad and billing providers, consent, signing, closed test |
-| 7 | Scale | second and third templates, tuning from demo metrics, iOS |
+| 5 | More templates | block and merge templates on the same kit and gates; one game from each |
+| 6 | Automation | idea queue, reviewer rubric, scheduled scout and advance tasks |
+| 7 | Release | real ad and billing providers, consent, signing, closed test |
+| 8 | Scale | further templates (match-3, word, current trends), tuning from demo metrics, iOS |
+
+### Template policy (D-016)
+
+- Order: sort, then block, then merge. All are turn-based, so bots and solvers can
+  verify them; real-time genres wait until Phase 8 and need their own bot approach.
+- Scheduled new-game creation starts only when three templates exist, and never puts
+  more than two consecutive new games on the same template.
+- A template owns rules, generator, solver and scenes; theme and art are per game.
+- Open-source Godot projects may inspire a template only when their license is
+  compatible (MIT, CC0 or similar); rules are rewritten to the rules contract.
 
 ## 11. Risks
 
