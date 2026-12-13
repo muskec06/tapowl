@@ -3,17 +3,17 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-0/07-phase-1-plan
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-13-phase-0-interim.md
-**Completed phases:** none
+**Next step:** phase-1/01-kit-flow-save
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-13-phase-0-final.md
+**Completed phases:** 0 (table in docs/history/phase-0.md)
 
 ## Phases
 
 | Phase | Name | Status |
 | --- | --- | --- |
-| 0 | Foundation (toolchain, manifest, scaffold, bots, gates v0, web demo) | active |
-| 1 | Kit and first template (sort puzzle) | pending |
+| 0 | Foundation (toolchain, manifest, scaffold, bots, gates v0, web demo) | done |
+| 1 | Kit and first template (sort puzzle) | active |
 | 2 | First game end to end | pending |
 | 3 | Android (build, emulator, size) | pending |
 | 4 | Asset pipeline (audio, generated art) | pending |
@@ -22,19 +22,31 @@ Rules: CLAUDE.md → "Session order".
 | 7 | Release (ads, billing, consent, closed test) | pending |
 | 8 | Scale (further templates, tuning, iOS) | pending |
 
-## Phase 0 — Foundation
+## Phase 1 — Kit and first template
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-toolchain](steps/phase-0/01-toolchain.md) | done | 74a43a6 |
-| [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | f1d5206 |
-| [03-scaffold](steps/phase-0/03-scaffold.md) | done | e25b864 |
-| [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | done | 9181467 |
-| [05-gates-v0](steps/phase-0/05-gates-v0.md) | done | 123666a |
-| [06-web-demo](steps/phase-0/06-web-demo.md) | done | ef413fd, 5aef93c |
-| [07-phase-1-plan](steps/phase-0/07-phase-1-plan.md) | pending | |
+| [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | pending | |
+| [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | pending | |
+| [03-kit-feel](steps/phase-1/03-kit-feel.md) | pending | |
+| [04-kit-audio](steps/phase-1/04-kit-audio.md) | pending | |
+| [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | pending | |
+| [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | pending | |
+| [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | pending | |
+| [08-sort-generator](steps/phase-1/08-sort-generator.md) | pending | |
+| [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | pending | |
+| [10-gates-ui](steps/phase-1/10-gates-ui.md) | pending | |
+| [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 07-phase-1-plan — done (HASH)
+- Has: docs/steps/phase-1/01..11 (kit flow/save, ui, feel, audio, i18n, monetization, sort
+  rules+solver, generator, scenes, UI gates, phase 2 plan); Phase 0 table in docs/history/phase-0.md
+- Next step uses: kit/ modules as autoloads registered by tools/scaffold; bump kit/VERSION
+- Run: python3 tools/progress.py
+- Open/issue: Pages deploy fails fast ("Deployment failed, try again later") after Pages was
+  enabled; user to confirm Settings → Pages → Source = GitHub Actions
 
 ### 06-web-demo — done (ef413fd, 5aef93c)
 - Has: tools/export_web.py (`export(id, out, root)` → size report, `build_site(dir, fixture)`),
@@ -54,14 +66,6 @@ Rules: CLAUDE.md → "Session order".
 - Run: python3 tools/verify.py <id> [--only launch,size | --stage] [--record]
 - Decision: D-021 cumulative stage→gates map; playtest.levels/difficulty in game.json
 - Open/issue: games job is a no-op until a game exists; nightly full matrix (D-013) not built yet
-
-### 04-rules-bot-harness — done (9181467)
-- Has: kit/bridge/runner.gd (prints `PLAYTEST {json}`), kit/bridge/bots.gd (random, idle, greedy),
-  tools/playtest.py (`run(id, bot, episodes, seed, level, max_steps, root)` → dict),
-  rules contract in kit/README.md, implemented by templates/blank/project/rules/rules.gd
-- Next step uses: `playtest.run(...)` for the rules/solvable gates; `godot.error_lines` for launch
-- Run: python3 tools/playtest.py <id> --bot greedy --episodes 50
-- Decision: D-020 rules contract (instance script, dict state, timeout = no win)
 
 ## Tried and dropped
 

@@ -1,4 +1,18 @@
-# Phase 0 — older handoff notes
+# Phase 0 — history
+
+## Phase 0 — Foundation
+
+| Step | Status | Commit |
+| --- | --- | --- |
+| [01-toolchain](../steps/phase-0/01-toolchain.md) | done | 74a43a6 |
+| [02-manifest-registry](../steps/phase-0/02-manifest-registry.md) | done | f1d5206 |
+| [03-scaffold](../steps/phase-0/03-scaffold.md) | done | e25b864 |
+| [04-rules-bot-harness](../steps/phase-0/04-rules-bot-harness.md) | done | 9181467 |
+| [05-gates-v0](../steps/phase-0/05-gates-v0.md) | done | 123666a |
+| [06-web-demo](../steps/phase-0/06-web-demo.md) | done | ef413fd, 5aef93c |
+| [07-phase-1-plan](../steps/phase-0/07-phase-1-plan.md) | done | HASH |
+
+## Older handoff notes
 
 ### bootstrap — done
 - Has: CLAUDE.md, docs/ (PROJECT, DECISIONS, SCHEDULED, steps/phase-0), tools/progress.py
@@ -33,3 +47,11 @@
 - Run: python3 tools/newgame.py <id> --title T --template blank (no game committed yet)
 - Decision: D-019 project layout; runtime script errors exit 0 → gates must check `error_lines`
 - Open/issue: export presets parse (Web/Android) but are untested until templates (step 06)
+
+### 04-rules-bot-harness — done (9181467)
+- Has: kit/bridge/runner.gd (prints `PLAYTEST {json}`), kit/bridge/bots.gd (random, idle, greedy),
+  tools/playtest.py (`run(id, bot, episodes, seed, level, max_steps, root)` → dict),
+  rules contract in kit/README.md, implemented by templates/blank/project/rules/rules.gd
+- Next step uses: `playtest.run(...)` for the rules/solvable gates; `godot.error_lines` for launch
+- Run: python3 tools/playtest.py <id> --bot greedy --episodes 50
+- Decision: D-020 rules contract (instance script, dict state, timeout = no win)
