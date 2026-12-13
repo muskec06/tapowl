@@ -15,3 +15,12 @@
 - Run: tools/setup_godot.sh && python3 -m unittest discover -s tools -q
 - Decision: D-017 Godot 4.8-stable pinned (D-015); upgrade only as an explicit step
 - Open/issue: `--templates` path written but not exercised (out of scope until web export)
+
+### 02-manifest-registry — done (f1d5206)
+- Has: tools/manifest.py (`load(path)`, `validate(data, path, folder_id)`, `ManifestError.errors`,
+  STAGES/TEMPLATES/GATES), tools/registry.py (`build`, `pick_next`, `changed_ids`),
+  fixture tools/fixtures/manifests/valid-game/game.json (copy it as the scaffold base)
+- Next step uses: game.json v1 fields per manifest.py docstring; `registry.py build` after scaffold
+- Run: python3 tools/registry.py next && python3 -m unittest discover -s tools -q
+- Decision: D-018 game.json v1 (state active|partial|paused; gates in manifest; `next` prints id,
+  `idea:<file>` or `none`)

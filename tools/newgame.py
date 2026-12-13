@@ -50,13 +50,23 @@ def default_manifest(game_id, title, template, theme, today):
         "kit_version": kit_sync.kit_version(),
         "locales": list(manifest.REQUIRED_LOCALES),
         "viewport": dict(VIEWPORT),
-        "playtest": {"episodes": 50, "max_steps": 500, "seed": 1},
+        "playtest": {"episodes": 50, "max_steps": 500, "seed": 1, "levels": 3,
+                     "difficulty": {"random_max_win": 0.3, "greedy_min_win": 0.9}},
         "monetization": {
             "rewarded": ["hint", "undo"],
             "interstitial": {"first_level": 5, "every_levels": 3},
             "products": [{"id": "remove_ads", "type": "non_consumable", "price_usd": 2.99}],
         },
     }
+
+
+def _merge(base, extra):
+    """Deep-merge dict extra into base (in place)."""
+    for key, value in extra.items():
+        if isinstance(value, dict) and isinstance(base.get(key), dict):
+            _merge(base[key], value)
+        else:
+            base[key] = value
 
 
 def _copy_tree(src, dest, values):
@@ -89,6 +99,9 @@ def create(game_id, title, template, theme=None, root=ROOT, today=None):
     today = today or datetime.date.today().isoformat()
     data = default_manifest(game_id, title, template,
                             theme or "to be chosen at the brief stage", today)
+    overrides = template_dir / "template.json"
+    if overrides.exists():
+        _merge(data, json.loads(overrides.read_text())["manifest"])
     errors = manifest.validate(data, "game.json", game_id)
     if errors:
         raise ScaffoldError("\n".join(errors))
@@ -101,7 +114,9 @@ def create(game_id, title, template, theme=None, root=ROOT, today=None):
     }
     try:
         _copy_tree(BASE, game_dir, values)
-        _copy_tree(template_dir, game_dir, values)
+        for part in ("project", "tests"):
+            if (template_dir / part).is_dir():
+                _copy_tree(template_dir / part, game_dir / part, values)
         for folder in ("design", "store", "tests"):
             (game_dir / folder).mkdir(exist_ok=True)
             if not any((game_dir / folder).iterdir()):

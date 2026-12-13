@@ -88,6 +88,16 @@ class ManifestTest(unittest.TestCase):
         del data["gates"], data["extra"]
         self.assertEqual(self.errors(data), [])
 
+    def test_playtest_difficulty(self):
+        data = valid()
+        data["playtest"].update(levels=0, difficulty={"random_max_win": 1.5, "other": 1})
+        self.assertEqual(self.errors(data), [
+            "g.json:playtest.levels must be >= 1",
+            "g.json:playtest.difficulty.random_max_win must be between 0 and 1",
+            "g.json:playtest.difficulty.greedy_min_win missing",
+            "g.json:playtest.difficulty.other unknown field",
+        ])
+
     def test_updated_not_before_created(self):
         data = valid()
         data["updated"] = "2026-11-01"

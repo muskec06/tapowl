@@ -46,3 +46,51 @@ jobs:
         run: tools/setup_godot.sh
       - name: Tool tests with Godot (smoke, scaffold headless)
         run: python3 -m unittest discover -s tools -q
+
+  games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Changed games
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base="origin/${{ github.base_ref }}"
+          else
+            base="${{ github.event.before }}"
+            git cat-file -e "$base^{commit}" 2>/dev/null || base="HEAD~1"
+          fi
+          ids=$(python3 tools/registry.py changed "$base" | tr '\n' ' ')
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          echo "changed games: ${ids:-none}"
+      - name: Cache Godot
+        if: steps.changed.outputs.ids != ''
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/../tapowl-cache
+          key: godot-${{ hashFiles('tools/godot-version.json') }}
+      - name: Setup Godot
+        if: steps.changed.outputs.ids != ''
+        run: tools/setup_godot.sh
+      - name: Verify changed games (stage gates)
+        if: steps.changed.outputs.ids != ''
+        run: |
+          status=0
+          for id in ${{ steps.changed.outputs.ids }}; do
+            python3 tools/verify.py "$id" --stage || status=1
+          done
+          exit $status
+      - name: Upload verify logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-logs
+          path: build/logs/

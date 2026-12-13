@@ -1,0 +1,135 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+import io
+import json
+import os
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+import godot
+import manifest
+import newgame
+import verify
+
+REQUIRED = os.environ.get("TAPOWL_REQUIRE_GODOT") == "1"
+HAS_GODOT = godot.binary_path().exists()
+
+
+class Base(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.base = Path(cls.tmp.name) / "base"
+        (cls.base / "games").mkdir(parents=True)
+        newgame.create("gate-game", "Gate Game", "blank", root=cls.base)
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def setUp(self):
+        self.root = Path(self.tmp.name) / self.id().rsplit(".", 1)[-1]
+        shutil.copytree(self.base, self.root)
+        self.game = self.root / "games" / "gate-game"
+
+    def run_gates(self, *gates):
+        out = io.StringIO()
+        results = verify.verify("gate-game", list(gates), root=self.root, out=out)
+        return results, out.getvalue()
+
+    def edit(self, rel, old, new):
+        path = self.game / rel
+        text = path.read_text()
+        self.assertIn(old, text)
+        path.write_text(text.replace(old, new))
+
+    def set_playtest(self, **values):
+        path = self.game / "game.json"
+        data = json.loads(path.read_text())
+        data["playtest"].update(values)
+        path.write_text(json.dumps(data))
+
+
+class PlainGatesTest(Base):
+    def test_stage_map(self):
+        self.assertEqual(set(verify.STAGE_GATES), set(manifest.STAGES))
+        for gates in verify.STAGE_GATES.values():
+            self.assertTrue(set(gates) <= set(verify.GATES))
+            self.assertIn("size", gates)
+        self.assertEqual(verify.STAGE_GATES["content"],
+                         verify.STAGE_GATES["greybox"] + ["difficulty", "i18n"])
+
+    def test_i18n_and_size_pass_and_record(self):
+        results, out = self.run_gates("i18n", "size")
+        self.assertEqual(results, {"i18n": "pass", "size": "pass"})
+        self.assertRegex(out, r"^PASS i18n gate-game \d+ keys in en, tr\nPASS size gate-game ")
+        verify.verify("gate-game", ["size"], root=self.root, record=True, out=io.StringIO())
+        self.assertEqual(manifest.load(self.game / "game.json")["gates"], {"size": "pass"})
+        self.assertTrue((self.root / "build" / "logs" / "verify-gate-game.log").exists())
+
+    def test_i18n_fails_on_missing_key(self):
+        self.edit("project/i18n/tr.po", 'msgid "WON"\nmsgstr "Çözüldü!"', "")
+        results, out = self.run_gates("i18n")
+        self.assertEqual(results["i18n"], "fail")
+        self.assertIn("FAIL i18n gate-game tr: 1 missing (WON)", out)
+
+    def test_i18n_fails_on_key_used_in_code(self):
+        self.edit("project/scenes/main.gd", 'tr("TITLE")', 'tr("HEADLINE")')
+        self.assertIn("en: 1 missing (HEADLINE)", self.run_gates("i18n")[1])
+
+    def test_size_fails_over_budget(self):
+        (self.game / "store" / "big.bin").write_bytes(b"\0" * (verify.SIZE_LIMIT + 1))
+        (self.game / "project" / ".godot").mkdir(exist_ok=True)
+        results, out = self.run_gates("size")
+        self.assertEqual(results["size"], "fail")
+        self.assertIn("> 5 MB", out)
+
+    def test_unknown_gate(self):
+        with self.assertRaises(ValueError):
+            self.run_gates("readability")
+
+
+@unittest.skipUnless(HAS_GODOT or REQUIRED, "Godot not installed; run tools/setup_godot.sh")
+class GodotGatesTest(Base):
+    def test_all_pass_on_blank(self):
+        results, out = self.run_gates(*verify.GATES)
+        self.assertEqual(set(results.values()), {"pass"}, out)
+
+    def test_launch_fails_on_runtime_error(self):
+        self.edit("project/scenes/main.gd", "\t_refresh()\n\n\nfunc _on_action",
+                  "\t_refresh()\n\tlabel.no_such_call()\n\n\nfunc _on_action")
+        results, out = self.run_gates("launch")
+        self.assertEqual(results["launch"], "fail", out)
+        self.assertIn("no_such_call", out)
+
+    def test_rules_fails_on_failing_test(self):
+        self.edit("tests/test_rules.gd", "func _init() -> void:\n",
+                  "func _init() -> void:\n\tcheck(false, \"forced\")\n")
+        results, out = self.run_gates("rules")
+        self.assertEqual(results["rules"], "fail", out)
+        self.assertIn("test_rules.gd", out)
+
+    def test_rules_fails_when_not_deterministic(self):
+        (self.game / "tests" / "test_rules.gd").unlink()
+        (self.game / "tests" / "test_ok.gd").write_text("extends SceneTree\n\n\nfunc _init() -> void:\n\tquit(0)\n")
+        self.edit("project/rules/rules.gd", "rng.seed = hash([seed_value, level])", "rng.randomize()")
+        results, out = self.run_gates("rules")
+        self.assertEqual(results["rules"], "fail", out)
+        self.assertIn("same seed gave different results", out)
+
+    def test_solvable_fails_on_bad_hint(self):
+        self.edit("project/rules/rules.gd", "mini(left, ACTIONS.back())", "ACTIONS.back()")
+        results, out = self.run_gates("solvable")
+        self.assertEqual(results["solvable"], "fail", out)
+        self.assertIn("greedy lost", out)
+
+    def test_difficulty_fails_on_threshold(self):
+        self.set_playtest(difficulty={"random_max_win": 0.05, "greedy_min_win": 0.9})
+        results, out = self.run_gates("difficulty")
+        self.assertEqual(results["difficulty"], "fail", out)
+        self.assertIn("random wins", out)
+
+
+if __name__ == "__main__":
+    unittest.main()

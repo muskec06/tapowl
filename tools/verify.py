@@ -1,0 +1,254 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Run quality gates for one game (docs/PROJECT.md section 5).
+
+Usage: python3 tools/verify.py <id> [--only a,b | --stage] [--record]
+
+Prints one line per gate: `PASS|FAIL <gate> <id> <reason>`; exit 1 on any failure.
+Details go to build/logs/verify-<id>.log. --stage runs the gates required to leave
+the game's current stage; --record stores the results in game.json "gates".
+"""
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+import godot
+import manifest
+import playtest
+
+ROOT = Path(__file__).resolve().parent.parent
+SIZE_LIMIT = 5 * 1024 * 1024  # D-014
+SKIP_DIRS = {".godot", "build", "dist", "__pycache__"}
+TR_CALL = re.compile(r"""\btr\(\s*"([^"]+)"\s*\)""")
+PO_ENTRY = re.compile(r'^msgid "(.*)"\s*\nmsgstr "(.*)"', re.M)
+DEFAULT_DIFFICULTY = {"random_max_win": 0.3, "greedy_min_win": 0.9}
+
+# Gates required to leave each stage (cumulative). Brief also needs the reviewer
+# rubric, and later stages gain input/onboarding/readability/monetization gates.
+_GREYBOX = ["launch", "rules", "solvable", "size"]
+_CONTENT = _GREYBOX + ["difficulty", "i18n"]
+STAGE_GATES = {
+    "brief": ["size"],
+    "greybox": _GREYBOX,
+    "content": _CONTENT,
+    "polish": _CONTENT,
+    "verified": _CONTENT,
+    "demo": _CONTENT,
+    "release": _CONTENT,
+}
+
+
+class Context:
+    def __init__(self, game_id, root, log):
+        self.id = game_id
+        self.root = Path(root)
+        self.dir = self.root / "games" / game_id
+        self.project = self.dir / "project"
+        self.data = manifest.load(self.dir / "game.json")
+        self.log = log
+        self.imported = False
+
+    def note(self, title, text=""):
+        self.log.write(f"=== {title}\n{text}\n")
+
+    def godot(self, args, timeout=120):
+        code, text = godot.run(args, project=self.project, timeout=timeout)
+        self.note("godot " + " ".join(args), text)
+        return code, text
+
+    def playtest(self, bot, level=1, **kw):
+        result = playtest.run(self.id, bot, level=level, root=self.root, **kw)
+        self.note(f"playtest {bot} level {level} {kw}", json.dumps(result))
+        return result
+
+    def levels(self):
+        return range(1, self.data["playtest"].get("levels", 1) + 1)
+
+    def difficulty(self):
+        return {**DEFAULT_DIFFICULTY, **self.data["playtest"].get("difficulty", {})}
+
+
+def _needs_godot(gate):
+    def wrapped(ctx):
+        if not godot.binary_path().exists():
+            return False, "Godot not installed (tools/setup_godot.sh)"
+        if not ctx.imported:
+            code, text = ctx.godot(["--import"], timeout=300)
+            if code != 0 or godot.error_lines(text):
+                return False, "project import failed"
+            ctx.imported = True
+        return gate(ctx)
+    wrapped.__doc__ = gate.__doc__
+    return wrapped
+
+
+def _first_error(text):
+    errors = godot.error_lines(text)
+    return errors[0].strip()[:100] if errors else ""
+
+
+@_needs_godot
+def gate_launch(ctx):
+    """Main scene starts headless and runs 30 frames without errors."""
+    code, text = ctx.godot(["--quit-after", "30"])
+    error = _first_error(text)
+    if code != 0 or error:
+        return False, error or f"exit {code}"
+    return True, "main scene ran 30 frames"
+
+
+@_needs_godot
+def gate_rules(ctx):
+    """Rules tests pass and the same seed gives the same run."""
+    tests = sorted((ctx.dir / "tests").glob("test_*.gd"))
+    if not tests:
+        return False, "no tests/test_*.gd"
+    for test in tests:
+        code, text = ctx.godot(["--script", str(test)])
+        error = _first_error(text)
+        if code != 0 or error:
+            return False, f"{test.name}: {error or f'exit {code}'}"
+    runs = [ctx.playtest("random", seed=ctx.data["playtest"]["seed"]) for _ in range(2)]
+    if runs[0] != runs[1]:
+        return False, "same seed gave different results"
+    return True, f"{len(tests)} test files, deterministic"
+
+
+@_needs_godot
+def gate_solvable(ctx):
+    """Greedy bot (stand-in for a solver) wins every episode on every level."""
+    total = won = 0
+    for level in ctx.levels():
+        result = ctx.playtest("greedy", level=level)
+        total += result["episodes"]
+        won += result["wins"]
+        if result["wins"] < result["episodes"]:
+            return False, f"greedy lost {result['episodes'] - result['wins']} on level {level}"
+    return True, f"greedy won {won}/{total}"
+
+
+@_needs_godot
+def gate_difficulty(ctx):
+    """Random rarely wins, greedy usually wins, greedy steps do not drop with level."""
+    limits = ctx.difficulty()
+    steps = []
+    for level in ctx.levels():
+        rand, greedy = ctx.playtest("random", level=level), ctx.playtest("greedy", level=level)
+        rand_rate = rand["wins"] / rand["episodes"]
+        greedy_rate = greedy["wins"] / greedy["episodes"]
+        if rand_rate > limits["random_max_win"]:
+            return False, (f"random wins {rand_rate:.2f} > {limits['random_max_win']}"
+                           f" on level {level}")
+        if greedy_rate < limits["greedy_min_win"]:
+            return False, (f"greedy wins {greedy_rate:.2f} < {limits['greedy_min_win']}"
+                           f" on level {level}")
+        steps.append(greedy["avg_steps"])
+    if any(b < a for a, b in zip(steps, steps[1:])):
+        return False, f"greedy steps drop with level: {steps}"
+    return True, f"{len(steps)} levels, greedy steps {steps}"
+
+
+def read_po(path):
+    """Return {msgid: msgstr} for a .po file (single-line entries, header skipped)."""
+    return {k: v for k, v in PO_ENTRY.findall(path.read_text(encoding="utf-8")) if k}
+
+
+def gate_i18n(ctx):
+    """Every locale has a .po with the same non-empty keys; code keys exist."""
+    folder = ctx.project / "i18n"
+    tables = {}
+    for locale in ctx.data["locales"]:
+        path = folder / f"{locale}.po"
+        if not path.exists():
+            return False, f"missing i18n/{locale}.po"
+        tables[locale] = read_po(path)
+    used = set()
+    for path in ctx.project.rglob("*"):
+        if path.suffix in (".gd", ".tscn") and not _skipped(path, ctx.project):
+            used.update(TR_CALL.findall(path.read_text(encoding="utf-8")))
+    all_keys = used.union(*(t.keys() for t in tables.values()))
+    for locale, table in tables.items():
+        missing = sorted(k for k in all_keys if not table.get(k))
+        if missing:
+            ctx.note(f"i18n missing in {locale}", "\n".join(missing))
+            return False, f"{locale}: {len(missing)} missing ({', '.join(missing[:3])})"
+    return True, f"{len(all_keys)} keys in {', '.join(tables)}"
+
+
+def _skipped(path, base):
+    return any(part in SKIP_DIRS for part in path.relative_to(base).parts)
+
+
+def gate_size(ctx):
+    """Committed files of the game stay under the D-014 budget."""
+    total = sum(p.stat().st_size for p in ctx.dir.rglob("*")
+                if p.is_file() and not _skipped(p, ctx.dir))
+    mb = total / 1024 / 1024
+    if total > SIZE_LIMIT:
+        return False, f"{mb:.2f} MB > {SIZE_LIMIT / 1024 / 1024:.0f} MB"
+    return True, f"{mb:.2f} MB"
+
+
+GATES = {
+    "launch": gate_launch,
+    "rules": gate_rules,
+    "solvable": gate_solvable,
+    "difficulty": gate_difficulty,
+    "i18n": gate_i18n,
+    "size": gate_size,
+}
+
+
+def verify(game_id, gates, root=ROOT, record=False, out=sys.stdout):
+    """Run gates in order; print one line each; return {gate: "pass"|"fail"}."""
+    unknown = [g for g in gates if g not in GATES]
+    if unknown:
+        raise ValueError(f"unknown or not yet available gates: {', '.join(unknown)}")
+    log_path = Path(root) / "build" / "logs" / f"verify-{game_id}.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
+    results = {}
+    with log_path.open("w") as log:
+        ctx = Context(game_id, root, log)
+        for name in gates:
+            try:
+                ok, reason = GATES[name](ctx)
+            except (playtest.PlaytestError, OSError, KeyError, ValueError) as exc:
+                ok, reason = False, f"{type(exc).__name__}: {str(exc).splitlines()[0][:100]}"
+            results[name] = "pass" if ok else "fail"
+            ctx.note(f"{name}: {results[name]}", reason)
+            print(f"{'PASS' if ok else 'FAIL'} {name} {game_id} {reason}", file=out, flush=True)
+    if record:
+        path = ctx.dir / "game.json"
+        data = json.loads(path.read_text())
+        data["gates"] = {**data.get("gates", {}), **results}
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    return results
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("id")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--only", help="comma-separated gates")
+    group.add_argument("--stage", action="store_true", help="gates required to leave the stage")
+    parser.add_argument("--record", action="store_true", help="store results in game.json")
+    opts = parser.parse_args(argv)
+    try:
+        data = manifest.load(ROOT / "games" / opts.id / "game.json")
+        if opts.only:
+            gates = [g.strip() for g in opts.only.split(",") if g.strip()]
+        elif opts.stage:
+            gates = STAGE_GATES[data["stage"]]
+        else:
+            gates = list(GATES)
+        results = verify(opts.id, gates, record=opts.record)
+    except (manifest.ManifestError, ValueError) as exc:
+        print(f"verify: {exc}", file=sys.stderr)
+        return 2
+    return 0 if all(v == "pass" for v in results.values()) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

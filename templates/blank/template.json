@@ -1,0 +1,6 @@
+{
+  "description": "Pipeline test template: reach a target sum with +1/+2/+3; overshoot loses.",
+  "manifest": {
+    "playtest": {"difficulty": {"random_max_win": 0.75, "greedy_min_win": 1.0}}
+  }
+}

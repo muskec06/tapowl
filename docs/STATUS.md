@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-0/05-gates-v0
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-0/06-web-demo
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-13-phase-0-interim.md
 **Completed phases:** none
 
@@ -30,11 +30,20 @@ Rules: CLAUDE.md → "Session order".
 | [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | f1d5206 |
 | [03-scaffold](steps/phase-0/03-scaffold.md) | done | e25b864 |
 | [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | done | 9181467 |
-| [05-gates-v0](steps/phase-0/05-gates-v0.md) | pending | |
+| [05-gates-v0](steps/phase-0/05-gates-v0.md) | done | HASH |
 | [06-web-demo](steps/phase-0/06-web-demo.md) | pending | |
 | [07-phase-1-plan](steps/phase-0/07-phase-1-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 05-gates-v0 — done (HASH)
+- Has: tools/verify.py (`verify(id, gates, root, record)`, `GATES`, `STAGE_GATES`), gates launch,
+  rules, solvable, difficulty, i18n, size; templates/<name>/template.json manifest overrides;
+  CI job "games" runs `verify.py <id> --stage` for `registry.py changed` ids
+- Next step uses: `verify.py <id> --stage` before a web export; log in build/logs/verify-<id>.log
+- Run: python3 tools/verify.py <id> [--only launch,size | --stage] [--record]
+- Decision: D-021 cumulative stage→gates map; playtest.levels/difficulty in game.json
+- Open/issue: games job is a no-op until a game exists; nightly full matrix (D-013) not built yet
 
 ### 04-rules-bot-harness — done (9181467)
 - Has: kit/bridge/runner.gd (prints `PLAYTEST {json}`), kit/bridge/bots.gd (random, idle, greedy),
@@ -52,15 +61,6 @@ Rules: CLAUDE.md → "Session order".
 - Run: python3 tools/newgame.py <id> --title T --template blank (no game committed yet)
 - Decision: D-019 project layout; runtime script errors exit 0 → gates must check `error_lines`
 - Open/issue: export presets parse (Web/Android) but are untested until templates (step 06)
-
-### 02-manifest-registry — done (f1d5206)
-- Has: tools/manifest.py (`load(path)`, `validate(data, path, folder_id)`, `ManifestError.errors`,
-  STAGES/TEMPLATES/GATES), tools/registry.py (`build`, `pick_next`, `changed_ids`),
-  fixture tools/fixtures/manifests/valid-game/game.json (copy it as the scaffold base)
-- Next step uses: game.json v1 fields per manifest.py docstring; `registry.py build` after scaffold
-- Run: python3 tools/registry.py next && python3 -m unittest discover -s tools -q
-- Decision: D-018 game.json v1 (state active|partial|paused; gates in manifest; `next` prints id,
-  `idea:<file>` or `none`)
 
 ## Tried and dropped
 

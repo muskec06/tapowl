@@ -17,7 +17,8 @@ game.json v1 fields (all required unless marked optional):
   kit_version   semver of the vendored kit
   locales       list of locale codes; must contain "en" and "tr"
   viewport      {width, height, orientation: portrait|landscape}
-  playtest      {episodes, max_steps, seed}
+  playtest      {episodes, max_steps, seed, levels (optional, default 1),
+                 difficulty (optional): {random_max_win, greedy_min_win} as 0..1}
   monetization  {rewarded: [placement...],
                  interstitial: {first_level, every_levels},
                  products: [{id, type: consumable|non_consumable, price_usd}]}
@@ -40,6 +41,7 @@ GATE_RESULTS = ("pass", "fail")
 REWARDED = ("hint", "undo", "extra_move", "continue", "extra_container", "double_reward")
 PRODUCT_TYPES = ("consumable", "non_consumable")
 REQUIRED_LOCALES = ("en", "tr")
+DIFFICULTY_KEYS = ("random_max_win", "greedy_min_win")
 
 SLUG = re.compile(r"^[a-z][a-z0-9-]{1,31}$")
 SNAKE = re.compile(r"^[a-z][a-z0-9_]{1,39}$")
@@ -149,6 +151,18 @@ def validate(data, path="game.json", folder_id=None):
         c.positive(play, "episodes", "playtest.episodes")
         c.positive(play, "max_steps", "playtest.max_steps")
         c.positive(play, "seed", "playtest.seed", 0)
+        if "levels" in play:
+            c.positive(play, "levels", "playtest.levels")
+        diff = c.get(play, "difficulty", dict, "playtest.difficulty", optional=True)
+        if diff is not None:
+            for key in DIFFICULTY_KEYS:
+                field = f"playtest.difficulty.{key}"
+                rate = c.get(diff, key, (int, float), field)
+                if rate is not None and (isinstance(rate, bool) or not 0 <= rate <= 1):
+                    c.err(field, "must be between 0 and 1")
+            for key in diff:
+                if key not in DIFFICULTY_KEYS:
+                    c.err(f"playtest.difficulty.{key}", "unknown field")
 
     money = c.get(data, "monetization", dict, "monetization")
     if money is not None:
