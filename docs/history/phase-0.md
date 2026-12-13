@@ -10,7 +10,7 @@
 | [04-rules-bot-harness](../steps/phase-0/04-rules-bot-harness.md) | done | 9181467 |
 | [05-gates-v0](../steps/phase-0/05-gates-v0.md) | done | 123666a |
 | [06-web-demo](../steps/phase-0/06-web-demo.md) | done | ef413fd, 5aef93c |
-| [07-phase-1-plan](../steps/phase-0/07-phase-1-plan.md) | done | HASH |
+| [07-phase-1-plan](../steps/phase-0/07-phase-1-plan.md) | done | ca15779 |
 
 ## Older handoff notes
 

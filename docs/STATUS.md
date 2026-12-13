@@ -40,7 +40,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 07-phase-1-plan — done (HASH)
+### 07-phase-1-plan — done (ca15779)
 - Has: docs/steps/phase-1/01..11 (kit flow/save, ui, feel, audio, i18n, monetization, sort
   rules+solver, generator, scenes, UI gates, phase 2 plan); Phase 0 table in docs/history/phase-0.md
 - Next step uses: kit/ modules as autoloads registered by tools/scaffold; bump kit/VERSION

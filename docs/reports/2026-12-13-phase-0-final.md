@@ -10,7 +10,7 @@ sort template. The Pages deploy is the only open item and needs a repository set
 | --- | --- | --- |
 | 05-gates-v0 | verify.py: launch, rules, solvable, difficulty, i18n, size; stage map; CI games job | 10a316b |
 | 06-web-demo | web export, 390x844 screenshot, Pages workflow, web template by range request | ef413fd, 5aef93c |
-| 07-phase-1-plan | 11 Phase 1 step files; STATUS moved to Phase 1 | see STATUS |
+| 07-phase-1-plan | 11 Phase 1 step files; STATUS moved to Phase 1 | ca15779 |
 
 ## Numbers
 - Steps: 7/7
