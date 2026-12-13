@@ -4,12 +4,13 @@ extends Control
 
 const Rules := preload("res://rules/rules.gd")
 
-var rules: Rules
+var rules := Rules.new()
+var state: Dictionary
 @onready var label: Label = $Label
 
 
 func _ready() -> void:
-	rules = Rules.new(1)
+	state = rules.new_game(1, 1)
 	for action in Rules.ACTIONS:
 		var button := Button.new()
 		button.text = "+%d" % action
@@ -20,10 +21,12 @@ func _ready() -> void:
 
 
 func _on_action(action: int) -> void:
-	rules.apply(action)
+	state = rules.apply(state, action)
 	_refresh()
 
 
 func _refresh() -> void:
-	var text := "%s\n%d / %d" % [tr("TITLE"), rules.value, rules.target]
-	label.text = text + ("\n" + tr("WON") if rules.is_won() else "")
+	var text := "%s\n%d / %d" % [tr("TITLE"), state.value, state.target]
+	if rules.is_done(state):
+		text += "\n" + tr("WON" if rules.result(state).won else "LOST")
+	label.text = text

@@ -8,3 +8,6 @@ msgstr "{{TITLE}}"
 
 msgid "WON"
 msgstr "Solved!"
+
+msgid "LOST"
+msgstr "Too far!"

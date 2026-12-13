@@ -6,3 +6,12 @@
 - Next step uses: tools/ for new Python tools; CI job "tools" to extend
 - Run: python3 tools/progress.py
 - Open/issue: Godot is not installed yet; version is pinned in step 01
+
+### 01-toolchain — done (74a43a6)
+- Has: tools/godot-version.json (pin 4.8-stable + sha512), tools/setup_godot.sh
+  (`--templates` installs export templates; cache `$TAPOWL_CACHE`, default ~/.cache/tapowl),
+  tools/godot.py (`run(args, project, timeout, log)`, `binary_path()`, `error_lines()`)
+- Next step uses: `godot.run([...], project=dir)` → (exit_code, log); exit 124 = timeout
+- Run: tools/setup_godot.sh && python3 -m unittest discover -s tools -q
+- Decision: D-017 Godot 4.8-stable pinned (D-015); upgrade only as an explicit step
+- Open/issue: `--templates` path written but not exercised (out of scope until web export)

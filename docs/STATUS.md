@@ -3,9 +3,9 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-0/04-rules-bot-harness
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** none
+**Next step:** phase-0/05-gates-v0
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-13-phase-0-interim.md
 **Completed phases:** none
 
 ## Phases
@@ -29,12 +29,20 @@ Rules: CLAUDE.md → "Session order".
 | [01-toolchain](steps/phase-0/01-toolchain.md) | done | 74a43a6 |
 | [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | f1d5206 |
 | [03-scaffold](steps/phase-0/03-scaffold.md) | done | e25b864 |
-| [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | pending | |
+| [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | done | HASH |
 | [05-gates-v0](steps/phase-0/05-gates-v0.md) | pending | |
 | [06-web-demo](steps/phase-0/06-web-demo.md) | pending | |
 | [07-phase-1-plan](steps/phase-0/07-phase-1-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 04-rules-bot-harness — done (HASH)
+- Has: kit/bridge/runner.gd (prints `PLAYTEST {json}`), kit/bridge/bots.gd (random, idle, greedy),
+  tools/playtest.py (`run(id, bot, episodes, seed, level, max_steps, root)` → dict),
+  rules contract in kit/README.md, implemented by templates/blank/project/rules/rules.gd
+- Next step uses: `playtest.run(...)` for the rules/solvable gates; `godot.error_lines` for launch
+- Run: python3 tools/playtest.py <id> --bot greedy --episodes 50
+- Decision: D-020 rules contract (instance script, dict state, timeout = no win)
 
 ### 03-scaffold — done (e25b864)
 - Has: tools/newgame.py (`create(id, title, template, theme, root)`), tools/scaffold/ (base files),
@@ -53,15 +61,6 @@ Rules: CLAUDE.md → "Session order".
 - Run: python3 tools/registry.py next && python3 -m unittest discover -s tools -q
 - Decision: D-018 game.json v1 (state active|partial|paused; gates in manifest; `next` prints id,
   `idea:<file>` or `none`)
-
-### 01-toolchain — done (74a43a6)
-- Has: tools/godot-version.json (pin 4.8-stable + sha512), tools/setup_godot.sh
-  (`--templates` installs export templates; cache `$TAPOWL_CACHE`, default ~/.cache/tapowl),
-  tools/godot.py (`run(args, project, timeout, log)`, `binary_path()`, `error_lines()`)
-- Next step uses: `godot.run([...], project=dir)` → (exit_code, log); exit 124 = timeout
-- Run: tools/setup_godot.sh && python3 -m unittest discover -s tools -q
-- Decision: D-017 Godot 4.8-stable pinned (D-015); upgrade only as an explicit step
-- Open/issue: `--templates` path written but not exercised (out of scope until web export)
 
 ## Tried and dropped
 
