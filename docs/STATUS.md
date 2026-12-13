@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-0/06-web-demo
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-0/07-phase-1-plan
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-13-phase-0-interim.md
 **Completed phases:** none
 
@@ -31,10 +31,20 @@ Rules: CLAUDE.md → "Session order".
 | [03-scaffold](steps/phase-0/03-scaffold.md) | done | e25b864 |
 | [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | done | 9181467 |
 | [05-gates-v0](steps/phase-0/05-gates-v0.md) | done | 123666a |
-| [06-web-demo](steps/phase-0/06-web-demo.md) | pending | |
+| [06-web-demo](steps/phase-0/06-web-demo.md) | done | ef413fd, 5aef93c |
 | [07-phase-1-plan](steps/phase-0/07-phase-1-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 06-web-demo — done (ef413fd, 5aef93c)
+- Has: tools/export_web.py (`export(id, out, root)` → size report, `build_site(dir, fixture)`),
+  tools/shot.py (`shot(export_dir, png)` → {started, errors}), tools/remote_zip.py,
+  setup_godot.sh --web, .github/workflows/web.yml (build green; deploy needs Pages)
+- Next step uses: blank web export is 30.9 MB (wasm 30.5 MB): slim templates matter later
+- Run: tools/setup_godot.sh --web && python3 tools/export_web.py <id> && python3 tools/shot.py <id>
+- Decision: D-022 web template by range request, sha512 pinned on first fetch
+- Open/issue: USER must set Settings → Pages → Source = "GitHub Actions"; until then the
+  web workflow's deploy job fails (404)
 
 ### 05-gates-v0 — done (123666a)
 - Has: tools/verify.py (`verify(id, gates, root, record)`, `GATES`, `STAGE_GATES`), gates launch,
@@ -52,15 +62,6 @@ Rules: CLAUDE.md → "Session order".
 - Next step uses: `playtest.run(...)` for the rules/solvable gates; `godot.error_lines` for launch
 - Run: python3 tools/playtest.py <id> --bot greedy --episodes 50
 - Decision: D-020 rules contract (instance script, dict state, timeout = no win)
-
-### 03-scaffold — done (e25b864)
-- Has: tools/newgame.py (`create(id, title, template, theme, root)`), tools/scaffold/ (base files),
-  templates/blank/ (rules.gd: `new(seed)`, `legal_actions()`, `apply(a)`, `is_won()`), kit/VERSION,
-  tools/kit_sync.py (`sync(game_dir)` → change list)
-- Next step uses: rules API above; run tests via `godot.run(["--script", <abs tests/x.gd>], project)`
-- Run: python3 tools/newgame.py <id> --title T --template blank (no game committed yet)
-- Decision: D-019 project layout; runtime script errors exit 0 → gates must check `error_lines`
-- Open/issue: export presets parse (Web/Android) but are untested until templates (step 06)
 
 ## Tried and dropped
 

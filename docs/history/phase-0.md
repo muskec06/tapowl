@@ -24,3 +24,12 @@
 - Run: python3 tools/registry.py next && python3 -m unittest discover -s tools -q
 - Decision: D-018 game.json v1 (state active|partial|paused; gates in manifest; `next` prints id,
   `idea:<file>` or `none`)
+
+### 03-scaffold — done (e25b864)
+- Has: tools/newgame.py (`create(id, title, template, theme, root)`), tools/scaffold/ (base files),
+  templates/blank/ (rules.gd: `new(seed)`, `legal_actions()`, `apply(a)`, `is_won()`), kit/VERSION,
+  tools/kit_sync.py (`sync(game_dir)` → change list)
+- Next step uses: rules API above; run tests via `godot.run(["--script", <abs tests/x.gd>], project)`
+- Run: python3 tools/newgame.py <id> --title T --template blank (no game committed yet)
+- Decision: D-019 project layout; runtime script errors exit 0 → gates must check `error_lines`
+- Open/issue: export presets parse (Web/Android) but are untested until templates (step 06)
