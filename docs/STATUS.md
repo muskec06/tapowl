@@ -26,7 +26,7 @@ Rules: CLAUDE.md → "Session order".
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | done | HASH |
+| [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | done | 5e74025 |
 | [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | pending | |
 | [03-kit-feel](steps/phase-1/03-kit-feel.md) | pending | |
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | pending | |
@@ -40,7 +40,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 01-kit-flow-save — done (HASH)
+### 01-kit-flow-save — done (5e74025)
 - Has: kit/save/save.gd (Save), kit/flow/flow.gd (Flow), kit/flow/boot.tscn (main scene),
   kit/autoloads.json + kit_sync `ensure_autoloads()`, kit/tests/ (run by tools/test_kit.py),
   blank screens menu/level/result; kit 0.2.0
