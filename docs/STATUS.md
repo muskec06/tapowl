@@ -53,8 +53,8 @@ Rules: CLAUDE.md → "Session order".
   rules+solver, generator, scenes, UI gates, phase 2 plan); Phase 0 table in docs/history/phase-0.md
 - Next step uses: kit/ modules as autoloads registered by tools/scaffold; bump kit/VERSION
 - Run: python3 tools/progress.py
-- Open/issue: Pages deploy fails fast ("Deployment failed, try again later") after Pages was
-  enabled; user to confirm Settings → Pages → Source = GitHub Actions
+- Open/issue: none; Pages live at https://muskec06.github.io/tapowl/ (first deploys failed
+  right after enabling, then succeeded on retry)
 
 ### 06-web-demo — done (ef413fd, 5aef93c)
 - Has: tools/export_web.py (`export(id, out, root)` → size report, `build_site(dir, fixture)`),
