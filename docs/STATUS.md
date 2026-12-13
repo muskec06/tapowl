@@ -27,7 +27,7 @@ Rules: CLAUDE.md → "Session order".
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-toolchain](steps/phase-0/01-toolchain.md) | done | 74a43a6 |
-| [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | HASH |
+| [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | done | f1d5206 |
 | [03-scaffold](steps/phase-0/03-scaffold.md) | pending | |
 | [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | pending | |
 | [05-gates-v0](steps/phase-0/05-gates-v0.md) | pending | |
@@ -36,7 +36,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 02-manifest-registry — done (HASH)
+### 02-manifest-registry — done (f1d5206)
 - Has: tools/manifest.py (`load(path)`, `validate(data, path, folder_id)`, `ManifestError.errors`,
   STAGES/TEMPLATES/GATES), tools/registry.py (`build`, `pick_next`, `changed_ids`),
   fixture tools/fixtures/manifests/valid-game/game.json (copy it as the scaffold base)
