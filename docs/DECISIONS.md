@@ -21,3 +21,4 @@ A changed decision is not deleted; "→ changed by D-MMM" is appended.
 | D-014 | 2026-12-13 | planning | No build outputs committed; at most 5 MB committed per game | Avoid repo bloat seen in similar projects |
 | D-015 | 2026-12-13 | planning | Godot and plugin versions are pinned in the repo and upgraded only as an explicit step | Community plugins break across engine versions |
 | D-016 | 2026-12-13 | planning | Templates in order sort, block, merge (all turn-based); block and merge are built before automation; scheduled new games start only with three templates and at most two consecutive games share one; outside projects only with a compatible license and rewritten rules | Avoid near-identical games (store policy) and keep every template bot-verifiable |
+| D-017 | 2026-12-13 | phase-0/01 | Godot pinned to 4.8-stable (official Linux build from GitHub releases, sha512-verified) via tools/godot-version.json; cache outside repo | Latest stable at pin time; D-015 |

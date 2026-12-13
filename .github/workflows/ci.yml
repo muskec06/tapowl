@@ -25,3 +25,24 @@ jobs:
         run: python3 -m unittest discover -s tools -q
       - name: Progress summary
         run: python3 tools/progress.py
+
+  godot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
+      TAPOWL_REQUIRE_GODOT: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cache Godot
+        uses: actions/cache@v4
+        with:
+          path: ${{ github.workspace }}/../tapowl-cache
+          key: godot-${{ hashFiles('tools/godot-version.json') }}
+      - name: Setup Godot
+        run: tools/setup_godot.sh
+      - name: Smoke test
+        run: python3 -m unittest -q tools/test_godot.py

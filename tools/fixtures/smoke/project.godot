@@ -1,0 +1,8 @@
+; Minimal project for the headless smoke test (tools/test_godot.py).
+config_version=5
+
+[application]
+config/name="tapowl-smoke"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

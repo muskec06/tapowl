@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-0/01-toolchain
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-0/02-manifest-registry
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** none
 **Completed phases:** none
 
@@ -26,7 +26,7 @@ Rules: CLAUDE.md → "Session order".
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-toolchain](steps/phase-0/01-toolchain.md) | pending | |
+| [01-toolchain](steps/phase-0/01-toolchain.md) | done | HASH |
 | [02-manifest-registry](steps/phase-0/02-manifest-registry.md) | pending | |
 | [03-scaffold](steps/phase-0/03-scaffold.md) | pending | |
 | [04-rules-bot-harness](steps/phase-0/04-rules-bot-harness.md) | pending | |
@@ -35,6 +35,15 @@ Rules: CLAUDE.md → "Session order".
 | [07-phase-1-plan](steps/phase-0/07-phase-1-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 01-toolchain — done (HASH)
+- Has: tools/godot-version.json (pin 4.8-stable + sha512), tools/setup_godot.sh
+  (`--templates` installs export templates; cache `$TAPOWL_CACHE`, default ~/.cache/tapowl),
+  tools/godot.py (`run(args, project, timeout, log)`, `binary_path()`, `error_lines()`)
+- Next step uses: `godot.run([...], project=dir)` → (exit_code, log); exit 124 = timeout
+- Run: tools/setup_godot.sh && python3 -m unittest discover -s tools -q
+- Decision: D-017 Godot 4.8-stable pinned (D-015); upgrade only as an explicit step
+- Open/issue: `--templates` path written but not exercised (out of scope until web export)
 
 ### bootstrap — done
 - Has: CLAUDE.md, docs/ (PROJECT, DECISIONS, SCHEDULED, steps/phase-0), tools/progress.py
