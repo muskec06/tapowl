@@ -39,7 +39,7 @@ class ScaffoldTest(unittest.TestCase):
             self.assertTrue((self.game / rel).exists(), rel)
         assets = json.loads((self.game / "assets.json").read_text())["assets"]
         self.assertEqual([a["path"] for a in assets],
-                         ["synth:tap", "synth:pop", "synth:success", "synth:fail"])
+                         ["project/icon.svg", "synth:tap", "synth:pop", "synth:success", "synth:fail"])
         self.assertTrue(all(a["source"] and a["license"] for a in assets))
 
     def test_placeholders_filled(self):

@@ -114,6 +114,12 @@
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG)",
       "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/icon.svg",
+      "kind": "image",
+      "source": "drawn by hand as SVG for tapowl (scallop from art/shape_0.svg)",
+      "license": "AGPL-3.0-or-later"
     }
   ]
 }

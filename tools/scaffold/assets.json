@@ -1,1 +1,11 @@
-{"schema": 1, "assets": []}
+{
+  "schema": 1,
+  "assets": [
+    {
+      "path": "project/icon.svg",
+      "kind": "image",
+      "source": "drawn by hand as SVG for tapowl (placeholder)",
+      "license": "AGPL-3.0-or-later"
+    }
+  ]
+}
