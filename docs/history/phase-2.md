@@ -1,4 +1,24 @@
-# Phase 2 — older handoff notes
+# Phase 2 — history
+
+## Phase 2 — First game end to end
+
+Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game that
+`tools/registry.py next` names.
+
+| Step | Status | Commit |
+| --- | --- | --- |
+| [01-brief-rubric](../steps/phase-2/01-brief-rubric.md) | done | eda590c |
+| [02-game-brief](../steps/phase-2/02-game-brief.md) | done | 5ed3752 |
+| [03-game-greybox](../steps/phase-2/03-game-greybox.md) | done | 262c0ec |
+| [04-game-content](../steps/phase-2/04-game-content.md) | done | 1752187 |
+| [05-feel-checklist](../steps/phase-2/05-feel-checklist.md) | done | e131078 |
+| [06-game-polish](../steps/phase-2/06-game-polish.md) | done | e2010e3 |
+| [07-store-assets](../steps/phase-2/07-store-assets.md) | done | e36fe72 |
+| [08-game-verified](../steps/phase-2/08-game-verified.md) | done | 864f9b7 |
+| [09-game-demo](../steps/phase-2/09-game-demo.md) | done | 0697917 |
+| [10-phase-3-plan](../steps/phase-2/10-phase-3-plan.md) | done | HASH |
+
+## Older handoff notes
 
 ### 01-brief-rubric — done (eda590c)
 - Has: tools/scaffold/design/brief.md (7 sections), docs/rubric.md (6 criteria, pass 22/30,
@@ -26,3 +46,10 @@
   tests/web_plan.gd updated from the template) → verify --stage → stage.py advance
 - Run: python3 tools/store.py <id> check
 - Decision: D-031; screenshots 1080x1920 JPEG q85 (sort sample: 4 shots, 0.26 MB)
+
+### 08-game-verified — done (864f9b7)
+- Has: tide-pools at stage demo; store/listing.json EN/TR, store/screenshots (4 JPEG,
+  0.3 MB); tests/web_plan.gd synced with the template (--phone); all 13 gates pass
+- Next step uses: web.yml publishes demo-stage games; web_play against the Pages URL
+- Run: python3 tools/verify.py tide-pools --stage
+- Open/issue: hook/meta reward (brief review) still open; web export 32.5 MB (wasm 32 MB)

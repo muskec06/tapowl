@@ -3,10 +3,10 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-2/10-phase-3-plan
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-14-phase-2-interim-2.md
-**Completed phases:** 0, 1 (tables in docs/history/phase-0.md, phase-1.md)
+**Next step:** phase-3/01-android-apk
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-14-phase-2-final.md
+**Completed phases:** 0, 1, 2 (tables in docs/history/phase-0.md, phase-1.md, phase-2.md)
 
 ## Phases
 
@@ -14,33 +14,38 @@ Rules: CLAUDE.md → "Session order".
 | --- | --- | --- |
 | 0 | Foundation (toolchain, manifest, scaffold, bots, gates v0, web demo) | done |
 | 1 | Kit and first template (sort puzzle) | done |
-| 2 | First game end to end | active |
-| 3 | Android (build, emulator, size) | pending |
+| 2 | First game end to end | done |
+| 3 | Android (build, emulator, size) | active |
 | 4 | Asset pipeline (audio, generated art) | pending |
 | 5 | More templates (block, merge) | pending |
 | 6 | Automation (idea queue, scheduled tasks) | pending |
 | 7 | Release (ads, billing, consent, closed test) | pending |
 | 8 | Scale (further templates, tuning, iOS) | pending |
 
-## Phase 2 — First game end to end
+## Phase 3 — Android
 
-Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game that
-`tools/registry.py next` names.
+Step 07 runs as CLAUDE.md "Game step" on tide-pools. Emulator and Android builds run
+only in GitHub Actions (D-005).
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-brief-rubric](steps/phase-2/01-brief-rubric.md) | done | eda590c |
-| [02-game-brief](steps/phase-2/02-game-brief.md) | done | 5ed3752 |
-| [03-game-greybox](steps/phase-2/03-game-greybox.md) | done | 262c0ec |
-| [04-game-content](steps/phase-2/04-game-content.md) | done | 1752187 |
-| [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | done | e131078 |
-| [06-game-polish](steps/phase-2/06-game-polish.md) | done | e2010e3 |
-| [07-store-assets](steps/phase-2/07-store-assets.md) | done | e36fe72 |
-| [08-game-verified](steps/phase-2/08-game-verified.md) | done | 864f9b7 |
-| [09-game-demo](steps/phase-2/09-game-demo.md) | done | 0697917 |
-| [10-phase-3-plan](steps/phase-2/10-phase-3-plan.md) | pending | |
+| [01-android-apk](steps/phase-3/01-android-apk.md) | pending | |
+| [02-emulator-smoke](steps/phase-3/02-emulator-smoke.md) | pending | |
+| [03-aab-build](steps/phase-3/03-aab-build.md) | pending | |
+| [04-size-budget](steps/phase-3/04-size-budget.md) | pending | |
+| [05-slim-template-build](steps/phase-3/05-slim-template-build.md) | pending | |
+| [06-slim-template-use](steps/phase-3/06-slim-template-use.md) | pending | |
+| [07-game-android](steps/phase-3/07-game-android.md) | pending | |
+| [08-phase-4-plan](steps/phase-3/08-phase-4-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 10-phase-3-plan — done (HASH)
+- Has: docs/steps/phase-3/01..08 (APK, emulator smoke, AAB, size, slim template build/use,
+  game Android, phase-4 plan); Phase 2 table and notes in docs/history/phase-2.md
+- Report: docs/reports/2026-12-14-phase-2-final.md
+- Next step uses: tools/godot-version.json pins (range fetch as web, D-022); android.yml
+- Open/issue: release signing needs GitHub Secrets from the user (Phase 7)
 
 ### fix-touch-tap — done (a965378)
 - Bug (user report): on phones a pool tap did nothing useful; Godot sends a touch and an
@@ -59,13 +64,6 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
   in the session scratchpad only, not in the repo)
 - Run: python3 tools/web_play.py tide-pools --url https://muskec06.github.io/tapowl/tide-pools/
 - Next step uses: phase-2/10 writes docs/steps/phase-3/ from PROJECT.md (Android)
-
-### 08-game-verified — done (864f9b7)
-- Has: tide-pools at stage demo; store/listing.json EN/TR, store/screenshots (4 JPEG,
-  0.3 MB); tests/web_plan.gd synced with the template (--phone); all 13 gates pass
-- Next step uses: web.yml publishes demo-stage games; web_play against the Pages URL
-- Run: python3 tools/verify.py tide-pools --stage
-- Open/issue: hook/meta reward (brief review) still open; web export 32.5 MB (wasm 32 MB)
 
 ## Tried and dropped
 
