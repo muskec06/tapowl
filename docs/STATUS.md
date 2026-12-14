@@ -34,13 +34,13 @@ Rules: CLAUDE.md → "Session order".
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | done | e8dab89 |
 | [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | done | e9c7dd6 |
 | [08-sort-generator](steps/phase-1/08-sort-generator.md) | done | facd391 |
-| [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | done | HASH |
+| [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | done | 924c2a2 |
 | [10-gates-ui](steps/phase-1/10-gates-ui.md) | pending | |
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
 
-### 09-sort-scenes — done (HASH)
+### 09-sort-scenes — done (924c2a2)
 - Has: sort scenes/level.gd (tubes from state, tap select/move, undo 3 free then rewarded,
   restart, hint = rewarded selection), result.gd (stars); art/*.svg (item, 8 shapes, tube,
   star) in assets.json; ui/items.json colors; rules.result stars vs par, complete_tubes
