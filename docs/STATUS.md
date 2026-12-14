@@ -35,12 +35,12 @@ Rules: CLAUDE.md → "Session order".
 | [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | done | e9c7dd6 |
 | [08-sort-generator](steps/phase-1/08-sort-generator.md) | done | facd391 |
 | [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | done | 924c2a2 |
-| [10-gates-ui](steps/phase-1/10-gates-ui.md) | done | HASH |
+| [10-gates-ui](steps/phase-1/10-gates-ui.md) | done | fe030f6 |
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
 
-### 10-gates-ui — done (HASH)
+### 10-gates-ui — done (fe030f6)
 - Has: kit/bridge/ui_dump.gd (UI/LINKS lines), kit/bridge/onboarding.gd, Flow.dry_run/requests;
   verify gates input, onboarding, readability (input_problems, readability_problems, contrast)
   in STAGE_GATES polish+; level screens of blank and sort gain a Menu button and
