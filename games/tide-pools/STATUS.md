@@ -14,7 +14,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
-### demo — done (HASH)
+### demo — done (0697917)
 - Link: https://muskec06.github.io/tapowl/tide-pools/ (site index lists it as sort · demo)
 - Pages run at 390x844 (web_play --url): level 1 solved in 7 moves, 3 stars, no console errors
 - Export: web 32.5 MB (wasm 32.0 MB, pck 0.15 MB); store screenshots 0.3 MB
