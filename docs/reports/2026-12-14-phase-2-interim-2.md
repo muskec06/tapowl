@@ -10,7 +10,7 @@ at stage demo with an EN/TR store draft and four phone screenshots.
 | 05-feel-checklist | feel checklist, tools/feel.py, feel gate; kit 0.9.1 reduce-motion fix | e131078 |
 | 06-game-polish | beach palette, creature symbols, gate/sand art, feel review 12/13 | e2010e3 |
 | 07-store-assets | listing template, tools/store.py, store gate, phone-size web plan | e36fe72 |
-| 08-game-verified | tide-pools listing EN/TR, 4 screenshots, stage demo | HASH |
+| 08-game-verified | tide-pools listing EN/TR, 4 screenshots, stage demo | 864f9b7 |
 
 ## Numbers
 - Steps: 8/10

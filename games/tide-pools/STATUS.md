@@ -14,7 +14,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
-### verified — done (HASH)
+### verified — done (864f9b7)
 - Has: store/listing.json EN/TR (from the brief; free-to-play terms match level.gd: 3 undos,
   rewarded hint/undo/gate, interstitial from level 5), store/screenshots 4x1080x1920 (0.3 MB)
 - tests/web_plan.gd synced with the template (--phone WxH for store shots)

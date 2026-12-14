@@ -36,13 +36,13 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | done | e131078 |
 | [06-game-polish](steps/phase-2/06-game-polish.md) | done | e2010e3 |
 | [07-store-assets](steps/phase-2/07-store-assets.md) | done | e36fe72 |
-| [08-game-verified](steps/phase-2/08-game-verified.md) | done | HASH |
+| [08-game-verified](steps/phase-2/08-game-verified.md) | done | 864f9b7 |
 | [09-game-demo](steps/phase-2/09-game-demo.md) | pending | |
 | [10-phase-3-plan](steps/phase-2/10-phase-3-plan.md) | pending | |
 
 ## Latest handoff notes
 
-### 08-game-verified — done (HASH)
+### 08-game-verified — done (864f9b7)
 - Has: tide-pools at stage demo; store/listing.json EN/TR, store/screenshots (4 JPEG,
   0.3 MB); tests/web_plan.gd synced with the template (--phone); all 13 gates pass
 - Next step uses: web.yml publishes demo-stage games; web_play against the Pages URL
