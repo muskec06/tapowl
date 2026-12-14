@@ -46,7 +46,15 @@ jobs:
           key: godot-web-${{ hashFiles('tools/godot-version.json') }}
       - name: Setup Godot and web template
         run: tools/setup_godot.sh --web
-      - name: Tool tests with Godot (smoke, scaffold, gates, web export)
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Playwright and Chromium (scripted touch play of web exports)
+        run: |
+          npm install -g playwright@1.63.0
+          echo "NODE_PATH=$(npm root -g)" >> "$GITHUB_ENV"
+          "$(npm root -g)/playwright/cli.js" install --with-deps chromium
+      - name: Tool tests with Godot (smoke, scaffold, gates, web export, touch play)
         run: python3 -m unittest discover -s tools -q
 
   games:
