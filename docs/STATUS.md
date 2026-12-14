@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-3/01-android-apk
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-3/02-emulator-smoke
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-2-final.md
 **Completed phases:** 0, 1, 2 (tables in docs/history/phase-0.md, phase-1.md, phase-2.md)
 
@@ -29,7 +29,7 @@ only in GitHub Actions (D-005).
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-android-apk](steps/phase-3/01-android-apk.md) | pending | |
+| [01-android-apk](steps/phase-3/01-android-apk.md) | done | b810ea9 |
 | [02-emulator-smoke](steps/phase-3/02-emulator-smoke.md) | pending | |
 | [03-aab-build](steps/phase-3/03-aab-build.md) | pending | |
 | [04-size-budget](steps/phase-3/04-size-budget.md) | pending | |
@@ -39,6 +39,15 @@ only in GitHub Actions (D-005).
 | [08-phase-4-plan](steps/phase-3/08-phase-4-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 01-android-apk — done (b810ea9)
+- Has: tools/export_android.py (export, preset_text, missing, package_name, version_code,
+  exportable), android.yml (push/nightly/manual: tests + APKs of verified+ games, artifact
+  apk-debug, size table in the job summary), setup_godot.sh --android, godot.run(env=)
+- Icons: scaffold project/icon.svg placeholder; tide-pools scallop icon (feel re-reviewed)
+- Run: python3 tools/export_android.py tide-pools --abi x86_64 (needs ANDROID_HOME)
+- Decision: D-033; tide-pools debug APK 53.2 MB (2 ABIs, stock template)
+- Open/issue: no SDK in the session container; the APK test runs only in android.yml
 
 ### 10-phase-3-plan — done (09b9f0a)
 - Has: docs/steps/phase-3/01..08 (APK, emulator smoke, AAB, size, slim template build/use,
@@ -56,14 +65,6 @@ only in GitHub Actions (D-005).
 - Test: test_sort touch_play_wins_level_1; tide-pools feel re-reviewed 12/13. Decision: D-032
 - CI: godot job installs Playwright; kit 0.9.2 runner prints "trace" (state hash) so the
   rules gate no longer passes a randomized game by chance (CI flake). tide-pools keeps kit 0.9.1
-
-### 09-game-demo — done (0697917)
-- Has: web_play.py --url (play a published demo; page_url), README "Games" table with links;
-  tide-pools demo live at https://muskec06.github.io/tapowl/tide-pools/ (index: sort · demo)
-- Pages run 390x844: level 1 won in 7 moves, 3 stars, 0 console errors (result.png kept
-  in the session scratchpad only, not in the repo)
-- Run: python3 tools/web_play.py tide-pools --url https://muskec06.github.io/tapowl/tide-pools/
-- Next step uses: phase-2/10 writes docs/steps/phase-3/ from PROJECT.md (Android)
 
 ## Tried and dropped
 

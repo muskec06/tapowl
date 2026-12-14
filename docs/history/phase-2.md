@@ -53,3 +53,11 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 - Next step uses: web.yml publishes demo-stage games; web_play against the Pages URL
 - Run: python3 tools/verify.py tide-pools --stage
 - Open/issue: hook/meta reward (brief review) still open; web export 32.5 MB (wasm 32 MB)
+
+### 09-game-demo — done (0697917)
+- Has: web_play.py --url (play a published demo; page_url), README "Games" table with links;
+  tide-pools demo live at https://muskec06.github.io/tapowl/tide-pools/ (index: sort · demo)
+- Pages run 390x844: level 1 won in 7 moves, 3 stars, 0 console errors (result.png kept
+  in the session scratchpad only, not in the repo)
+- Run: python3 tools/web_play.py tide-pools --url https://muskec06.github.io/tapowl/tide-pools/
+- Next step uses: phase-2/10 writes docs/steps/phase-3/ from PROJECT.md (Android)
