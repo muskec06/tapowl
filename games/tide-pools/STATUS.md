@@ -7,12 +7,21 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | --- | --- |
 | brief | done |
 | greybox | done |
-| content | pending |
+| content | done |
 | polish | pending |
 | verified | pending |
 | demo | pending |
 
 ## Latest handoff notes
+
+### content — done (HASH)
+- Has: playtest levels 60 (curve 3→7 kinds, solver steps 7→25, flat 25 from level 30);
+  themed EN/TR text (pools, creatures), intro lines at levels 1/21/36 (TUTORIAL, BURIED,
+  GATE via level.gd _intro_key); monetization rewarded hint, undo, extra_container
+- Next step uses: polish: palette/items.json, creature SVGs, gate and sand visuals, feel
+- Run: python3 tools/levels.py tide-pools --dump 60; python3 tools/verify.py tide-pools --stage
+- Open/issue: steps flat after 30 (7 kinds cap from brief); difficulty there comes from
+  buried items and the gate only; meta reward for the hook still open (polish)
 
 ### greybox — done (262c0ec)
 - Has: rules/generator.gd flags HIDDEN_FROM 21 (1 buried/pool), HIDDEN_DEEP_FROM 41 (2),
@@ -31,9 +40,5 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Run: python3 tools/verify.py tide-pools --stage
 - Open/issue: reviewer: weak hook after level 24 (only flags + backdrop); add a visible
   meta reward (e.g. beach collection) at content or polish
-
-### scaffold — done
-- Has: project/ from template sort, kit 0.9.0 in project/addons/tapowl_kit/
-- Next step: brief (design/brief.md)
 
 ## Tried and dropped

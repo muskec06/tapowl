@@ -4,7 +4,7 @@
   "title": "Tide Pools",
   "template": "sort",
   "theme": "shells and sea stars sorted into rock pools at low tide",
-  "stage": "content",
+  "stage": "polish",
   "state": "active",
   "created": "2026-12-14",
   "updated": "2026-12-14",
@@ -23,7 +23,7 @@
     "episodes": 10,
     "max_steps": 200,
     "seed": 1,
-    "levels": 30,
+    "levels": 60,
     "difficulty": {
       "random_max_win": 1.0,
       "greedy_min_win": 1.0
@@ -52,6 +52,9 @@
     "size": "pass",
     "launch": "pass",
     "rules": "pass",
-    "solvable": "pass"
+    "solvable": "pass",
+    "difficulty": "pass",
+    "i18n": "pass",
+    "monetization": "pass"
   }
 }

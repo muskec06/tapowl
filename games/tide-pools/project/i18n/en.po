@@ -7,10 +7,10 @@ msgid "TITLE"
 msgstr "Tide Pools"
 
 msgid "WON"
-msgstr "Solved!"
+msgstr "Pools sorted!"
 
 msgid "LOST"
-msgstr "Too far!"
+msgstr "No moves left"
 
 msgid "PLAY"
 msgstr "Play"
@@ -25,13 +25,13 @@ msgid "MENU"
 msgstr "Menu"
 
 msgid "GOAL"
-msgstr "Sort every color into its own tube."
+msgstr "Give every creature its own pool."
 
 msgid "HELP"
 msgstr "How to play"
 
 msgid "HOW"
-msgstr "Tap a tube, then another. The top color moves onto an empty tube or the same color. Fill each tube with one color."
+msgstr "Tap a pool, then another. The top creatures move onto an empty pool or the same kind. Fill each pool with one kind."
 
 msgid "LEVEL_N"
 msgstr "Level %d"
@@ -46,7 +46,7 @@ msgid "HINT"
 msgstr "Hint"
 
 msgid "HINT_TEXT"
-msgstr "Move %d → %d"
+msgstr "Pool %d → pool %d"
 
 msgid "UNDO_N"
 msgstr "Undo (%d)"
@@ -58,4 +58,10 @@ msgid "STARS"
 msgstr "Stars: %d of 3"
 
 msgid "TUTORIAL"
-msgstr "Tap the tube the arrow points at."
+msgstr "Tap the pool the arrow points at."
+
+msgid "BURIED"
+msgstr "Some creatures hide in the sand. Move the one above to find them."
+
+msgid "GATE"
+msgstr "A tide gate holds an extra pool. You can solve the level without it."

@@ -5,6 +5,7 @@
 extends Control
 
 const Rules := preload("res://rules/rules.gd")
+const Generator := preload("res://rules/generator.gd")
 const ITEM := preload("res://art/item.svg")
 const TUBE := preload("res://art/tube.svg")
 const POINTER := preload("res://art/pointer.svg")
@@ -50,7 +51,7 @@ func _ready() -> void:
 		UI.popup(self, tr("HELP"), tr("HOW"), [[tr("KIT_OK"), null]]))
 	help.custom_minimum_size.x = UI.min_touch
 	top.add_child(help)
-	var goal := UI.label(tr("TUTORIAL" if level == 1 else "GOAL"), "body", true)
+	var goal := UI.label(tr(_intro_key()), "body", true)
 	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(goal)
 	grid = VBoxContainer.new()
@@ -78,6 +79,17 @@ func _ready() -> void:
 	pointer.visible = false
 	add_child(pointer)
 	_refresh()
+
+
+## The line under the title: a tutorial or a new-mechanic note on its first level.
+func _intro_key() -> String:
+	if level == 1:
+		return "TUTORIAL"
+	if level == Generator.HIDDEN_FROM:
+		return "BURIED"
+	if level == Generator.GATE_FROM:
+		return "GATE"
+	return "GOAL"
 
 
 func _load_colors() -> void:

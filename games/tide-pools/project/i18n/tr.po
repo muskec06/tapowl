@@ -7,10 +7,10 @@ msgid "TITLE"
 msgstr "Gelgit Havuzları"
 
 msgid "WON"
-msgstr "Çözüldü!"
+msgstr "Havuzlar düzenlendi!"
 
 msgid "LOST"
-msgstr "Fazla gittin!"
+msgstr "Hamle kalmadı"
 
 msgid "PLAY"
 msgstr "Oyna"
@@ -25,13 +25,13 @@ msgid "MENU"
 msgstr "Menü"
 
 msgid "GOAL"
-msgstr "Her rengi kendi tüpüne ayır."
+msgstr "Her canlıyı kendi havuzuna yerleştir."
 
 msgid "HELP"
 msgstr "Nasıl oynanır"
 
 msgid "HOW"
-msgstr "Bir tüpe, sonra başka birine dokun. Üstteki renk boş tüpe ya da aynı rengin üstüne geçer. Her tüpü tek renkle doldur."
+msgstr "Bir havuza, sonra başka birine dokun. Üstteki canlılar boş havuza ya da aynı türün üstüne geçer. Her havuzu tek türle doldur."
 
 msgid "LEVEL_N"
 msgstr "Seviye %d"
@@ -46,7 +46,7 @@ msgid "HINT"
 msgstr "İpucu"
 
 msgid "HINT_TEXT"
-msgstr "%d → %d taşı"
+msgstr "Havuz %d → havuz %d"
 
 msgid "UNDO_N"
 msgstr "Geri al (%d)"
@@ -58,4 +58,10 @@ msgid "STARS"
 msgstr "Yıldız: %d / 3"
 
 msgid "TUTORIAL"
-msgstr "Okun gösterdiği tüpe dokun."
+msgstr "Okun gösterdiği havuza dokun."
+
+msgid "BURIED"
+msgstr "Bazı canlılar kumun altında. Üstündekini taşıyınca ortaya çıkar."
+
+msgid "GATE"
+msgstr "Gelgit kapısının ardında fazladan bir havuz var. Bölüm onsuz da çözülür."
