@@ -14,7 +14,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
-### content — done (HASH)
+### content — done (1752187)
 - Has: playtest levels 60 (curve 3→7 kinds, solver steps 7→25, flat 25 from level 30);
   themed EN/TR text (pools, creatures), intro lines at levels 1/21/36 (TUTORIAL, BURIED,
   GATE via level.gd _intro_key); monetization rewarded hint, undo, extra_container

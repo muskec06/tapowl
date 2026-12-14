@@ -32,7 +32,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [01-brief-rubric](steps/phase-2/01-brief-rubric.md) | done | eda590c |
 | [02-game-brief](steps/phase-2/02-game-brief.md) | done | 5ed3752 |
 | [03-game-greybox](steps/phase-2/03-game-greybox.md) | done | 262c0ec |
-| [04-game-content](steps/phase-2/04-game-content.md) | done | HASH |
+| [04-game-content](steps/phase-2/04-game-content.md) | done | 1752187 |
 | [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | pending | |
 | [06-game-polish](steps/phase-2/06-game-polish.md) | pending | |
 | [07-store-assets](steps/phase-2/07-store-assets.md) | pending | |

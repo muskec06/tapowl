@@ -11,7 +11,7 @@ template, and 60 generated levels that pass every content gate.
 | 01-brief-rubric | brief template, reviewer rubric, brief gate, tools/stage.py advance | eda590c |
 | 02-game-brief | tide-pools scaffolded, brief reviewed 26/30, stage greybox | 5ed3752 |
 | 03-game-greybox | buried items (21+), tide gate (36+) with rewarded unlock; undo fix | 262c0ec |
-| 04-game-content | 60 levels, themed EN/TR text, intro lines, stage polish | HASH |
+| 04-game-content | 60 levels, themed EN/TR text, intro lines, stage polish | 1752187 |
 
 ## Numbers
 - Steps: 4/10
