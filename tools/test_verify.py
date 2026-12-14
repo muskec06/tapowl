@@ -158,7 +158,8 @@ class PlainGatesTest(Base):
 @unittest.skipUnless(HAS_GODOT or REQUIRED, "Godot not installed; run tools/setup_godot.sh")
 class GodotGatesTest(Base):
     def test_all_pass_on_blank(self):
-        results, out = self.run_gates(*verify.GATES)
+        # The brief gate needs a written, reviewed brief (tools/test_review.py).
+        results, out = self.run_gates(*[g for g in verify.GATES if g != "brief"])
         self.assertEqual(set(results.values()), {"pass"}, out)
 
     def test_i18n_passes_with_layout(self):

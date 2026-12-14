@@ -18,6 +18,7 @@ import godot
 import kit_sync
 import manifest
 import playtest
+import review
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZE_LIMIT = 5 * 1024 * 1024  # D-014
@@ -48,13 +49,13 @@ MIN_TEXT_CSS = 14  # smallest text role (captions); body text is 16
 LARGE_TEXT_CSS = 24  # WCAG large text: contrast 3.0 is enough from here
 DEFAULT_DIFFICULTY = {"random_max_win": 0.3, "greedy_min_win": 0.9}
 
-# Gates required to leave each stage (cumulative). Brief also needs the reviewer
-# rubric, and later stages gain input/onboarding/readability/monetization gates.
+# Gates required to leave each stage (cumulative from greybox on). Brief needs the
+# reviewed brief (tools/review.py); polish and later add the UI gates.
 _GREYBOX = ["launch", "rules", "solvable", "size"]
 _CONTENT = _GREYBOX + ["difficulty", "i18n", "monetization"]
 _POLISH = _CONTENT + ["input", "onboarding", "readability"]
 STAGE_GATES = {
-    "brief": ["size"],
+    "brief": ["brief", "size"],
     "greybox": _GREYBOX,
     "content": _CONTENT,
     "polish": _POLISH,
@@ -466,7 +467,13 @@ def gate_onboarding(ctx):
     return True, f"hint-only bot won level 1 in {report['presses']} presses"
 
 
+def gate_brief(ctx):
+    """design/brief.md complete and scored above the rubric line by a reviewer."""
+    return review.check(ctx.dir)
+
+
 GATES = {
+    "brief": gate_brief,
     "launch": gate_launch,
     "rules": gate_rules,
     "solvable": gate_solvable,

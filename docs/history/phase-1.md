@@ -85,3 +85,12 @@
 - Run: python3 tools/levels.py <id> --dump 30 (table in games/<id>/build/logs/)
 - Decision: D-027; tubes dealt from a shuffled solved set (not reverse moves): same shape
   every time, solver proves it anyway; 30 levels: 3→7 colors, steps 7→25, all in band
+
+### 09-sort-scenes — done (924c2a2)
+- Has: sort scenes/level.gd (tubes from state, tap select/move, undo 3 free then rewarded,
+  restart, hint = rewarded selection), result.gd (stars); art/*.svg (item, 8 shapes, tube,
+  star) in assets.json; ui/items.json colors; rules.result stars vs par, complete_tubes
+- Next step uses: tools/web_play.py <id> (game's tests/web_plan.gd prints PLAN taps/shots)
+- Run: python3 tools/web_play.py <id> --scale 2 (shots in games/<id>/build/logs/web_play)
+- Decision: one shape per color for color-blind play; browser run checked locally only
+  (level 1 solved in 7 taps pairs, 3 stars, no console errors); not in CI yet

@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-2/01-brief-rubric
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-2/02-game-brief
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-1-final.md
 **Completed phases:** 0, 1 (tables in docs/history/phase-0.md, phase-1.md)
 
@@ -29,7 +29,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-brief-rubric](steps/phase-2/01-brief-rubric.md) | pending | |
+| [01-brief-rubric](steps/phase-2/01-brief-rubric.md) | done | HASH |
 | [02-game-brief](steps/phase-2/02-game-brief.md) | pending | |
 | [03-game-greybox](steps/phase-2/03-game-greybox.md) | pending | |
 | [04-game-content](steps/phase-2/04-game-content.md) | pending | |
@@ -41,6 +41,15 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [10-phase-3-plan](steps/phase-2/10-phase-3-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 01-brief-rubric — done (HASH)
+- Has: tools/scaffold/design/brief.md (7 sections), docs/rubric.md (6 criteria, pass 22/30,
+  min 3), tools/review.py (record, check, brief_hash), verify gate `brief` (brief stage),
+  tools/stage.py (advance: stage gates recorded, next stage, game STATUS row, REGISTRY)
+- Next step uses: newgame → write brief → reviewer subagent with rubric + brief only →
+  `review.py <id> record '<json>'` → `stage.py <id> advance`
+- Run: python3 tools/stage.py <id> advance
+- Decision: D-029
 
 ### 11-phase-2-plan — done (66472da)
 - Has: docs/steps/phase-2/01..10 (platform: brief-rubric, feel-checklist, store-assets,
@@ -58,15 +67,6 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 - Next step uses: verify --stage polish now needs all 10 gates
 - Run: python3 tools/verify.py <id> --only input,onboarding,readability
 - Decision: D-028; minimum text 14 css px (caption role), body stays 16 (D-024)
-
-### 09-sort-scenes — done (924c2a2)
-- Has: sort scenes/level.gd (tubes from state, tap select/move, undo 3 free then rewarded,
-  restart, hint = rewarded selection), result.gd (stars); art/*.svg (item, 8 shapes, tube,
-  star) in assets.json; ui/items.json colors; rules.result stars vs par, complete_tubes
-- Next step uses: tools/web_play.py <id> (game's tests/web_plan.gd prints PLAN taps/shots)
-- Run: python3 tools/web_play.py <id> --scale 2 (shots in games/<id>/build/logs/web_play)
-- Decision: one shape per color for color-blind play; browser run checked locally only
-  (level 1 solved in 7 taps pairs, 3 stars, no console errors); not in CI yet
 
 ## Tried and dropped
 

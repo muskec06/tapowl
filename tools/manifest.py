@@ -35,7 +35,7 @@ SCHEMA = 1
 STAGES = ("brief", "greybox", "content", "polish", "verified", "demo", "release")
 STATES = ("active", "partial", "paused")
 TEMPLATES = ("blank", "sort", "block", "merge")  # blank: pipeline tests only
-GATES = ("launch", "rules", "solvable", "difficulty", "input", "onboarding",
+GATES = ("brief", "launch", "rules", "solvable", "difficulty", "input", "onboarding",
          "readability", "i18n", "size", "monetization")
 GATE_RESULTS = ("pass", "fail")
 REWARDED = ("hint", "undo", "extra_move", "continue", "extra_container", "double_reward")
