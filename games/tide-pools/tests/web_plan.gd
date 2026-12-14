@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Browser play plan for tools/web_play.py: lays out the menu and level 1 at the 390x844
+# phone size headless, then prints `PLAN {"steps":[...]}` with CSS-pixel taps that press
+# Play and solve level 1 with the rules hint, and the screenshots to take on the way.
+# godot --headless --path project --script <this file>
+extends SceneTree
+
+const PHONE := Vector2(390, 844)
+const LEVEL := 1
+
+
+func _init() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	while not root.has_node("Flow") or not root.has_node("UI"):
+		await process_frame
+	var flow: Node = root.get_node("Flow")
+	var width: float = ProjectSettings.get_setting("display/window/size/viewport_width")
+	var size := Vector2(width, roundf(width * PHONE.y / PHONE.x))
+	var css := PHONE.x / width
+	var steps := []
+	var menu := await _build(flow, "menu", size)
+	for b in menu.find_children("*", "Button", true, false):
+		if b.text == menu.tr("PLAY"):
+			steps.append(_tap(b.get_global_rect().get_center() * css, 1500))
+	steps.append({"shot": "level-start"})
+	var level := await _build(flow, "level", size)
+	var centers := []
+	for t in level.tube_nodes:
+		centers.append(t.root.get_global_rect().get_center() * css)
+	var state: Dictionary = level.state
+	var moves := 0
+	while not level.rules.is_done(state):
+		var move: Vector2i = level.rules.hint(state)
+		steps.append(_tap(centers[move.x], 350))
+		if moves == 2:
+			steps.append({"shot": "level-mid"})
+		steps.append(_tap(centers[move.y], 450))
+		state = level.rules.apply(state, move)
+		moves += 1
+	steps.append({"wait": 3500})
+	steps.append({"shot": "result"})
+	print("PLAN " + JSON.stringify({"level": LEVEL, "moves": moves, "steps": steps}))
+	quit(0)
+
+
+func _build(flow: Node, screen: String, size: Vector2) -> Control:
+	flow.params = {"level": LEVEL}
+	var viewport := SubViewport.new()
+	viewport.size = Vector2i(size)
+	viewport.disable_3d = true
+	root.add_child(viewport)
+	var holder := Control.new()
+	holder.theme = root.get_node("UI").theme
+	holder.size = size
+	viewport.add_child(holder)
+	var node: Control = load(flow.screen_path(screen)).instantiate()
+	holder.add_child(node)
+	for i in 4:
+		await process_frame
+	return node
+
+
+func _tap(at: Vector2, wait_ms: int) -> Dictionary:
+	return {"tap": [snappedf(at.x, 0.1), snappedf(at.y, 0.1)], "wait": wait_ms}

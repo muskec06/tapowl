@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "TITLE"
+msgstr "Gelgit Havuzları"
+
+msgid "WON"
+msgstr "Çözüldü!"
+
+msgid "LOST"
+msgstr "Fazla gittin!"
+
+msgid "PLAY"
+msgstr "Oyna"
+
+msgid "NEXT"
+msgstr "Sonraki"
+
+msgid "RETRY"
+msgstr "Tekrar"
+
+msgid "MENU"
+msgstr "Menü"
+
+msgid "GOAL"
+msgstr "Her rengi kendi tüpüne ayır."
+
+msgid "HELP"
+msgstr "Nasıl oynanır"
+
+msgid "HOW"
+msgstr "Bir tüpe, sonra başka birine dokun. Üstteki renk boş tüpe ya da aynı rengin üstüne geçer. Her tüpü tek renkle doldur."
+
+msgid "LEVEL_N"
+msgstr "Seviye %d"
+
+msgid "STEPS_ONE"
+msgstr "{n} hamle"
+
+msgid "STEPS_OTHER"
+msgstr "{n} hamle"
+
+msgid "HINT"
+msgstr "İpucu"
+
+msgid "HINT_TEXT"
+msgstr "%d → %d taşı"
+
+msgid "UNDO_N"
+msgstr "Geri al (%d)"
+
+msgid "RESTART"
+msgstr "Baştan"
+
+msgid "STARS"
+msgstr "Yıldız: %d / 3"
+
+msgid "TUTORIAL"
+msgstr "Okun gösterdiği tüpe dokun."

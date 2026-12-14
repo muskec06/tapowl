@@ -1,0 +1,10 @@
+{
+  "note": "Default sound table. A game overrides entries in res://audio/sounds.json. Values are res:// paths or synth:<preset> (generated in code by kit/audio/synth.gd).",
+  "sfx": {
+    "tap": "synth:tap",
+    "pop": "synth:pop",
+    "success": "synth:success",
+    "fail": "synth:fail"
+  },
+  "music": {}
+}

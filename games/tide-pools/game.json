@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "tide-pools",
+  "title": "Tide Pools",
+  "template": "sort",
+  "theme": "shells and sea stars sorted into rock pools at low tide",
+  "stage": "greybox",
+  "state": "active",
+  "created": "2026-12-14",
+  "updated": "2026-12-14",
+  "version": "0.1.0",
+  "kit_version": "0.9.0",
+  "locales": [
+    "en",
+    "tr"
+  ],
+  "viewport": {
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait"
+  },
+  "playtest": {
+    "episodes": 10,
+    "max_steps": 200,
+    "seed": 1,
+    "levels": 30,
+    "difficulty": {
+      "random_max_win": 1.0,
+      "greedy_min_win": 1.0
+    }
+  },
+  "monetization": {
+    "rewarded": [
+      "hint",
+      "undo"
+    ],
+    "interstitial": {
+      "first_level": 5,
+      "every_levels": 3
+    },
+    "products": [
+      {
+        "id": "remove_ads",
+        "type": "non_consumable",
+        "price_usd": 2.99
+      }
+    ]
+  },
+  "gates": {
+    "brief": "pass",
+    "size": "pass"
+  }
+}
