@@ -1,9 +1,10 @@
 
 
-### 05-kit-i18n — done (30294f4)
-- Has: kit/i18n/i18n.gd (I18n), kit/i18n/{en,tr}.po (KIT_* keys), kit settings screen with
-  Flow kit-screen fallback and `Flow.reload()`, kit/bridge/i18n_measure.gd; i18n gate checks
-  placeholders and 390x844 layout; toast label no longer wraps (bug found by the gate); kit 0.6.0
-- Next step uses: kit screens dir for any kit-provided popup/screen; KIT_ keys for kit text
-- Run: python3 tools/verify.py <id> --only i18n
-- Decision: D-025 KIT_ key prefix; layout check by building screens per locale headless
+### 06-kit-monetization — done (e8dab89)
+- Has: kit/money/{ads,iap,analytics,consent,fake_providers}.gd (autoloads Consent, Analytics,
+  Iap, Ads), kit/bridge/ads_replay.gd, kit_sync writes project/monetization.json; gate
+  `monetization` (static scan, config sync, replay rules) in content+ stages; blank Hint button
+  offers a rewarded video; Save gains stats/purchases/consent; kit 0.7.0
+- Next step uses: sort template must call Ads.offer_rewarded / on_level_end only
+- Run: python3 tools/verify.py <id> --only monetization
+- Decision: D-026 opt-in by construction (offer_rewarded popup); rules re-checked in Python

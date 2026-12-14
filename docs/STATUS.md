@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-1/09-sort-scenes
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-1/10-gates-ui
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-1-interim-2.md
 **Completed phases:** 0 (table in docs/history/phase-0.md)
 
@@ -34,11 +34,20 @@ Rules: CLAUDE.md → "Session order".
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | done | e8dab89 |
 | [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | done | e9c7dd6 |
 | [08-sort-generator](steps/phase-1/08-sort-generator.md) | done | facd391 |
-| [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | pending | |
+| [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | done | HASH |
 | [10-gates-ui](steps/phase-1/10-gates-ui.md) | pending | |
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 09-sort-scenes — done (HASH)
+- Has: sort scenes/level.gd (tubes from state, tap select/move, undo 3 free then rewarded,
+  restart, hint = rewarded selection), result.gd (stars); art/*.svg (item, 8 shapes, tube,
+  star) in assets.json; ui/items.json colors; rules.result stars vs par, complete_tubes
+- Next step uses: tools/web_play.py <id> (game's tests/web_plan.gd prints PLAN taps/shots)
+- Run: python3 tools/web_play.py <id> --scale 2 (shots in games/<id>/build/logs/web_play)
+- Decision: one shape per color for color-blind play; browser run checked locally only
+  (level 1 solved in 7 taps pairs, 3 stars, no console errors); not in CI yet
 
 ### 08-sort-generator — done (facd391)
 - Has: templates/sort/project/rules/generator.gd (CURVE, band_start, generate(level) cached,
@@ -57,15 +66,6 @@ Rules: CLAUDE.md → "Session order".
 - Run: cd tools && python3 -m unittest -q test_sort
 - Decision: sort random_max_win 1.0 for now (random rarely loses with 2 empty tubes); 08 must
   measure difficulty from solver steps/dead ends instead; hint = solver path, not always shortest
-
-### 06-kit-monetization — done (e8dab89)
-- Has: kit/money/{ads,iap,analytics,consent,fake_providers}.gd (autoloads Consent, Analytics,
-  Iap, Ads), kit/bridge/ads_replay.gd, kit_sync writes project/monetization.json; gate
-  `monetization` (static scan, config sync, replay rules) in content+ stages; blank Hint button
-  offers a rewarded video; Save gains stats/purchases/consent; kit 0.7.0
-- Next step uses: sort template must call Ads.offer_rewarded / on_level_end only
-- Run: python3 tools/verify.py <id> --only monetization
-- Decision: D-026 opt-in by construction (offer_rewarded popup); rules re-checked in Python
 
 ## Tried and dropped
 

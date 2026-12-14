@@ -35,7 +35,7 @@ func from_spec(spec: Dictionary, seed_value: int, level := 0) -> Dictionary:
 	var start := {"containers": containers, "locked": locked, "hidden": hidden}
 	var state := start.duplicate(true)
 	state.merge({"capacity": spec.capacity, "colors": colors, "level": level,
-			"steps": 0, "moves": [], "start": start})
+			"par": int(spec.get("steps", 0)), "steps": 0, "moves": [], "start": start})
 	return state
 
 
@@ -76,7 +76,26 @@ func is_won(state: Dictionary) -> bool:
 
 func result(state: Dictionary) -> Dictionary:
 	var won := is_won(state)
-	return {"won": won, "steps": state.steps, "score": 100 if won else 0}
+	var stars := stars_for(state) if won else 0
+	return {"won": won, "steps": state.steps, "score": stars * 100, "stars": stars}
+
+
+## 3 stars at or under par (the generator's solution length), 2 up to 1.5x par, else 1.
+func stars_for(state: Dictionary) -> int:
+	var par: int = state.get("par", 0)
+	if par <= 0 or state.steps <= par:
+		return 3
+	return 2 if state.steps * 2 <= par * 3 else 1
+
+
+## Tubes that are full of one color (finished).
+func complete_tubes(state: Dictionary) -> Array:
+	var done := []
+	for i in state.containers.size():
+		var c: Array = state.containers[i]
+		if c.size() == state.capacity and c.all(func(x): return x == c[0]):
+			done.append(i)
+	return done
 
 
 ## Best next move from the solver (cached along the solved path), or null.

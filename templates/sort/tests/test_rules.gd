@@ -104,6 +104,15 @@ func _init() -> void:
 			check(rules.is_won(walk), "solution does not win level %d" % level)
 			check(rules.result(play_hints(start)).won,
 					"hint play lost level %d seed %d" % [level, seed_value])
+	# Stars and finished tubes.
+	check(rules.complete_tubes(won) == [0, 1], "complete tubes")
+	var par_game := rules.new_game(1, 1)
+	var best := play_hints(par_game)
+	check(rules.result(best).stars == 3, "par play earns 3 stars")
+	var slow := best.duplicate(true)
+	slow.steps = best.par * 2
+	check(rules.result(slow).stars == 1, "slow play earns 1 star")
+	check(rules.result(stuck).stars == 0, "a loss earns no stars")
 	# Generator: deterministic, proven, in band, steps never drop, seed-independent.
 	check(Generator.generate(4) == Generator.generate(4), "generator is not deterministic")
 	var last := 0

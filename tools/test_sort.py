@@ -12,6 +12,7 @@ import levels
 import newgame
 import playtest
 import verify
+import web_play
 
 REQUIRED = os.environ.get("TAPOWL_REQUIRE_GODOT") == "1"
 ROOT = Path(__file__).resolve().parent.parent
@@ -32,10 +33,23 @@ class ScaffoldTest(unittest.TestCase):
             self.assertEqual(data["template"], "sort")
             self.assertEqual(data["playtest"]["levels"], 30)
             self.assertGreaterEqual(fixture_count(), 5)
+            assets = {a["path"] for a in json.loads((game / "assets.json").read_text())["assets"]}
+            for svg in (game / "project" / "art").glob("*.svg"):
+                self.assertIn(f"project/art/{svg.name}", assets)
             for rel in ("project/rules/rules.gd", "project/rules/solver.gd",
                         "project/rules/generator.gd",
                         "project/rules/levels.gd", "tests/test_rules.gd"):
                 self.assertTrue((game / rel).is_file(), rel)
+
+
+class PlanTest(unittest.TestCase):
+    def test_parse_plan(self):
+        plan = web_play.parse_plan('x\nPLAN {"moves": 1, "steps": [{"tap": [1, 2], "wait": 5},'
+                                   ' {"shot": "a"}]}\n')
+        self.assertEqual(plan["moves"], 1)
+        for bad in ("nothing", 'PLAN {"steps": [{"jump": 1}]}', 'PLAN {"steps": [{}]}'):
+            with self.assertRaises(web_play.PlayError):
+                web_play.parse_plan(bad)
 
 
 class HeadlessTest(unittest.TestCase):
@@ -60,6 +74,14 @@ class HeadlessTest(unittest.TestCase):
                                 ["launch", "rules", "solvable", "difficulty", "size"],
                            root=self.root, out=_Lines(out))
         self.assertEqual(set(results.values()), {"pass"}, "".join(out))
+
+    def test_web_plan_solves_level_1(self):
+        plan = web_play.make_plan("sort-game", root=self.root)
+        taps = [s["tap"] for s in plan["steps"] if "tap" in s]
+        self.assertEqual(len(taps), 1 + 2 * plan["moves"])
+        self.assertTrue(all(0 < x < 390 and 0 < y < 844 for x, y in taps), taps)
+        self.assertEqual([s["shot"] for s in plan["steps"] if "shot" in s],
+                         ["level-start", "level-mid", "result"])
 
     def test_levels_dump(self):
         rows = levels.dump("sort-game", 12, root=self.root)

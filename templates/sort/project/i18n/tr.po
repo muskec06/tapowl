@@ -47,3 +47,12 @@ msgstr "İpucu"
 
 msgid "HINT_TEXT"
 msgstr "%d → %d taşı"
+
+msgid "UNDO_N"
+msgstr "Geri al (%d)"
+
+msgid "RESTART"
+msgstr "Baştan"
+
+msgid "STARS"
+msgstr "Yıldız: %d / 3"

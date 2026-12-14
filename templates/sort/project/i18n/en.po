@@ -47,3 +47,12 @@ msgstr "Hint"
 
 msgid "HINT_TEXT"
 msgstr "Move %d → %d"
+
+msgid "UNDO_N"
+msgstr "Undo (%d)"
+
+msgid "RESTART"
+msgstr "Restart"
+
+msgid "STARS"
+msgstr "Stars: %d of 3"

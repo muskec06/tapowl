@@ -1,0 +1,125 @@
+# SPDX-License-Identifier: AGPL-3.0-or-later
+"""Play a web export in a headless browser from a plan made by the game itself.
+
+Usage: python3 tools/web_play.py <id> [--dir EXPORT_DIR] [--out DIR] [--scale N]
+The game's tests/web_plan.gd prints `PLAN {"steps": [...]}`: each step is
+{"tap": [x, y], "wait": ms}, {"wait": ms} or {"shot": name}, in CSS pixels of a 390x844
+phone. Screenshots go to DIR/<name>.png; exit code 1 on browser errors.
+"""
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import export_web
+import godot
+import shot
+
+ROOT = Path(__file__).resolve().parent.parent
+PLAN_SCRIPT = "tests/web_plan.gd"
+NODE_SCRIPT = r"""
+const { chromium } = require('playwright');
+const fs = require('fs');
+const [url, planFile, outDir, scale, w, h] = process.argv.slice(1);
+const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
+(async () => {
+  const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+  const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +scale });
+  const errors = [];
+  const shots = [];
+  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(url);
+  await page.waitForFunction(() => {
+    const s = document.getElementById('status');
+    return !s || getComputedStyle(s).display === 'none' || s.style.visibility === 'hidden';
+  }, null, { timeout: 90000 });
+  await page.waitForTimeout(2000);
+  for (const step of plan.steps) {
+    if (step.tap) await page.mouse.click(step.tap[0], step.tap[1]);
+    if (step.wait) await page.waitForTimeout(step.wait);
+    if (step.shot) {
+      const path = outDir + '/' + step.shot + '.png';
+      await page.screenshot({ path });
+      shots.push(path);
+    }
+  }
+  await browser.close();
+  console.log(JSON.stringify({ started: true, errors, shots }));
+})().catch(e => { console.log(JSON.stringify({ started: false, errors: [String(e)], shots: [] })); process.exit(1); });
+"""
+
+
+class PlayError(Exception):
+    pass
+
+
+def parse_plan(text):
+    """Return the plan dict from the PLAN line of a godot run."""
+    for line in text.splitlines():
+        if line.startswith("PLAN "):
+            plan = json.loads(line[len("PLAN "):])
+            for step in plan.get("steps", []):
+                if not set(step) <= {"tap", "wait", "shot"} or not step:
+                    raise PlayError(f"bad step {step}")
+            return plan
+    raise PlayError("no PLAN line")
+
+
+def make_plan(game_id, root=ROOT, timeout=300):
+    game = root / "games" / game_id
+    if not (game / PLAN_SCRIPT).exists():
+        raise PlayError(f"{game_id} has no {PLAN_SCRIPT}")
+    project = game / "project"
+    godot.run(["--import"], project, timeout=timeout)
+    code, text = godot.run(["--script", str(game / PLAN_SCRIPT)], project, timeout=timeout)
+    errors = godot.error_lines(text)
+    if code != 0 or errors:
+        raise PlayError(f"plan failed (code {code}): {errors[:3]}")
+    return parse_plan(text)
+
+
+def play(export_dir, plan, out_dir, scale=1, viewport=shot.VIEWPORT):
+    """Run the plan against export_dir/index.html; return {started, errors, shots}."""
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    plan_file = out_dir / "plan.json"
+    plan_file.write_text(json.dumps(plan), encoding="utf-8")
+    server, port = shot.serve(export_dir)
+    try:
+        proc = subprocess.run(
+            ["node", "-e", NODE_SCRIPT, f"http://127.0.0.1:{port}/index.html", str(plan_file),
+             str(out_dir), str(scale), str(viewport[0]), str(viewport[1])],
+            capture_output=True, text=True, timeout=600)
+    finally:
+        server.shutdown()
+        server.server_close()
+    lines = [l for l in proc.stdout.splitlines() if l.startswith("{")]
+    if not lines:
+        raise PlayError(f"browser failed: {proc.stderr.strip()[-300:]}")
+    return json.loads(lines[-1])
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("id")
+    parser.add_argument("--dir", help="existing web export (default: export now)")
+    parser.add_argument("--out", help="screenshot folder (default build/logs/web_play)")
+    parser.add_argument("--scale", type=int, default=1)
+    args = parser.parse_args(argv)
+    game = ROOT / "games" / args.id
+    try:
+        plan = make_plan(args.id)
+        export_dir = Path(args.dir) if args.dir else Path(export_web.export(args.id)["out"])
+        out = Path(args.out) if args.out else game / "build" / "logs" / "web_play"
+        result = play(export_dir, plan, out, scale=args.scale)
+    except (PlayError, export_web.ExportError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(json.dumps({**result, "moves": plan.get("moves")}))
+    return 0 if result["started"] and not result["errors"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
