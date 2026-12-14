@@ -33,10 +33,18 @@ func _ready() -> void:
 func _on_action(action: int) -> void:
 	state = rules.apply(state, action)
 	_refresh()
+	Feel.pop(value_label)
 	if rules.is_done(state):
 		var result: Dictionary = rules.result(state)
 		if result.won:
 			Save.record_level(level, 3)
+			Feel.particles("burst", self, value_label.get_global_rect().get_center())
+			Feel.haptic("medium")
+		else:
+			Feel.shake(value_label)
+			Feel.screen_shake(0.6)
+			Feel.haptic("heavy")
+		await get_tree().create_timer(0.5).timeout
 		Flow.goto("result", {"level": level, "won": result.won, "steps": result.steps})
 
 

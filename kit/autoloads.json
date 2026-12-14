@@ -10,6 +10,10 @@
       "path": "res://addons/tapowl_kit/ui/ui.gd"
     },
     {
+      "name": "Feel",
+      "path": "res://addons/tapowl_kit/feel/feel.gd"
+    },
+    {
       "name": "Flow",
       "path": "res://addons/tapowl_kit/flow/flow.gd"
     }

@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-1/03-kit-feel
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-1/04-kit-audio
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-13-phase-0-final.md
 **Completed phases:** 0 (table in docs/history/phase-0.md)
 
@@ -28,7 +28,7 @@ Rules: CLAUDE.md → "Session order".
 | --- | --- | --- |
 | [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | done | 5e74025 |
 | [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | done | aa39746 |
-| [03-kit-feel](steps/phase-1/03-kit-feel.md) | pending | |
+| [03-kit-feel](steps/phase-1/03-kit-feel.md) | done | HASH |
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | pending | |
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | pending | |
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | pending | |
@@ -39,6 +39,14 @@ Rules: CLAUDE.md → "Session order".
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 03-kit-feel — done (HASH)
+- Has: kit/feel/feel.gd (Feel: tween presets, hit_stop, screen_shake, particles, haptic),
+  kit/feel/preview.tscn, kit/tests/test_feel.gd; TapButton fires a light haptic; blank uses
+  pop/burst/shake/confetti/slide_in; kit 0.4.0
+- Next step uses: Feel autoload order Save, UI, Feel, Flow (kit/autoloads.json); add Audio before Flow
+- Run: set main_scene to res://addons/tapowl_kit/feel/preview.tscn in a temp game, export, shot.py
+- Decision: CPUParticles2D only (safe in Compatibility and web); no textures yet (squares)
 
 ### 02-kit-ui-theme — done (aa39746)
 - Has: kit/ui/ui.gd (UI: `px`, `min_touch`, `font_size()`, `color()`, `button()`, `popup()`,
@@ -56,32 +64,6 @@ Rules: CLAUDE.md → "Session order".
 - Next step uses: screens built in code under templates/blank/project/scenes/; theme goes in kit/ui
 - Run: python3 -m unittest discover -s tools -q (with TAPOWL_REQUIRE_GODOT=1 for kit tests)
 - Decision: D-023 kit autoloads via autoloads.json; launch gate = --fixed-fps 60, 120 frames
-
-### 07-phase-1-plan — done (ca15779)
-- Has: docs/steps/phase-1/01..11 (kit flow/save, ui, feel, audio, i18n, monetization, sort
-  rules+solver, generator, scenes, UI gates, phase 2 plan); Phase 0 table in docs/history/phase-0.md
-- Next step uses: kit/ modules as autoloads registered by tools/scaffold; bump kit/VERSION
-- Run: python3 tools/progress.py
-- Open/issue: none; Pages live at https://muskec06.github.io/tapowl/ (first deploys failed
-  right after enabling, then succeeded on retry)
-
-### 07-phase-1-plan — done (ca15779)
-- Has: docs/steps/phase-1/01..11 (kit flow/save, ui, feel, audio, i18n, monetization, sort
-  rules+solver, generator, scenes, UI gates, phase 2 plan); Phase 0 table in docs/history/phase-0.md
-- Next step uses: kit/ modules as autoloads registered by tools/scaffold; bump kit/VERSION
-- Run: python3 tools/progress.py
-- Open/issue: none; Pages live at https://muskec06.github.io/tapowl/ (first deploys failed
-  right after enabling, then succeeded on retry)
-
-### 06-web-demo — done (ef413fd, 5aef93c)
-- Has: tools/export_web.py (`export(id, out, root)` → size report, `build_site(dir, fixture)`),
-  tools/shot.py (`shot(export_dir, png)` → {started, errors}), tools/remote_zip.py,
-  setup_godot.sh --web, .github/workflows/web.yml (build green; deploy needs Pages)
-- Next step uses: blank web export is 30.9 MB (wasm 30.5 MB): slim templates matter later
-- Run: tools/setup_godot.sh --web && python3 tools/export_web.py <id> && python3 tools/shot.py <id>
-- Decision: D-022 web template by range request, sha512 pinned on first fetch
-- Open/issue: USER must set Settings → Pages → Source = "GitHub Actions"; until then the
-  web workflow's deploy job fails (404)
 
 ## Tried and dropped
 
