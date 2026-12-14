@@ -33,6 +33,13 @@ inside a scaffolded game (tools/test_kit.py).
   (saved). Names resolve via `audio/sounds.json` overlaid by `res://audio/sounds.json`;
   `synth:<preset>` = tone generated in code (`audio/synth.gd`); missing names/files warn once.
   On the web, audio starts after the first input. TapButton plays `tap`.
+- `i18n/i18n.gd` (autoload `I18n`): loads kit strings (`i18n/*.po`, keys `KIT_*`);
+  locale = saved, else OS language if supported, else en; `set_locale()` saves and calls
+  `Flow.reload()`; `next_locale()`, `plural(key, n)` (key_ONE/key_OTHER with `{n}`), `number(n)`.
+- `flow/screens/settings.tscn`: default settings screen (sound, music, vibration, motion,
+  language, back); Flow uses kit screens when `res://scenes/<name>.tscn` is missing.
+- `bridge/i18n_measure.gd`: builds each screen per locale at 390x844 and prints OVERFLOW
+  lines (used by the i18n gate).
 - `ui/safe_area.gd`: MarginContainer from `DisplayServer.get_display_safe_area()`.
 
 ## Rules contract (D-002)

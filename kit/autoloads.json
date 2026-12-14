@@ -6,6 +6,10 @@
       "path": "res://addons/tapowl_kit/save/save.gd"
     },
     {
+      "name": "I18n",
+      "path": "res://addons/tapowl_kit/i18n/i18n.gd"
+    },
+    {
       "name": "UI",
       "path": "res://addons/tapowl_kit/ui/ui.gd"
     },

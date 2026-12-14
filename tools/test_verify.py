@@ -60,13 +60,23 @@ class PlainGatesTest(Base):
         self.assertEqual(verify.STAGE_GATES["content"],
                          verify.STAGE_GATES["greybox"] + ["difficulty", "i18n"])
 
-    def test_i18n_and_size_pass_and_record(self):
-        results, out = self.run_gates("i18n", "size")
-        self.assertEqual(results, {"i18n": "pass", "size": "pass"})
-        self.assertRegex(out, r"^PASS i18n gate-game \d+ keys in en, tr\nPASS size gate-game ")
+    def test_size_passes_and_records(self):
+        results, out = self.run_gates("size")
+        self.assertEqual(results, {"size": "pass"})
+        self.assertRegex(out, r"^PASS size gate-game ")
         verify.verify("gate-game", ["size"], root=self.root, record=True, out=io.StringIO())
         self.assertEqual(manifest.load(self.game / "game.json")["gates"], {"size": "pass"})
         self.assertTrue((self.root / "build" / "logs" / "verify-gate-game.log").exists())
+
+    def test_placeholders(self):
+        self.assertEqual(verify.placeholders("%d of {total}, 100%% done, %.1f"),
+                         ["%.1f", "%d", "{total}"])
+
+    def test_i18n_fails_on_placeholder_mismatch(self):
+        self.edit("project/i18n/tr.po", '"Seviye %d"', '"Seviye"')
+        results, out = self.run_gates("i18n")
+        self.assertEqual(results["i18n"], "fail")
+        self.assertIn("LEVEL_N: placeholders en ['%d'] != tr []", out)
 
     def test_i18n_fails_on_missing_key(self):
         self.edit("project/i18n/tr.po", 'msgid "WON"\nmsgstr "Çözüldü!"', "")
@@ -95,6 +105,18 @@ class GodotGatesTest(Base):
     def test_all_pass_on_blank(self):
         results, out = self.run_gates(*verify.GATES)
         self.assertEqual(set(results.values()), {"pass"}, out)
+
+    def test_i18n_passes_with_layout(self):
+        results, out = self.run_gates("i18n")
+        self.assertEqual(results["i18n"], "pass", out)
+        self.assertRegex(out, r"keys in en, tr; \d+ texts fit 390x844")
+
+    def test_i18n_fails_on_overflow(self):
+        self.edit("project/i18n/tr.po", 'msgstr "Oyna"',
+                  'msgstr "Oynamayabileceklerimizdenmişsinizcesinedenböylece"')
+        results, out = self.run_gates("i18n")
+        self.assertEqual(results["i18n"], "fail", out)
+        self.assertIn("overflow: tr menu", out)
 
     def test_launch_fails_on_runtime_error(self):
         self.edit("project/scenes/menu.gd", "\tvar box := UI.screen_root(self)\n",

@@ -1,0 +1,46 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "KIT_OK"
+msgstr "OK"
+
+msgid "KIT_BACK"
+msgstr "Back"
+
+msgid "KIT_SETTINGS"
+msgstr "Settings"
+
+msgid "KIT_LANG_NAME"
+msgstr "English"
+
+msgid "KIT_LANGUAGE"
+msgstr "Language: %s"
+
+msgid "KIT_SOUND_ON"
+msgstr "Sound: on"
+
+msgid "KIT_SOUND_OFF"
+msgstr "Sound: off"
+
+msgid "KIT_MUSIC_ON"
+msgstr "Music: on"
+
+msgid "KIT_MUSIC_OFF"
+msgstr "Music: off"
+
+msgid "KIT_HAPTICS_ON"
+msgstr "Vibration: on"
+
+msgid "KIT_HAPTICS_OFF"
+msgstr "Vibration: off"
+
+msgid "KIT_MOTION_FULL"
+msgstr "Motion: full"
+
+msgid "KIT_MOTION_REDUCED"
+msgstr "Motion: reduced"
+
+msgid "KIT_SAVED"
+msgstr "Progress saved"

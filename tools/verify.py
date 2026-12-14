@@ -22,6 +22,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SIZE_LIMIT = 5 * 1024 * 1024  # D-014
 SKIP_DIRS = {".godot", "build", "dist", "__pycache__"}
 TR_CALL = re.compile(r"""\btr\(\s*"([^"]+)"\s*\)""")
+PLACEHOLDER = re.compile(r"%[-+ 0#]*\d*(?:\.\d+)?[sdifxXc]|\{[a-z_0-9]*\}")
+MEASURE_SCRIPT = "res://addons/tapowl_kit/bridge/i18n_measure.gd"
 PO_ENTRY = re.compile(r'^msgid "(.*)"\s*\nmsgstr "(.*)"', re.M)
 LAUNCH_ARGS = ["--fixed-fps", "60", "--quit-after", "120"]  # 2 s of game time
 KIT_BOOT = 'run/main_scene="res://addons/tapowl_kit/flow/boot.tscn"'
@@ -163,15 +165,22 @@ def read_po(path):
     return {k: v for k, v in PO_ENTRY.findall(path.read_text(encoding="utf-8")) if k}
 
 
+def placeholders(text):
+    """Sorted placeholders in a string: printf-style (%d, %s, %.1f) and {name}."""
+    return sorted(PLACEHOLDER.findall(text.replace("%%", "")))
+
+
 def gate_i18n(ctx):
-    """Every locale has a .po with the same non-empty keys; code keys exist."""
+    """Keys present and placeholders equal in every locale; no text overflows a phone."""
     folder = ctx.project / "i18n"
+    kit_folder = ctx.project / "addons" / "tapowl_kit" / "i18n"
     tables = {}
     for locale in ctx.data["locales"]:
         path = folder / f"{locale}.po"
         if not path.exists():
             return False, f"missing i18n/{locale}.po"
-        tables[locale] = read_po(path)
+        kit = kit_folder / f"{locale}.po"
+        tables[locale] = {**(read_po(kit) if kit.exists() else {}), **read_po(path)}
     used = set()
     for path in ctx.project.rglob("*"):
         if path.suffix in (".gd", ".tscn") and not _skipped(path, ctx.project):
@@ -182,7 +191,34 @@ def gate_i18n(ctx):
         if missing:
             ctx.note(f"i18n missing in {locale}", "\n".join(missing))
             return False, f"{locale}: {len(missing)} missing ({', '.join(missing[:3])})"
-    return True, f"{len(all_keys)} keys in {', '.join(tables)}"
+    first, *others = list(tables)
+    for key in sorted(all_keys):
+        want = placeholders(tables[first][key])
+        for locale in others:
+            got = placeholders(tables[locale][key])
+            if got != want:
+                return False, f"{key}: placeholders {first} {want} != {locale} {got}"
+    ok, reason = _measure_layout(ctx)
+    if not ok:
+        return False, reason
+    return True, f"{len(all_keys)} keys in {', '.join(tables)}; {reason}"
+
+
+@_needs_godot
+def _measure_layout(ctx):
+    """Builds each screen per locale at 390x844 headless and checks text fits."""
+    code, text = ctx.godot(["--script", MEASURE_SCRIPT], timeout=300)
+    error = _first_error(text)
+    if code != 0 or error:
+        return False, f"layout check failed: {error or f'exit {code}'}"
+    lines = [l for l in text.splitlines() if l.startswith("I18N MEASURE ")]
+    if not lines:
+        return False, "layout check printed no result"
+    result = json.loads(lines[-1][len("I18N MEASURE "):])
+    overflows = [l[len("OVERFLOW "):] for l in text.splitlines() if l.startswith("OVERFLOW ")]
+    if overflows:
+        return False, f"{len(overflows)} overflow: {overflows[0][:90]}"
+    return True, f"{result['checked']} texts fit 390x844"
 
 
 def _skipped(path, base):

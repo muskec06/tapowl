@@ -1,13 +1,15 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Flow (autoload): screen changes with a fade, history for back, pause overlay.
 # Screens are scenes the template provides at res://scenes/<name>.tscn:
-# menu, level, result (required) and pause (optional). A screen reads Flow.params
-# in its _ready().
+# menu, level, result (required) and pause (optional). The kit supplies defaults in
+# res://addons/tapowl_kit/flow/screens/ (settings) when the template has none.
+# A screen reads Flow.params in its _ready().
 extends CanvasLayer
 
 signal screen_changed(screen: String)
 
 const SCREENS_DIR := "res://scenes/"
+const KIT_SCREENS_DIR := "res://addons/tapowl_kit/flow/screens/"
 
 var fade_time := 0.2
 var params := {}
@@ -28,7 +30,9 @@ func _ready() -> void:
 
 
 func screen_path(screen: String) -> String:
-	return SCREENS_DIR + screen + ".tscn"
+	var own := SCREENS_DIR + screen + ".tscn"
+	var kit := KIT_SCREENS_DIR + screen + ".tscn"
+	return kit if not ResourceLoader.exists(own) and ResourceLoader.exists(kit) else own
 
 
 func has_screen(screen: String) -> bool:
@@ -59,6 +63,13 @@ func goto(screen: String, screen_params := {}) -> bool:
 	busy = false
 	screen_changed.emit(screen)
 	return true
+
+
+## Re-shows the current screen with the same params (e.g. after a language change).
+func reload() -> bool:
+	if current == "":
+		return false
+	return await goto(current, params)
 
 
 ## Go to the previous screen in history; false when there is none.

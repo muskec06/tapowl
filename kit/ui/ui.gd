@@ -170,7 +170,9 @@ func toast(parent: Node, text: String, seconds := 2.0) -> Control:
 	var panel := PanelContainer.new()
 	panel.name = "Toast"
 	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.add_child(label(text))
+	var line := label(text)
+	line.autowrap_mode = TextServer.AUTOWRAP_OFF  # short single line; wrapping a shrink-fit panel breaks per letter
+	panel.add_child(line)
 	parent.add_child(panel)
 	panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM, Control.PRESET_MODE_MINSIZE,
 			min_touch * 2)

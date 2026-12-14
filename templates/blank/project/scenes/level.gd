@@ -14,7 +14,7 @@ func _ready() -> void:
 	level = int(Flow.params.get("level", 1))
 	state = rules.new_game(level, level)
 	var box := UI.screen_root(self)
-	box.add_child(UI.label("%s %d" % [tr("LEVEL"), level], "large", true))
+	box.add_child(UI.label(tr("LEVEL_N") % level, "large", true))
 	value_label = UI.label("", "title")
 	box.add_child(value_label)
 	box.add_child(UI.label(tr("GOAL"), "body", true))
@@ -26,7 +26,7 @@ func _ready() -> void:
 		b.custom_minimum_size.x = UI.min_touch * 1.5
 		row.add_child(b)
 	box.add_child(UI.button(tr("HELP"), func():
-		UI.popup(self, tr("HELP"), tr("HOW"), [[tr("OK"), null]])))
+		UI.popup(self, tr("HELP"), tr("HOW"), [[tr("KIT_OK"), null]])))
 	_refresh()
 
 

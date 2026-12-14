@@ -15,9 +15,6 @@ msgstr "Fazla gittin!"
 msgid "PLAY"
 msgstr "Oyna"
 
-msgid "LEVEL"
-msgstr "Seviye"
-
 msgid "NEXT"
 msgstr "Sonraki"
 
@@ -36,14 +33,11 @@ msgstr "Nasıl oynanır"
 msgid "HOW"
 msgstr "Her hamlede 1, 2 ya da 3 ekle. Hedefe tam ulaş; geçersen kaybedersin."
 
-msgid "OK"
-msgstr "Anladım"
+msgid "LEVEL_N"
+msgstr "Seviye %d"
 
-msgid "SAVED"
-msgstr "İlerleme kaydedildi"
+msgid "STEPS_ONE"
+msgstr "{n} hamle"
 
-msgid "SOUND_ON"
-msgstr "Ses: açık"
-
-msgid "SOUND_OFF"
-msgstr "Ses: kapalı"
+msgid "STEPS_OTHER"
+msgstr "{n} hamle"

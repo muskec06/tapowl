@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-1/05-kit-i18n
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-1/06-kit-monetization
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-1-interim.md
 **Completed phases:** 0 (table in docs/history/phase-0.md)
 
@@ -30,7 +30,7 @@ Rules: CLAUDE.md → "Session order".
 | [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | done | aa39746 |
 | [03-kit-feel](steps/phase-1/03-kit-feel.md) | done | 8c42de8 |
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | done | 9ada060 |
-| [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | pending | |
+| [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | done | HASH |
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | pending | |
 | [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | pending | |
 | [08-sort-generator](steps/phase-1/08-sort-generator.md) | pending | |
@@ -39,6 +39,14 @@ Rules: CLAUDE.md → "Session order".
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 05-kit-i18n — done (HASH)
+- Has: kit/i18n/i18n.gd (I18n), kit/i18n/{en,tr}.po (KIT_* keys), kit settings screen with
+  Flow kit-screen fallback and `Flow.reload()`, kit/bridge/i18n_measure.gd; i18n gate checks
+  placeholders and 390x844 layout; toast label no longer wraps (bug found by the gate); kit 0.6.0
+- Next step uses: kit screens dir for any kit-provided popup/screen; KIT_ keys for kit text
+- Run: python3 tools/verify.py <id> --only i18n
+- Decision: D-025 KIT_ key prefix; layout check by building screens per locale headless
 
 ### 04-kit-audio — done (9ada060)
 - Has: kit/audio/audio.gd (Audio), kit/audio/synth.gd (generated blips), kit/audio/sounds.json,
@@ -55,15 +63,6 @@ Rules: CLAUDE.md → "Session order".
 - Next step uses: Feel autoload order Save, UI, Feel, Flow (kit/autoloads.json); add Audio before Flow
 - Run: set main_scene to res://addons/tapowl_kit/feel/preview.tscn in a temp game, export, shot.py
 - Decision: CPUParticles2D only (safe in Compatibility and web); no textures yet (squares)
-
-### 02-kit-ui-theme — done (aa39746)
-- Has: kit/ui/ui.gd (UI: `px`, `min_touch`, `font_size()`, `color()`, `button()`, `popup()`,
-  `toast()`, `screen_root()`), kit/ui/safe_area.gd, kit/ui/tap_button.gd, kit/ui/palette.json,
-  templates/blank/project/ui/palette.json; blank screens use UI; kit 0.3.0
-- Next step uses: TapButton tween is the only motion so far; feel presets go in kit/feel
-- Run: python3 tools/shot.py <id> (after export_web) to check screens by eye
-- Decision: D-024 sizes in CSS px at a 390-wide reference phone; palette as data per game
-- Open/issue: default Godot font only; a licensed font comes with Phase 4 assets
 
 ## Tried and dropped
 

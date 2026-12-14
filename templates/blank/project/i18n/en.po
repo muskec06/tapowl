@@ -15,9 +15,6 @@ msgstr "Too far!"
 msgid "PLAY"
 msgstr "Play"
 
-msgid "LEVEL"
-msgstr "Level"
-
 msgid "NEXT"
 msgstr "Next"
 
@@ -36,14 +33,11 @@ msgstr "How to play"
 msgid "HOW"
 msgstr "Add 1, 2 or 3 each move. Reach the target exactly; going past it loses."
 
-msgid "OK"
-msgstr "Got it"
+msgid "LEVEL_N"
+msgstr "Level %d"
 
-msgid "SAVED"
-msgstr "Progress saved"
+msgid "STEPS_ONE"
+msgstr "{n} move"
 
-msgid "SOUND_ON"
-msgstr "Sound: on"
-
-msgid "SOUND_OFF"
-msgstr "Sound: off"
+msgid "STEPS_OTHER"
+msgstr "{n} moves"
