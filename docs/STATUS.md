@@ -31,7 +31,7 @@ Rules: CLAUDE.md → "Session order".
 | [03-kit-feel](steps/phase-1/03-kit-feel.md) | done | 8c42de8 |
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | done | 9ada060 |
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | done | 30294f4 |
-| [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | done | HASH |
+| [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | done | e8dab89 |
 | [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | pending | |
 | [08-sort-generator](steps/phase-1/08-sort-generator.md) | pending | |
 | [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | pending | |
@@ -40,7 +40,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 06-kit-monetization — done (HASH)
+### 06-kit-monetization — done (e8dab89)
 - Has: kit/money/{ads,iap,analytics,consent,fake_providers}.gd (autoloads Consent, Analytics,
   Iap, Ads), kit/bridge/ads_replay.gd, kit_sync writes project/monetization.json; gate
   `monetization` (static scan, config sync, replay rules) in content+ stages; blank Hint button
