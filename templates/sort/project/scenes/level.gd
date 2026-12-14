@@ -29,6 +29,7 @@ var undo_button: Button
 var busy := false
 var pointer: TextureRect
 var pointer_tween: Tween
+var pointer_base := Vector2.INF
 
 
 func _ready() -> void:
@@ -183,13 +184,19 @@ func onboarding_target() -> Control:
 
 
 func _place_pointer() -> void:
+	if pointer == null:
+		return
 	var target := onboarding_target()
 	pointer.visible = target != null
 	if target == null:
+		pointer_base = Vector2.INF
 		return
 	var rect := target.get_global_rect()
 	var at := Vector2(rect.get_center().x - pointer.size.x / 2.0,
 			rect.position.y - pointer.size.y - 22.0 * UI.px)
+	if at.distance_to(pointer_base) < 1.0:
+		return
+	pointer_base = at
 	if pointer_tween != null:
 		pointer_tween.kill()
 	pointer.position = at
@@ -197,6 +204,12 @@ func _place_pointer() -> void:
 		pointer_tween = pointer.create_tween().set_loops()
 		pointer_tween.tween_property(pointer, "position:y", at.y - 8.0 * UI.px, 0.35)
 		pointer_tween.tween_property(pointer, "position:y", at.y, 0.35)
+
+
+## The layout settles over the first frames (and on resize): keep the pointer on target.
+func _process(_delta: float) -> void:
+	if level == 1:
+		_place_pointer()
 
 
 func _top_run(i: int) -> int:

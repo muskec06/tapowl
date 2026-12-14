@@ -82,7 +82,7 @@ class HeadlessTest(unittest.TestCase):
         self.assertEqual(len(taps), 1 + 2 * plan["moves"])
         self.assertTrue(all(0 < x < 390 and 0 < y < 844 for x, y in taps), taps)
         self.assertEqual([s["shot"] for s in plan["steps"] if "shot" in s],
-                         ["level-start", "level-mid", "result"])
+                         ["menu", "level-start", "level-mid", "result"])
 
     def test_levels_dump(self):
         rows = levels.dump("sort-game", 12, root=self.root)

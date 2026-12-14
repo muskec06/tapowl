@@ -60,7 +60,7 @@ class PlainGatesTest(Base):
         self.assertEqual(verify.STAGE_GATES["content"],
                          verify.STAGE_GATES["greybox"] + ["difficulty", "i18n", "monetization"])
         self.assertEqual(verify.STAGE_GATES["polish"], verify.STAGE_GATES["content"]
-                         + ["input", "onboarding", "readability"])
+                         + ["input", "onboarding", "readability", "feel"])
 
     def test_contrast(self):
         self.assertAlmostEqual(verify.contrast("ffffff", "000000"), 21.0, places=1)
@@ -158,8 +158,8 @@ class PlainGatesTest(Base):
 @unittest.skipUnless(HAS_GODOT or REQUIRED, "Godot not installed; run tools/setup_godot.sh")
 class GodotGatesTest(Base):
     def test_all_pass_on_blank(self):
-        # The brief gate needs a written, reviewed brief (tools/test_review.py).
-        results, out = self.run_gates(*[g for g in verify.GATES if g != "brief"])
+        # Brief and feel need recorded reviews (tools/test_review.py, test_feel.py).
+        results, out = self.run_gates(*[g for g in verify.GATES if g not in ("brief", "feel")])
         self.assertEqual(set(results.values()), {"pass"}, out)
 
     def test_i18n_passes_with_layout(self):

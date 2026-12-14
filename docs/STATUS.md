@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-2/05-feel-checklist
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-2/06-game-polish
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-2-interim.md
 **Completed phases:** 0, 1 (tables in docs/history/phase-0.md, phase-1.md)
 
@@ -33,7 +33,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [02-game-brief](steps/phase-2/02-game-brief.md) | done | 5ed3752 |
 | [03-game-greybox](steps/phase-2/03-game-greybox.md) | done | 262c0ec |
 | [04-game-content](steps/phase-2/04-game-content.md) | done | 1752187 |
-| [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | pending | |
+| [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | done | HASH |
 | [06-game-polish](steps/phase-2/06-game-polish.md) | pending | |
 | [07-store-assets](steps/phase-2/07-store-assets.md) | pending | |
 | [08-game-verified](steps/phase-2/08-game-verified.md) | pending | |
@@ -41,6 +41,15 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [10-phase-3-plan](steps/phase-2/10-phase-3-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 05-feel-checklist — done (HASH)
+- Has: docs/feel-checklist.md, tools/feel.py (shots → build/logs/feel/*.png + events.md,
+  record, check, project_hash), gate `feel` in polish+; sort web_plan adds a menu shot
+- Fixes found by the review: sort level pointer missed level start (now re-placed per
+  frame), kit TapButton press tween ignored reduce motion (kit 0.9.1)
+- Next step uses: feel.py tide-pools shots → reviewer agent (checklist + shots + events.md
+  only) → feel.py tide-pools record '<json>'; tide-pools must take both fixes (kit_sync, level.gd)
+- Decision: D-030; reviewer also gets events.md (sound/haptics cannot show in screenshots)
 
 ### 01-brief-rubric — done (eda590c)
 - Has: tools/scaffold/design/brief.md (7 sections), docs/rubric.md (6 criteria, pass 22/30,
@@ -58,15 +67,6 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 - Next step uses: verify.STAGE_GATES, tools/registry.py next, tools/newgame.py, web_play
 - Decision: first game's theme/title is product direction → step 02 asks the user
 - Open/issue: steps 08–10 had truncated docs/history/phase-1.md (open 'w' before read); rebuilt from git
-
-### 10-gates-ui — done (fe030f6)
-- Has: kit/bridge/ui_dump.gd (UI/LINKS lines), kit/bridge/onboarding.gd, Flow.dry_run/requests;
-  verify gates input, onboarding, readability (input_problems, readability_problems, contrast)
-  in STAGE_GATES polish+; level screens of blank and sort gain a Menu button and
-  onboarding_target() (sort: arrow pointer + TUTORIAL text on level 1); kit 0.9.0
-- Next step uses: verify --stage polish now needs all 10 gates
-- Run: python3 tools/verify.py <id> --only input,onboarding,readability
-- Decision: D-028; minimum text 14 css px (caption role), body stays 16 (D-024)
 
 ## Tried and dropped
 

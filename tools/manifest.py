@@ -36,7 +36,7 @@ STAGES = ("brief", "greybox", "content", "polish", "verified", "demo", "release"
 STATES = ("active", "partial", "paused")
 TEMPLATES = ("blank", "sort", "block", "merge")  # blank: pipeline tests only
 GATES = ("brief", "launch", "rules", "solvable", "difficulty", "input", "onboarding",
-         "readability", "i18n", "size", "monetization")
+         "readability", "i18n", "size", "monetization", "feel")
 GATE_RESULTS = ("pass", "fail")
 REWARDED = ("hint", "undo", "extra_move", "continue", "extra_container", "double_reward")
 PRODUCT_TYPES = ("consumable", "non_consumable")

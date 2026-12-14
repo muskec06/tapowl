@@ -14,6 +14,7 @@ import re
 import sys
 from pathlib import Path
 
+import feel
 import godot
 import kit_sync
 import manifest
@@ -53,7 +54,7 @@ DEFAULT_DIFFICULTY = {"random_max_win": 0.3, "greedy_min_win": 0.9}
 # reviewed brief (tools/review.py); polish and later add the UI gates.
 _GREYBOX = ["launch", "rules", "solvable", "size"]
 _CONTENT = _GREYBOX + ["difficulty", "i18n", "monetization"]
-_POLISH = _CONTENT + ["input", "onboarding", "readability"]
+_POLISH = _CONTENT + ["input", "onboarding", "readability", "feel"]
 STAGE_GATES = {
     "brief": ["brief", "size"],
     "greybox": _GREYBOX,
@@ -467,6 +468,11 @@ def gate_onboarding(ctx):
     return True, f"hint-only bot won level 1 in {report['presses']} presses"
 
 
+def gate_feel(ctx):
+    """design/feel.json answers every checklist item, all required yes, project unchanged."""
+    return feel.check(ctx.dir)
+
+
 def gate_brief(ctx):
     """design/brief.md complete and scored above the rubric line by a reviewer."""
     return review.check(ctx.dir)
@@ -484,6 +490,7 @@ GATES = {
     "input": gate_input,
     "onboarding": gate_onboarding,
     "readability": gate_readability,
+    "feel": gate_feel,
 }
 
 

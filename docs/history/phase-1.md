@@ -94,3 +94,12 @@
 - Run: python3 tools/web_play.py <id> --scale 2 (shots in games/<id>/build/logs/web_play)
 - Decision: one shape per color for color-blind play; browser run checked locally only
   (level 1 solved in 7 taps pairs, 3 stars, no console errors); not in CI yet
+
+### 10-gates-ui — done (fe030f6)
+- Has: kit/bridge/ui_dump.gd (UI/LINKS lines), kit/bridge/onboarding.gd, Flow.dry_run/requests;
+  verify gates input, onboarding, readability (input_problems, readability_problems, contrast)
+  in STAGE_GATES polish+; level screens of blank and sort gain a Menu button and
+  onboarding_target() (sort: arrow pointer + TUTORIAL text on level 1); kit 0.9.0
+- Next step uses: verify --stage polish now needs all 10 gates
+- Run: python3 tools/verify.py <id> --only input,onboarding,readability
+- Decision: D-028; minimum text 14 css px (caption role), body stays 16 (D-024)
