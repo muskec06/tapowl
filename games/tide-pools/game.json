@@ -4,7 +4,7 @@
   "title": "Tide Pools",
   "template": "sort",
   "theme": "shells and sea stars sorted into rock pools at low tide",
-  "stage": "greybox",
+  "stage": "content",
   "state": "active",
   "created": "2026-12-14",
   "updated": "2026-12-14",
@@ -32,7 +32,8 @@
   "monetization": {
     "rewarded": [
       "hint",
-      "undo"
+      "undo",
+      "extra_container"
     ],
     "interstitial": {
       "first_level": 5,
@@ -48,6 +49,9 @@
   },
   "gates": {
     "brief": "pass",
-    "size": "pass"
+    "size": "pass",
+    "launch": "pass",
+    "rules": "pass",
+    "solvable": "pass"
   }
 }

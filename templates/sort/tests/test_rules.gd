@@ -80,6 +80,14 @@ func _init() -> void:
 	check(not opened.locked[2] and not rules.legal_actions(opened).is_empty(), "unlock")
 	var after := rules.apply(opened, Vector2i(0, 2))
 	check(rules.undo(after) == opened, "undo keeps the unlock")
+	var gate := custom([[0, 1], [1, 0], [], []], 2)
+	gate.locked[3] = true
+	gate.start.locked[3] = true
+	var paid := rules.unlock(rules.apply(gate, Vector2i(0, 2)), 3)
+	var back := rules.undo(paid)
+	check(not back.locked[3] and back.containers == gate.containers and back.steps == 0,
+			"undo after an unlock undoes the move and keeps the unlock")
+	check(rules.undo(rules.unlock(gate, 3)).locked[3] == false, "undo never relocks")
 	var hide := custom([[0, 1, 0, 1], [1, 0, 1, 0], [], []])
 	hide.hidden[0] = 3
 	check(rules.visible_items(hide, 0) == [-1, -1, -1, 1], "hidden items are masked")

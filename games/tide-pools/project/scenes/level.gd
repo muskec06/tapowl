@@ -220,6 +220,15 @@ func _on_tube_input(event: InputEvent, index: int) -> void:
 func tap(index: int) -> void:
 	if busy or rules.is_done(state):
 		return
+	if state.locked[index]:
+		selected = -1
+		Ads.offer_rewarded(self, "extra_container", func():
+			state = rules.unlock(state, index)
+			Audio.play("success", 0.0)
+			_refresh()
+			Feel.pop(tube_nodes[index].root, 0.2))
+		_refresh()
+		return
 	if selected < 0:
 		if not state.containers[index].is_empty() and not state.locked[index]:
 			selected = index

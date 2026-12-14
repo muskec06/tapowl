@@ -80,6 +80,14 @@ func _init() -> void:
 	check(not opened.locked[2] and not rules.legal_actions(opened).is_empty(), "unlock")
 	var after := rules.apply(opened, Vector2i(0, 2))
 	check(rules.undo(after) == opened, "undo keeps the unlock")
+	var gate := custom([[0, 1], [1, 0], [], []], 2)
+	gate.locked[3] = true
+	gate.start.locked[3] = true
+	var paid := rules.unlock(rules.apply(gate, Vector2i(0, 2)), 3)
+	var back := rules.undo(paid)
+	check(not back.locked[3] and back.containers == gate.containers and back.steps == 0,
+			"undo after an unlock undoes the move and keeps the unlock")
+	check(rules.undo(rules.unlock(gate, 3)).locked[3] == false, "undo never relocks")
 	var hide := custom([[0, 1, 0, 1], [1, 0, 1, 0], [], []])
 	hide.hidden[0] = 3
 	check(rules.visible_items(hide, 0) == [-1, -1, -1, 1], "hidden items are masked")
@@ -130,6 +138,22 @@ func _init() -> void:
 				var end := play_hints(rules.new_game(seed_value, level))
 				check(rules.result(end).won and end.steps == gen.steps,
 						"hint play level %d seed %d" % [level, seed_value])
+	# Tide Pools flags: buried items from 21, tide gate from 36, solvable while closed.
+	var plain := rules.new_game(3, Generator.HIDDEN_FROM - 1)
+	check(plain.hidden.max() == 0 and not plain.locked.has(true), "no flags before 21")
+	var buried := rules.new_game(3, Generator.HIDDEN_FROM)
+	check(buried.hidden.max() == 1 and not buried.locked.has(true), "1 buried item at 21")
+	check(rules.visible_items(buried, buried.hidden.find(1)).has(-1), "buried item is masked")
+	check(rules.new_game(3, Generator.HIDDEN_DEEP_FROM).hidden.max() == 2, "2 buried at 41")
+	for level in [Generator.GATE_FROM, 45, 60]:
+		var gated := rules.new_game(5, level)
+		var gates: int = gated.locked.count(true)
+		check(gates == 1 and gated.containers[gated.locked.find(true)].is_empty(),
+				"one empty tide gate at level %d" % level)
+		var end := play_hints(gated)
+		check(rules.result(end).won and end.locked.count(true) == 1,
+				"level %d won with the gate closed" % level)
+		check(end.steps == Generator.generate(level).steps, "hint path = par at %d" % level)
 	if failures.is_empty():
 		print("RULES PASS")
 	else:

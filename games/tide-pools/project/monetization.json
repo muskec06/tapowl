@@ -12,6 +12,7 @@
   ],
   "rewarded": [
     "hint",
-    "undo"
+    "undo",
+    "extra_container"
   ]
 }

@@ -114,15 +114,22 @@ func hint(state: Dictionary) -> Variant:
 	return _plan.get(key)
 
 
-## Undo the last move: replay the remaining moves from the start state.
+## Undo the last move: replay the other moves from the start state. Unlocks are kept
+## (a paid-for unlock is never taken back).
 func undo(state: Dictionary) -> Dictionary:
-	if state.moves.is_empty():
+	var last := -1
+	for i in range(state.moves.size() - 1, -1, -1):
+		if state.moves[i].y != UNLOCK:
+			last = i
+			break
+	if last < 0:
 		return state.duplicate(true)
 	var replay := state.duplicate(true)
 	replay.merge(state.start.duplicate(true), true)
 	replay.moves = []
 	replay.steps = 0
-	for move in state.moves.slice(0, state.moves.size() - 1):
+	var kept: Array = state.moves.slice(0, last) + state.moves.slice(last + 1)
+	for move in kept:
 		if move.y == UNLOCK:
 			replay = unlock(replay, move.x)
 		else:

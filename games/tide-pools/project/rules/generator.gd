@@ -20,6 +20,10 @@ const CURVE := [
 const BAND_FIRST := 7
 const BAND_SLOPE := 0.6
 const BAND_CAP := 25  # longest band the last curve row reaches reliably
+## Tide Pools flags (design/brief.md): creatures buried in sand and a locked tide gate.
+const HIDDEN_FROM := 21  # 1 buried item per filled pool
+const HIDDEN_DEEP_FROM := 41  # 2 buried items per filled pool
+const GATE_FROM := 36  # one extra empty pool behind a tide gate; solvable while closed
 const MAX_ATTEMPTS := 200
 const BUDGET := 20000
 
@@ -52,15 +56,19 @@ static func generate(level: int) -> Dictionary:
 		var containers := deal(p.colors, p.empties, p.capacity, rng)
 		if trivial(containers, p.capacity):
 			continue
-		var state := {"containers": containers, "capacity": p.capacity,
-				"locked": _filled(containers.size(), false)}
+		var locked := _filled(containers.size(), false)
+		if level >= GATE_FROM:
+			containers.append([])
+			locked.append(true)
+		var state := {"containers": containers, "capacity": p.capacity, "locked": locked}
 		var solution := Solver.solve(state, BUDGET)
 		if not solution.solved:
 			continue
 		var steps: int = solution.moves.size()
 		var level_data := {"containers": containers, "capacity": p.capacity, "steps": steps,
 				"nodes": solution.nodes, "branching": branching(state, solution.moves),
-				"attempts": attempt + 1}
+				"attempts": attempt + 1, "locked": locked,
+				"hidden": hidden_counts(containers, level)}
 		if steps >= low and steps <= high:
 			best = level_data
 			break
@@ -69,6 +77,15 @@ static func generate(level: int) -> Dictionary:
 			best = level_data
 	_cache[level] = best
 	return best
+
+
+## Buried items per pool: none before HIDDEN_FROM; the top item always stays visible.
+static func hidden_counts(containers: Array, level: int) -> Array:
+	var depth := 2 if level >= HIDDEN_DEEP_FROM else (1 if level >= HIDDEN_FROM else 0)
+	var counts := []
+	for c in containers:
+		counts.append(mini(depth, maxi(c.size() - 1, 0)))
+	return counts
 
 
 static func deal(colors: int, empties: int, capacity: int, rng: RandomNumberGenerator) -> Array:

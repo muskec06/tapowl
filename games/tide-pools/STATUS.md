@@ -6,13 +6,22 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | Stage | Status |
 | --- | --- |
 | brief | done |
-| greybox | pending |
+| greybox | done |
 | content | pending |
 | polish | pending |
 | verified | pending |
 | demo | pending |
 
 ## Latest handoff notes
+
+### greybox — done (HASH)
+- Has: rules/generator.gd flags HIDDEN_FROM 21 (1 buried/pool), HIDDEN_DEEP_FROM 41 (2),
+  GATE_FROM 36 (extra empty locked pool, solver proves levels with it closed);
+  level.gd: tap a gate → rewarded "extra_container" → rules.unlock; game.json rewarded +extra_container
+- Fix (also in templates/sort): undo keeps unlocks and undoes the last real move
+- Next step uses: Generator.generate(level) → {containers, steps, locked, hidden}; tools/levels.py
+- Run: python3 tools/verify.py tide-pools --stage
+- Open/issue: gate and buried items are plain greybox (dimmed pool, grey ball) until polish
 
 ### brief — done (5ed3752)
 - Has: design/brief.md (beach theme, 60 levels, hidden from 21, tide gate from 36),
