@@ -32,7 +32,7 @@ Rules: CLAUDE.md → "Session order".
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | done | 9ada060 |
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | done | 30294f4 |
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | done | e8dab89 |
-| [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | done | HASH |
+| [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | done | e9c7dd6 |
 | [08-sort-generator](steps/phase-1/08-sort-generator.md) | pending | |
 | [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | pending | |
 | [10-gates-ui](steps/phase-1/10-gates-ui.md) | pending | |
@@ -40,7 +40,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 07-sort-rules-solver — done (HASH)
+### 07-sort-rules-solver — done (e9c7dd6)
 - Has: templates/sort/project/rules/{rules.gd (Vector2i(from,to) moves, undo, unlock,
   visible_items, hint), solver.gd (weighted A*, canonical keys, node budget), levels.gd (5 hand-made)};
   greybox level scene (tubes as buttons); template.json; tools/test_sort.py
