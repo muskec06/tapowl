@@ -41,3 +41,9 @@ msgstr "{n} hamle"
 
 msgid "STEPS_OTHER"
 msgstr "{n} hamle"
+
+msgid "HINT"
+msgstr "İpucu"
+
+msgid "HINT_TEXT"
+msgstr "+%d dene"

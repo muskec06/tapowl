@@ -41,3 +41,9 @@ msgstr "{n} move"
 
 msgid "STEPS_OTHER"
 msgstr "{n} moves"
+
+msgid "HINT"
+msgstr "Hint"
+
+msgid "HINT_TEXT"
+msgstr "Try +%d"

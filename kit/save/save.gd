@@ -25,6 +25,9 @@ func defaults() -> Dictionary:
 		"settings": {"sound": true, "music": true, "haptics": true, "reduce_motion": false,
 				"locale": ""},
 		"progress": {"levels": {}, "last_level": 1},
+		"stats": {"sessions": 0},
+		"purchases": {"owned": {}, "payer": false},
+		"consent": "unknown",
 	}
 
 

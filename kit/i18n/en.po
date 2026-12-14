@@ -44,3 +44,30 @@ msgstr "Motion: reduced"
 
 msgid "KIT_SAVED"
 msgstr "Progress saved"
+
+msgid "KIT_AD_OFFER"
+msgstr "Watch a short video?"
+
+msgid "KIT_AD_WATCH"
+msgstr "Watch"
+
+msgid "KIT_AD_NO"
+msgstr "No thanks"
+
+msgid "KIT_AD_REWARD_HINT"
+msgstr "You get a hint."
+
+msgid "KIT_AD_REWARD_UNDO"
+msgstr "You get an undo."
+
+msgid "KIT_AD_REWARD_EXTRA_MOVE"
+msgstr "You get an extra move."
+
+msgid "KIT_AD_REWARD_CONTINUE"
+msgstr "You can continue."
+
+msgid "KIT_AD_REWARD_EXTRA_CONTAINER"
+msgstr "You get an extra container."
+
+msgid "KIT_AD_REWARD_DOUBLE_REWARD"
+msgstr "Your reward is doubled."

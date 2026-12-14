@@ -13,6 +13,7 @@ var value_label: Label
 func _ready() -> void:
 	level = int(Flow.params.get("level", 1))
 	state = rules.new_game(level, level)
+	Analytics.level_start(level)
 	var box := UI.screen_root(self)
 	box.add_child(UI.label(tr("LEVEL_N") % level, "large", true))
 	value_label = UI.label("", "title")
@@ -25,6 +26,9 @@ func _ready() -> void:
 		var b := UI.button("+%d" % action, _on_action.bind(action))
 		b.custom_minimum_size.x = UI.min_touch * 1.5
 		row.add_child(b)
+	box.add_child(UI.button(tr("HINT"), func():
+		Ads.offer_rewarded(self, "hint", func():
+			UI.toast(self, tr("HINT_TEXT") % rules.hint(state)))))
 	box.add_child(UI.button(tr("HELP"), func():
 		UI.popup(self, tr("HELP"), tr("HOW"), [[tr("KIT_OK"), null]])))
 	_refresh()
@@ -47,7 +51,10 @@ func _on_action(action: int) -> void:
 			Feel.screen_shake(0.6)
 			Feel.haptic("heavy")
 			Audio.play("fail", 0.0)
+		Analytics.level_end(level, result.won, result.steps)
 		await get_tree().create_timer(0.5).timeout
+		if result.won:
+			await Ads.on_level_end(level)
 		Flow.goto("result", {"level": level, "won": result.won, "steps": result.steps})
 
 

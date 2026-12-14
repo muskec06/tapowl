@@ -40,6 +40,15 @@ inside a scaffolded game (tools/test_kit.py).
   language, back); Flow uses kit screens when `res://scenes/<name>.tscn` is missing.
 - `bridge/i18n_measure.gd`: builds each screen per locale at 390x844 and prints OVERFLOW
   lines (used by the i18n gate).
+- `money/` (D-008, fake providers until Phase 7; each autoload has a swappable `provider`):
+  - `Ads`: game code calls only `offer_rewarded(parent, placement, on_reward)` (asks first)
+    and `await on_level_end(level)`; rules from `res://monetization.json` (written from
+    game.json by kit_sync): interstitial from level ≥ 5 / first_level, every `every_levels`,
+    never for payers, not in the first 180 s of the first session; consent before any ad.
+  - `Iap`: `products`, `await buy(id)`, `await restore()`, `owns(id)`, `is_payer()`,
+    signal `purchased(id)`. `Analytics`: `event()`, `level_start()`, `level_end()`.
+    `Consent`: `status()`, `await request()`, `personalized()`.
+- `bridge/ads_replay.gd`: 30-level first-session replay printing the ad history (monetization gate).
 - `ui/safe_area.gd`: MarginContainer from `DisplayServer.get_display_safe_area()`.
 
 ## Rules contract (D-002)

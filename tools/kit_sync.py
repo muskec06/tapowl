@@ -67,8 +67,23 @@ def ensure_autoloads(project_file, autoloads):
     return [f"autoload {name}" for name, _ in autoloads if f'{name}="*' not in "\n".join(existing)]
 
 
+def monetization_text(money):
+    return json.dumps(money, indent=2, sort_keys=True) + "\n"
+
+
+def write_monetization(game_dir, money):
+    """Write project/monetization.json (runtime copy of game.json); True if changed."""
+    path = Path(game_dir) / "project" / "monetization.json"
+    text = monetization_text(money)
+    if path.exists() and path.read_text() == text:
+        return False
+    path.write_text(text)
+    return True
+
+
 def sync(game_dir, kit=KIT):
-    """Copy kit into the game, register its autoloads, set kit_version in game.json.
+    """Copy kit into the game, register its autoloads, write project/monetization.json
+    from game.json and set kit_version.
 
     Returns a sorted list of "added|changed|removed <path>" lines.
     """
@@ -89,6 +104,9 @@ def sync(game_dir, kit=KIT):
     manifest_path = game_dir / "game.json"
     if manifest_path.exists():
         data = json.loads(manifest_path.read_text())
+        if "monetization" in data and (game_dir / "project").is_dir():
+            if write_monetization(game_dir, data["monetization"]):
+                report.append("monetization.json")
         version = kit_version(kit)
         if data.get("kit_version") != version:
             data["kit_version"] = version

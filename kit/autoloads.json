@@ -22,6 +22,22 @@
       "path": "res://addons/tapowl_kit/audio/audio.gd"
     },
     {
+      "name": "Consent",
+      "path": "res://addons/tapowl_kit/money/consent.gd"
+    },
+    {
+      "name": "Analytics",
+      "path": "res://addons/tapowl_kit/money/analytics.gd"
+    },
+    {
+      "name": "Iap",
+      "path": "res://addons/tapowl_kit/money/iap.gd"
+    },
+    {
+      "name": "Ads",
+      "path": "res://addons/tapowl_kit/money/ads.gd"
+    },
+    {
       "name": "Flow",
       "path": "res://addons/tapowl_kit/flow/flow.gd"
     }

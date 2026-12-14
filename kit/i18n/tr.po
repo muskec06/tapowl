@@ -44,3 +44,30 @@ msgstr "Hareket: azaltılmış"
 
 msgid "KIT_SAVED"
 msgstr "İlerleme kaydedildi"
+
+msgid "KIT_AD_OFFER"
+msgstr "Kısa bir video izler misin?"
+
+msgid "KIT_AD_WATCH"
+msgstr "İzle"
+
+msgid "KIT_AD_NO"
+msgstr "Hayır, teşekkürler"
+
+msgid "KIT_AD_REWARD_HINT"
+msgstr "Bir ipucu kazanırsın."
+
+msgid "KIT_AD_REWARD_UNDO"
+msgstr "Bir geri alma kazanırsın."
+
+msgid "KIT_AD_REWARD_EXTRA_MOVE"
+msgstr "Bir ek hamle kazanırsın."
+
+msgid "KIT_AD_REWARD_CONTINUE"
+msgstr "Devam edebilirsin."
+
+msgid "KIT_AD_REWARD_EXTRA_CONTAINER"
+msgstr "Bir ek kap kazanırsın."
+
+msgid "KIT_AD_REWARD_DOUBLE_REWARD"
+msgstr "Ödülün iki katına çıkar."

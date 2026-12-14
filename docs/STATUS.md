@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-1/06-kit-monetization
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-1/07-sort-rules-solver
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-1-interim.md
 **Completed phases:** 0 (table in docs/history/phase-0.md)
 
@@ -31,7 +31,7 @@ Rules: CLAUDE.md → "Session order".
 | [03-kit-feel](steps/phase-1/03-kit-feel.md) | done | 8c42de8 |
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | done | 9ada060 |
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | done | 30294f4 |
-| [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | pending | |
+| [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | done | HASH |
 | [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | pending | |
 | [08-sort-generator](steps/phase-1/08-sort-generator.md) | pending | |
 | [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | pending | |
@@ -39,6 +39,15 @@ Rules: CLAUDE.md → "Session order".
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 06-kit-monetization — done (HASH)
+- Has: kit/money/{ads,iap,analytics,consent,fake_providers}.gd (autoloads Consent, Analytics,
+  Iap, Ads), kit/bridge/ads_replay.gd, kit_sync writes project/monetization.json; gate
+  `monetization` (static scan, config sync, replay rules) in content+ stages; blank Hint button
+  offers a rewarded video; Save gains stats/purchases/consent; kit 0.7.0
+- Next step uses: sort template must call Ads.offer_rewarded / on_level_end only
+- Run: python3 tools/verify.py <id> --only monetization
+- Decision: D-026 opt-in by construction (offer_rewarded popup); rules re-checked in Python
 
 ### 05-kit-i18n — done (30294f4)
 - Has: kit/i18n/i18n.gd (I18n), kit/i18n/{en,tr}.po (KIT_* keys), kit settings screen with
@@ -55,14 +64,6 @@ Rules: CLAUDE.md → "Session order".
 - Next step uses: kit strings (Sound on/off, OK…) still live in blank .po; move to kit/i18n
 - Run: python3 -m unittest discover -s tools -q (TAPOWL_REQUIRE_GODOT=1 for kit tests)
 - Open/issue: web audio checked only as "AudioContext running, no errors" (cannot listen here)
-
-### 03-kit-feel — done (8c42de8)
-- Has: kit/feel/feel.gd (Feel: tween presets, hit_stop, screen_shake, particles, haptic),
-  kit/feel/preview.tscn, kit/tests/test_feel.gd; TapButton fires a light haptic; blank uses
-  pop/burst/shake/confetti/slide_in; kit 0.4.0
-- Next step uses: Feel autoload order Save, UI, Feel, Flow (kit/autoloads.json); add Audio before Flow
-- Run: set main_scene to res://addons/tapowl_kit/feel/preview.tscn in a temp game, export, shot.py
-- Decision: CPUParticles2D only (safe in Compatibility and web); no textures yet (squares)
 
 ## Tried and dropped
 

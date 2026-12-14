@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 import godot
+import kit_sync
 import manifest
 import playtest
 
@@ -27,12 +28,25 @@ MEASURE_SCRIPT = "res://addons/tapowl_kit/bridge/i18n_measure.gd"
 PO_ENTRY = re.compile(r'^msgid "(.*)"\s*\nmsgstr "(.*)"', re.M)
 LAUNCH_ARGS = ["--fixed-fps", "60", "--quit-after", "120"]  # 2 s of game time
 KIT_BOOT = 'run/main_scene="res://addons/tapowl_kit/flow/boot.tscn"'
+REPLAY_SCRIPT = "res://addons/tapowl_kit/bridge/ads_replay.gd"
+MIN_INTERSTITIAL_LEVEL = 5  # PROJECT.md section 8
+# Game code must reach ads and purchases only through the kit's public calls.
+FORBIDDEN = [
+    (re.compile(r"\bAds\.(?!offer_rewarded\b|on_level_end\b|interstitial_block\b"
+                r"|rewarded_placements\b)\w+"),
+     "Ads: use offer_rewarded/on_level_end"),
+    (re.compile(r"\b(Iap|Consent|Analytics)\.provider\b"), "provider used directly"),
+    (re.compile(r"\bEngine\.(get|has)_singleton\b"), "native plugin accessed directly"),
+    (re.compile(r"admob|mobileads|playbilling|billingclient|applovin|unityads|ironsource",
+                re.I), "ad/billing SDK referenced"),
+    (re.compile(r"money/(fake_providers|ads|iap)\.gd"), "kit money internals loaded"),
+]
 DEFAULT_DIFFICULTY = {"random_max_win": 0.3, "greedy_min_win": 0.9}
 
 # Gates required to leave each stage (cumulative). Brief also needs the reviewer
 # rubric, and later stages gain input/onboarding/readability/monetization gates.
 _GREYBOX = ["launch", "rules", "solvable", "size"]
-_CONTENT = _GREYBOX + ["difficulty", "i18n"]
+_CONTENT = _GREYBOX + ["difficulty", "i18n", "monetization"]
 STAGE_GATES = {
     "brief": ["size"],
     "greybox": _GREYBOX,
@@ -235,6 +249,79 @@ def gate_size(ctx):
     return True, f"{mb:.2f} MB"
 
 
+def _scan_money_calls(project):
+    for path in sorted(project.rglob("*")):
+        if path.suffix not in (".gd", ".tscn") or _skipped(path, project):
+            continue
+        if "addons" in path.relative_to(project).parts:
+            continue
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+            code = line.split("#", 1)[0]
+            for pattern, why in FORBIDDEN:
+                if pattern.search(code):
+                    return f"{path.relative_to(project)}:{number} {why}"
+    return ""
+
+
+def check_ad_history(replay, money):
+    """Return the first broken placement rule in an ads replay, or ""."""
+    rule = money.get("interstitial") or {}
+    first = max(int(rule.get("first_level", MIN_INTERSTITIAL_LEVEL)), MIN_INTERSTITIAL_LEVEL)
+    every = int(rule.get("every_levels", 1))
+    shown = [h for h in replay["history"] if h["kind"] == "interstitial"]
+    last = None
+    for h in shown:
+        if h["level"] < first:
+            return f"interstitial at level {h['level']} < {first}"
+        if h["payer"] or (replay["bought"] and h["level"] >= replay["buy_at"]):
+            return f"interstitial for a payer at level {h['level']}"
+        if h["t"] < replay["quiet_seconds"]:
+            return f"interstitial in the first minutes ({h['t']} s)"
+        if last is not None and h["level"] - last < every:
+            return f"interstitials at levels {last} and {h['level']} < every {every}"
+        last = h["level"]
+    if rule and not shown:
+        return "no interstitial shown in 30 levels (rules never allow one)"
+    wanted = list(money.get("rewarded", []))
+    if sorted(replay["rewards"]) != sorted(wanted):
+        return f"rewards {replay['rewards']} != one per accepted offer {wanted}"
+    if any(h["kind"] == "rewarded" and h["placement"] not in wanted for h in replay["history"]):
+        return "rewarded ad for an unconfigured placement"
+    if not replay["unconfigured_refused"]:
+        return "offer for an unconfigured placement was not refused"
+    return ""
+
+
+def gate_monetization(ctx):
+    """Ads/purchases only through kit calls; runtime config in sync; replay keeps the rules."""
+    bad = _scan_money_calls(ctx.project)
+    if bad:
+        return False, bad
+    money = ctx.data["monetization"]
+    runtime = ctx.project / "monetization.json"
+    if not runtime.exists() or runtime.read_text() != kit_sync.monetization_text(money):
+        return False, "project/monetization.json differs from game.json (run kit_sync.py)"
+    return _replay_ads(ctx)
+
+
+@_needs_godot
+def _replay_ads(ctx):
+    money = ctx.data["monetization"]
+    code, text = ctx.godot(["--script", REPLAY_SCRIPT], timeout=300)
+    error = _first_error(text)
+    if code != 0 or error:
+        return False, f"ads replay failed: {error or f'exit {code}'}"
+    lines = [l for l in text.splitlines() if l.startswith("ADS REPLAY ")]
+    if not lines:
+        return False, "ads replay printed no result"
+    replay = json.loads(lines[-1][len("ADS REPLAY "):])
+    broken = check_ad_history(replay, money)
+    if broken:
+        return False, broken
+    levels = [h["level"] for h in replay["history"] if h["kind"] == "interstitial"]
+    return True, f"interstitials at levels {levels}; {len(replay['rewards'])} rewarded ok"
+
+
 GATES = {
     "launch": gate_launch,
     "rules": gate_rules,
@@ -242,6 +329,7 @@ GATES = {
     "difficulty": gate_difficulty,
     "i18n": gate_i18n,
     "size": gate_size,
+    "monetization": gate_monetization,
 }
 
 

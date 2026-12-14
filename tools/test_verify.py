@@ -58,7 +58,7 @@ class PlainGatesTest(Base):
             self.assertTrue(set(gates) <= set(verify.GATES))
             self.assertIn("size", gates)
         self.assertEqual(verify.STAGE_GATES["content"],
-                         verify.STAGE_GATES["greybox"] + ["difficulty", "i18n"])
+                         verify.STAGE_GATES["greybox"] + ["difficulty", "i18n", "monetization"])
 
     def test_size_passes_and_records(self):
         results, out = self.run_gates("size")
@@ -95,6 +95,35 @@ class PlainGatesTest(Base):
         self.assertEqual(results["size"], "fail")
         self.assertIn("> 5 MB", out)
 
+    def test_monetization_fails_on_direct_provider_call(self):
+        self.edit("project/scenes/level.gd", "\tstate = rules.new_game(level, level)\n",
+                  "\tstate = rules.new_game(level, level)\n\tAds.provider.show(\"rewarded\", \"hint\", get_tree())\n")
+        results, out = self.run_gates("monetization")
+        self.assertEqual(results["monetization"], "fail")
+        self.assertIn("scenes/level.gd:", out)
+        self.assertIn("use offer_rewarded/on_level_end", out)
+
+    def test_monetization_fails_when_config_out_of_sync(self):
+        self.edit("project/monetization.json", '"first_level": 5', '"first_level": 2')
+        results, out = self.run_gates("monetization")
+        self.assertEqual(results["monetization"], "fail")
+        self.assertIn("differs from game.json", out)
+
+    def test_check_ad_history(self):
+        money = {"rewarded": ["hint"], "interstitial": {"first_level": 5, "every_levels": 3}}
+        def replay(*shown, rewards=("hint",)):
+            history = [{"kind": "interstitial", "level": lv, "t": t, "payer": False}
+                       for lv, t in shown]
+            return {"history": history, "bought": "remove_ads", "buy_at": 20,
+                    "quiet_seconds": 180, "rewards": list(rewards), "unconfigured_refused": True}
+        self.assertEqual(verify.check_ad_history(replay((5, 200), (8, 320)), money), "")
+        self.assertIn("level 3 < 5", verify.check_ad_history(replay((3, 200)), money))
+        self.assertIn("first minutes", verify.check_ad_history(replay((5, 100)), money))
+        self.assertIn("< every 3", verify.check_ad_history(replay((5, 200), (6, 240)), money))
+        self.assertIn("payer", verify.check_ad_history(replay((5, 200), (21, 900)), money))
+        self.assertIn("never allow", verify.check_ad_history(replay(), money))
+        self.assertIn("rewards", verify.check_ad_history(replay((5, 200), rewards=()), money))
+
     def test_unknown_gate(self):
         with self.assertRaises(ValueError):
             self.run_gates("readability")
@@ -117,6 +146,14 @@ class GodotGatesTest(Base):
         results, out = self.run_gates("i18n")
         self.assertEqual(results["i18n"], "fail", out)
         self.assertIn("overflow: tr menu", out)
+
+    def test_monetization_fails_on_early_interstitial(self):
+        self.edit("project/addons/tapowl_kit/money/ads.gd",
+                  "func interstitial_block(level: int) -> String:\n",
+                  "func interstitial_block(level: int) -> String:\n\treturn \"\"\n")
+        results, out = self.run_gates("monetization")
+        self.assertEqual(results["monetization"], "fail", out)
+        self.assertIn("interstitial at level 1 < 5", out)
 
     def test_launch_fails_on_runtime_error(self):
         self.edit("project/scenes/menu.gd", "\tvar box := UI.screen_root(self)\n",

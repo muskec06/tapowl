@@ -16,3 +16,11 @@
 - Run: python3 tools/shot.py <id> (after export_web) to check screens by eye
 - Decision: D-024 sizes in CSS px at a 390-wide reference phone; palette as data per game
 - Open/issue: default Godot font only; a licensed font comes with Phase 4 assets
+
+### 03-kit-feel — done (8c42de8)
+- Has: kit/feel/feel.gd (Feel: tween presets, hit_stop, screen_shake, particles, haptic),
+  kit/feel/preview.tscn, kit/tests/test_feel.gd; TapButton fires a light haptic; blank uses
+  pop/burst/shake/confetti/slide_in; kit 0.4.0
+- Next step uses: Feel autoload order Save, UI, Feel, Flow (kit/autoloads.json); add Audio before Flow
+- Run: set main_scene to res://addons/tapowl_kit/feel/preview.tscn in a temp game, export, shot.py
+- Decision: CPUParticles2D only (safe in Compatibility and web); no textures yet (squares)
