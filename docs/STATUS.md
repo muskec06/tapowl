@@ -49,6 +49,8 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 - web_play taps are touches now; level.gd prints "TAPOWL won level N"; web_play.problems()
   fails a run whose plan has moves but no win (used by web_play, store and feel shots)
 - Test: test_sort touch_play_wins_level_1; tide-pools feel re-reviewed 12/13. Decision: D-032
+- CI: godot job installs Playwright; kit 0.9.2 runner prints "trace" (state hash) so the
+  rules gate no longer passes a randomized game by chance (CI flake). tide-pools keeps kit 0.9.1
 
 ### 09-game-demo — done (0697917)
 - Has: web_play.py --url (play a published demo; page_url), README "Games" table with links;

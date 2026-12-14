@@ -70,8 +70,9 @@ never mutate their input and never touch nodes, time or global randomness.
 ## Bridge (headless hooks)
 
 - `bridge/runner.gd`: plays N episodes with a bot and prints
-  `PLAYTEST {"bot","episodes","wins","avg_steps","timeouts"}`. Episode i uses seed
-  `seed + i`; an episode that hits max steps is a timeout and counts as no win.
+  `PLAYTEST {"bot","episodes","wins","avg_steps","timeouts","trace"}`. Episode i uses seed
+  `seed + i`; an episode that hits max steps is a timeout and counts as no win. `trace` hashes
+  every state seen (JSON), so the rules gate can tell two runs apart even when the totals match.
 - `bridge/bots.gd`: `random`, `idle` (never acts), `greedy` (uses `hint`, else the first action).
 - `bridge/ui_dump.gd`: per screen and locale at 390x844 prints `UI {json}` (visible controls: rect in
   css px, text, font px, fg/bg colors, interactive) and, pressing each button with `Flow.dry_run`,

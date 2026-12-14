@@ -49,7 +49,7 @@ class HeadlessTest(unittest.TestCase):
 
     def test_bots_on_blank(self):
         random_run = self.play("random")
-        self.assertEqual(set(random_run), {"bot", "episodes", "wins", "avg_steps", "timeouts"})
+        self.assertEqual(set(random_run), {"bot", "episodes", "wins", "avg_steps", "timeouts", "trace"})
         self.assertEqual(random_run["episodes"], 40)
         self.assertTrue(0 < random_run["wins"] < 40, random_run)
         self.assertEqual(self.play("greedy")["wins"], 40)
