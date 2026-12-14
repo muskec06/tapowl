@@ -16,7 +16,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [07-store-assets](../steps/phase-2/07-store-assets.md) | done | e36fe72 |
 | [08-game-verified](../steps/phase-2/08-game-verified.md) | done | 864f9b7 |
 | [09-game-demo](../steps/phase-2/09-game-demo.md) | done | 0697917 |
-| [10-phase-3-plan](../steps/phase-2/10-phase-3-plan.md) | done | HASH |
+| [10-phase-3-plan](../steps/phase-2/10-phase-3-plan.md) | done | 09b9f0a |
 
 ## Older handoff notes
 

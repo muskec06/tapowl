@@ -11,7 +11,7 @@ tap bug found by the user led to touch-based scripted runs that must win level 1
 | 09-game-demo | Pages demo checked by a scripted run; web_play --url; README games table | 0697917 |
 | fix-touch-tap | phone taps counted twice; is_tap(); touch runs must win; CI Playwright | a965378 |
 | kit 0.9.2 | playtest trace fixes a flaky determinism check | ee91923 |
-| 10-phase-3-plan | Phase 3 step files, Phase 2 history, this report | HASH |
+| 10-phase-3-plan | Phase 3 step files, Phase 2 history, this report | 09b9f0a |
 
 ## Numbers
 - Steps: 10/10 (plus one fix outside the plan)

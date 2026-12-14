@@ -40,7 +40,7 @@ only in GitHub Actions (D-005).
 
 ## Latest handoff notes
 
-### 10-phase-3-plan — done (HASH)
+### 10-phase-3-plan — done (09b9f0a)
 - Has: docs/steps/phase-3/01..08 (APK, emulator smoke, AAB, size, slim template build/use,
   game Android, phase-4 plan); Phase 2 table and notes in docs/history/phase-2.md
 - Report: docs/reports/2026-12-14-phase-2-final.md
