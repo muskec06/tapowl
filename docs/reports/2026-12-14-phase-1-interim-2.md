@@ -11,7 +11,7 @@ every gate with difficulty rising level by level. Next are the sort scenes.
 | 05-kit-i18n | I18n autoload, KIT_ keys, settings screen, placeholder and 390x844 layout gate | 30294f4 |
 | 06-kit-monetization | Ads/Iap/Analytics/Consent with fakes, monetization gate with ad replay | e8dab89 |
 | 07-sort-rules-solver | sort rules (undo, locked, hidden), weighted A* solver, hint = solver | e9c7dd6 |
-| 08-sort-generator | seeded level generator with step bands, tools/levels.py dump | HASH |
+| 08-sort-generator | seeded level generator with step bands, tools/levels.py dump | facd391 |
 
 ## Numbers
 - Steps: 8/11

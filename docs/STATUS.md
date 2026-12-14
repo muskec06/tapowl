@@ -33,14 +33,14 @@ Rules: CLAUDE.md → "Session order".
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | done | 30294f4 |
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | done | e8dab89 |
 | [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | done | e9c7dd6 |
-| [08-sort-generator](steps/phase-1/08-sort-generator.md) | done | HASH |
+| [08-sort-generator](steps/phase-1/08-sort-generator.md) | done | facd391 |
 | [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | pending | |
 | [10-gates-ui](steps/phase-1/10-gates-ui.md) | pending | |
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
 
-### 08-sort-generator — done (HASH)
+### 08-sort-generator — done (facd391)
 - Has: templates/sort/project/rules/generator.gd (CURVE, band_start, generate(level) cached,
   deal, trivial, branching); rules.from_spec(spec, seed); levels.gd now solver fixtures;
   kit/bridge/levels_dump.gd + tools/levels.py (dump, table); sort playtest levels 30; kit 0.8.0
