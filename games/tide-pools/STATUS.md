@@ -14,7 +14,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
-### fix-touch-tap — done (HASH)
+### fix-touch-tap — done (a965378)
 - Phone taps on pools counted twice (touch + emulated click), so a selected pool was
   deselected at once and no move happened; level.gd is_tap() fixes it (same in the template)
 - level.gd prints "TAPOWL won level N" for web_play; feel re-reviewed 12/13 (design/feel.json)

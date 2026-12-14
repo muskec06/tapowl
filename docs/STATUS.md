@@ -42,7 +42,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 
 ## Latest handoff notes
 
-### fix-touch-tap — done (HASH)
+### fix-touch-tap — done (a965378)
 - Bug (user report): on phones a pool tap did nothing useful; Godot sends a touch and an
   emulated mouse click, the tube handled both and deselected itself. Fix: level.gd is_tap()
   ignores DEVICE_ID_EMULATION clicks (templates/sort and tide-pools)
