@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-1/02-kit-ui-theme
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-1/03-kit-feel
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-13-phase-0-final.md
 **Completed phases:** 0 (table in docs/history/phase-0.md)
 
@@ -27,7 +27,7 @@ Rules: CLAUDE.md → "Session order".
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | done | 5e74025 |
-| [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | pending | |
+| [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | done | HASH |
 | [03-kit-feel](steps/phase-1/03-kit-feel.md) | pending | |
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | pending | |
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | pending | |
@@ -40,6 +40,15 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
+### 02-kit-ui-theme — done (HASH)
+- Has: kit/ui/ui.gd (UI: `px`, `min_touch`, `font_size()`, `color()`, `button()`, `popup()`,
+  `toast()`, `screen_root()`), kit/ui/safe_area.gd, kit/ui/tap_button.gd, kit/ui/palette.json,
+  templates/blank/project/ui/palette.json; blank screens use UI; kit 0.3.0
+- Next step uses: TapButton tween is the only motion so far; feel presets go in kit/feel
+- Run: python3 tools/shot.py <id> (after export_web) to check screens by eye
+- Decision: D-024 sizes in CSS px at a 390-wide reference phone; palette as data per game
+- Open/issue: default Godot font only; a licensed font comes with Phase 4 assets
+
 ### 01-kit-flow-save — done (5e74025)
 - Has: kit/save/save.gd (Save), kit/flow/flow.gd (Flow), kit/flow/boot.tscn (main scene),
   kit/autoloads.json + kit_sync `ensure_autoloads()`, kit/tests/ (run by tools/test_kit.py),
@@ -47,6 +56,14 @@ Rules: CLAUDE.md → "Session order".
 - Next step uses: screens built in code under templates/blank/project/scenes/; theme goes in kit/ui
 - Run: python3 -m unittest discover -s tools -q (with TAPOWL_REQUIRE_GODOT=1 for kit tests)
 - Decision: D-023 kit autoloads via autoloads.json; launch gate = --fixed-fps 60, 120 frames
+
+### 07-phase-1-plan — done (ca15779)
+- Has: docs/steps/phase-1/01..11 (kit flow/save, ui, feel, audio, i18n, monetization, sort
+  rules+solver, generator, scenes, UI gates, phase 2 plan); Phase 0 table in docs/history/phase-0.md
+- Next step uses: kit/ modules as autoloads registered by tools/scaffold; bump kit/VERSION
+- Run: python3 tools/progress.py
+- Open/issue: none; Pages live at https://muskec06.github.io/tapowl/ (first deploys failed
+  right after enabling, then succeeded on retry)
 
 ### 07-phase-1-plan — done (ca15779)
 - Has: docs/steps/phase-1/01..11 (kit flow/save, ui, feel, audio, i18n, monetization, sort

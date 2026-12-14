@@ -18,6 +18,13 @@ inside a scaffolded game (tools/test_kit.py).
   `res://scenes/<name>.tscn` (menu, level, result; pause optional) and read `Flow.params`
   in `_ready`; `back()`, `pause(on)`. Prints `FLOW <screen>` in editor builds (launch gate).
 - `flow/boot.tscn`: every game's main scene; goes to `menu`.
+- `ui/ui.gd` (autoload `UI`): theme from `ui/palette.json` (kit default, overridden by the
+  game's `res://ui/palette.json`; keys background, surface, primary, on_primary, text,
+  text_muted, accent, danger) applied to the root window. Scale: `px` = viewport units per
+  CSS px on a 390-wide phone; `font_size(small|body|large|title)` (body = 16 css px minimum),
+  `min_touch` = 48 dp. Helpers: `screen_root(control)` (SafeArea + centered VBox),
+  `label()`, `button(text, callable)` (press feedback), `popup()`, `toast()`.
+- `ui/safe_area.gd`: MarginContainer from `DisplayServer.get_display_safe_area()`.
 
 ## Rules contract (D-002)
 

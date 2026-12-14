@@ -97,8 +97,8 @@ class GodotGatesTest(Base):
         self.assertEqual(set(results.values()), {"pass"}, out)
 
     def test_launch_fails_on_runtime_error(self):
-        self.edit("project/scenes/menu.gd", "\tcenter.add_child(box)\n",
-                  "\tcenter.add_child(box)\n\tbox.no_such_call()\n")
+        self.edit("project/scenes/menu.gd", "\tvar box := UI.screen_root(self)\n",
+                  "\tvar box := UI.screen_root(self)\n\tbox.no_such_call()\n")
         results, out = self.run_gates("launch")
         self.assertEqual(results["launch"], "fail", out)
         self.assertIn("no_such_call", out)

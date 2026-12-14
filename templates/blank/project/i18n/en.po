@@ -26,3 +26,18 @@ msgstr "Retry"
 
 msgid "MENU"
 msgstr "Menu"
+
+msgid "GOAL"
+msgstr "Land exactly on the target."
+
+msgid "HELP"
+msgstr "How to play"
+
+msgid "HOW"
+msgstr "Add 1, 2 or 3 each move. Reach the target exactly; going past it loses."
+
+msgid "OK"
+msgstr "Got it"
+
+msgid "SAVED"
+msgstr "Progress saved"

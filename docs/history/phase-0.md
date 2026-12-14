@@ -64,3 +64,5 @@
 - Run: python3 tools/verify.py <id> [--only launch,size | --stage] [--record]
 - Decision: D-021 cumulative stage→gates map; playtest.levels/difficulty in game.json
 - Open/issue: games job is a no-op until a game exists; nightly full matrix (D-013) not built yet
+
+

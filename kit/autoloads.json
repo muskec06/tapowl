@@ -1,7 +1,17 @@
 {
   "note": "Autoloads the kit needs, in load order. tools/kit_sync.py writes them into project.godot.",
   "autoloads": [
-    {"name": "Save", "path": "res://addons/tapowl_kit/save/save.gd"},
-    {"name": "Flow", "path": "res://addons/tapowl_kit/flow/flow.gd"}
+    {
+      "name": "Save",
+      "path": "res://addons/tapowl_kit/save/save.gd"
+    },
+    {
+      "name": "UI",
+      "path": "res://addons/tapowl_kit/ui/ui.gd"
+    },
+    {
+      "name": "Flow",
+      "path": "res://addons/tapowl_kit/flow/flow.gd"
+    }
   ]
 }

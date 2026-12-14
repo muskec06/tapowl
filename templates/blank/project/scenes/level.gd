@@ -7,27 +7,26 @@ const Rules := preload("res://rules/rules.gd")
 var rules := Rules.new()
 var level := 1
 var state: Dictionary
-var label := Label.new()
+var value_label: Label
 
 
 func _ready() -> void:
-	label.set_anchors_preset(Control.PRESET_CENTER_TOP)
-	label.position.y = 200
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(label)
-	var buttons := HBoxContainer.new()
-	buttons.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
-	buttons.position.y -= 250
-	add_child(buttons)
-	for action in Rules.ACTIONS:
-		var button := Button.new()
-		button.text = "+%d" % action
-		button.custom_minimum_size = Vector2(160, 96)
-		button.pressed.connect(_on_action.bind(action))
-		buttons.add_child(button)
-	var params := Flow.params
-	level = int(params.get("level", 1))
+	level = int(Flow.params.get("level", 1))
 	state = rules.new_game(level, level)
+	var box := UI.screen_root(self)
+	box.add_child(UI.label("%s %d" % [tr("LEVEL"), level], "large", true))
+	value_label = UI.label("", "title")
+	box.add_child(value_label)
+	box.add_child(UI.label(tr("GOAL"), "body", true))
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	box.add_child(row)
+	for action in Rules.ACTIONS:
+		var b := UI.button("+%d" % action, _on_action.bind(action))
+		b.custom_minimum_size.x = UI.min_touch * 1.5
+		row.add_child(b)
+	box.add_child(UI.button(tr("HELP"), func():
+		UI.popup(self, tr("HELP"), tr("HOW"), [[tr("OK"), null]])))
 	_refresh()
 
 
@@ -42,4 +41,4 @@ func _on_action(action: int) -> void:
 
 
 func _refresh() -> void:
-	label.text = "%s %d\n%d / %d" % [tr("LEVEL"), level, state.value, state.target]
+	value_label.text = "%d / %d" % [state.value, state.target]
