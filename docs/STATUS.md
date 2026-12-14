@@ -35,14 +35,14 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [04-game-content](steps/phase-2/04-game-content.md) | done | 1752187 |
 | [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | done | e131078 |
 | [06-game-polish](steps/phase-2/06-game-polish.md) | done | e2010e3 |
-| [07-store-assets](steps/phase-2/07-store-assets.md) | done | HASH |
+| [07-store-assets](steps/phase-2/07-store-assets.md) | done | e36fe72 |
 | [08-game-verified](steps/phase-2/08-game-verified.md) | pending | |
 | [09-game-demo](steps/phase-2/09-game-demo.md) | pending | |
 | [10-phase-3-plan](steps/phase-2/10-phase-3-plan.md) | pending | |
 
 ## Latest handoff notes
 
-### 07-store-assets — done (HASH)
+### 07-store-assets — done (e36fe72)
 - Has: tools/scaffold/store/listing.json, tools/store.py (init, shots, check, jpeg_size,
   listing_problems), gate `store` for verified+; web_play.make_plan(phone=(w, h)) and the
   sort web_plan.gd `-- --phone WxH` (PLAN echoes "phone")
