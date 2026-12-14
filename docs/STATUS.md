@@ -30,7 +30,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-brief-rubric](steps/phase-2/01-brief-rubric.md) | done | eda590c |
-| [02-game-brief](steps/phase-2/02-game-brief.md) | done | HASH |
+| [02-game-brief](steps/phase-2/02-game-brief.md) | done | 5ed3752 |
 | [03-game-greybox](steps/phase-2/03-game-greybox.md) | pending | |
 | [04-game-content](steps/phase-2/04-game-content.md) | pending | |
 | [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | pending | |

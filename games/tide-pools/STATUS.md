@@ -14,7 +14,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
-### brief — done (HASH)
+### brief — done (5ed3752)
 - Has: design/brief.md (beach theme, 60 levels, hidden from 21, tide gate from 36),
   design/review.json 26/30 (hook 3); TR title "Gelgit Havuzları"; idea 0001 removed
 - Next step uses: greybox: hidden items and locked tube via template flags in the game's
