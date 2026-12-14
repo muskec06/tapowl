@@ -10,7 +10,7 @@ on a freshly scaffolded game. Phase 2 takes the first game from idea to web demo
 | --- | --- | --- |
 | 09-sort-scenes | tubes from state, undo/restart/hint, stars, SVG art, browser play plan | 924c2a2 |
 | 10-gates-ui | input, onboarding, readability gates on a headless UI dump | fe030f6 |
-| 11-phase-2-plan | Phase 2 step files, history, this report | HASH |
+| 11-phase-2-plan | Phase 2 step files, history, this report | 66472da |
 
 ## Numbers
 - Steps: 11/11 (phase 1 total: kit 6 steps, sort template 3, gates 1, plan 1)

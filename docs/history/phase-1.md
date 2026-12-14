@@ -14,7 +14,7 @@
 | [08-sort-generator](../steps/phase-1/08-sort-generator.md) | done | facd391 |
 | [09-sort-scenes](../steps/phase-1/09-sort-scenes.md) | done | 924c2a2 |
 | [10-gates-ui](../steps/phase-1/10-gates-ui.md) | done | fe030f6 |
-| [11-phase-2-plan](../steps/phase-1/11-phase-2-plan.md) | done | HASH |
+| [11-phase-2-plan](../steps/phase-1/11-phase-2-plan.md) | done | 66472da |
 
 ## Handoff notes
 

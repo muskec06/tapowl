@@ -42,7 +42,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 
 ## Latest handoff notes
 
-### 11-phase-2-plan — done (HASH)
+### 11-phase-2-plan — done (66472da)
 - Has: docs/steps/phase-2/01..10 (platform: brief-rubric, feel-checklist, store-assets,
   phase-3-plan; game steps: brief, greybox, content, polish, verified, demo); Phase 1 table
   and notes 01–08 in docs/history/phase-1.md; Phase 1 final report
