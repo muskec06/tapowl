@@ -14,7 +14,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
-### polish — done (HASH)
+### polish — done (e2010e3)
 - Has: beach palette (ui/palette.json, items.json), creature symbols shape_0..7, pool.svg,
   gate.svg (locked pool overlay), sand.svg (buried items), waves.svg backdrop tinted per
   10 levels with a slow sway; pointer fix from the template; kit 0.9.1; menu shot in web_plan
