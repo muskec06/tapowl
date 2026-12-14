@@ -14,7 +14,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
-### greybox — done (HASH)
+### greybox — done (262c0ec)
 - Has: rules/generator.gd flags HIDDEN_FROM 21 (1 buried/pool), HIDDEN_DEEP_FROM 41 (2),
   GATE_FROM 36 (extra empty locked pool, solver proves levels with it closed);
   level.gd: tap a gate → rewarded "extra_container" → rules.unlock; game.json rewarded +extra_container
