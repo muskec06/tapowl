@@ -33,7 +33,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [02-game-brief](steps/phase-2/02-game-brief.md) | done | 5ed3752 |
 | [03-game-greybox](steps/phase-2/03-game-greybox.md) | done | 262c0ec |
 | [04-game-content](steps/phase-2/04-game-content.md) | done | 1752187 |
-| [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | done | HASH |
+| [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | done | e131078 |
 | [06-game-polish](steps/phase-2/06-game-polish.md) | pending | |
 | [07-store-assets](steps/phase-2/07-store-assets.md) | pending | |
 | [08-game-verified](steps/phase-2/08-game-verified.md) | pending | |
@@ -42,7 +42,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 
 ## Latest handoff notes
 
-### 05-feel-checklist — done (HASH)
+### 05-feel-checklist — done (e131078)
 - Has: docs/feel-checklist.md, tools/feel.py (shots → build/logs/feel/*.png + events.md,
   record, check, project_hash), gate `feel` in polish+; sort web_plan adds a menu shot
 - Fixes found by the review: sort level pointer missed level start (now re-placed per
