@@ -56,3 +56,6 @@ msgstr "Restart"
 
 msgid "STARS"
 msgstr "Stars: %d of 3"
+
+msgid "TUTORIAL"
+msgstr "Tap the tube the arrow points at."

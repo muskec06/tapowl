@@ -16,6 +16,9 @@ var params := {}
 var current := ""
 var history: Array[String] = []
 var busy := false
+## Gates set dry_run to record navigation instead of performing it (see bridge/ui_dump.gd).
+var dry_run := false
+var requests: Array = []
 var _curtain := ColorRect.new()
 var _pause_layer: CanvasLayer
 
@@ -41,6 +44,9 @@ func has_screen(screen: String) -> bool:
 
 ## Fade out, change to the screen, fade in. Returns false if busy or missing.
 func goto(screen: String, screen_params := {}) -> bool:
+	if dry_run:
+		requests.append({"screen": screen, "params": screen_params})
+		return false
 	if busy:
 		return false
 	if not has_screen(screen):
@@ -74,6 +80,9 @@ func reload() -> bool:
 
 ## Go to the previous screen in history; false when there is none.
 func back() -> bool:
+	if dry_run:
+		requests.append({"screen": "<back>", "params": {}})
+		return false
 	if history.size() < 2:
 		return false
 	history.pop_back()

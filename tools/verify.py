@@ -41,20 +41,26 @@ FORBIDDEN = [
                 re.I), "ad/billing SDK referenced"),
     (re.compile(r"money/(fake_providers|ads|iap)\.gd"), "kit money internals loaded"),
 ]
+UI_DUMP_SCRIPT = "res://addons/tapowl_kit/bridge/ui_dump.gd"
+ONBOARDING_SCRIPT = "res://addons/tapowl_kit/bridge/onboarding.gd"
+MIN_TOUCH_CSS = 48  # D-024: touch targets >= 48 dp (1 dp = 1 css px at the 390 reference)
+MIN_TEXT_CSS = 14  # smallest text role (captions); body text is 16
+LARGE_TEXT_CSS = 24  # WCAG large text: contrast 3.0 is enough from here
 DEFAULT_DIFFICULTY = {"random_max_win": 0.3, "greedy_min_win": 0.9}
 
 # Gates required to leave each stage (cumulative). Brief also needs the reviewer
 # rubric, and later stages gain input/onboarding/readability/monetization gates.
 _GREYBOX = ["launch", "rules", "solvable", "size"]
 _CONTENT = _GREYBOX + ["difficulty", "i18n", "monetization"]
+_POLISH = _CONTENT + ["input", "onboarding", "readability"]
 STAGE_GATES = {
     "brief": ["size"],
     "greybox": _GREYBOX,
     "content": _CONTENT,
-    "polish": _CONTENT,
-    "verified": _CONTENT,
-    "demo": _CONTENT,
-    "release": _CONTENT,
+    "polish": _POLISH,
+    "verified": _POLISH,
+    "demo": _POLISH,
+    "release": _POLISH,
 }
 
 
@@ -67,6 +73,7 @@ class Context:
         self.data = manifest.load(self.dir / "game.json")
         self.log = log
         self.imported = False
+        self.cache = {}
 
     def note(self, title, text=""):
         self.log.write(f"=== {title}\n{text}\n")
@@ -322,6 +329,143 @@ def _replay_ads(ctx):
     return True, f"interstitials at levels {levels}; {len(replay['rewards'])} rewarded ok"
 
 
+# --- UI gates (input, onboarding, readability) ---------------------------------------
+
+def parse_ui_dump(text):
+    """Return ([screen dumps], {screen: [link targets]}) from ui_dump.gd output."""
+    screens = [json.loads(l[len("UI "):]) for l in text.splitlines() if l.startswith("UI ")]
+    links = {}
+    for line in text.splitlines():
+        if line.startswith("LINKS "):
+            entry = json.loads(line[len("LINKS "):])
+            links[entry["screen"]] = entry["targets"]
+    return screens, links
+
+
+def _ui_dump(ctx):
+    if "ui_dump" not in ctx.cache:
+        code, text = ctx.godot(["--script", UI_DUMP_SCRIPT], timeout=300)
+        error = _first_error(text)
+        if code != 0 or error:
+            raise RuntimeError(f"ui dump failed: {error or f'exit {code}'}")
+        ctx.cache["ui_dump"] = parse_ui_dump(text)
+    return ctx.cache["ui_dump"]
+
+
+def _inside(rect, area, slack=1.0):
+    x, y, w, h = rect
+    ax, ay, aw, ah = area
+    return x >= ax - slack and y >= ay - slack and x + w <= ax + aw + slack \
+        and y + h <= ay + ah + slack
+
+
+def _overlap(a, b):
+    w = min(a[0] + a[2], b[0] + b[2]) - max(a[0], b[0])
+    h = min(a[1] + a[3], b[1] + b[3]) - max(a[1], b[1])
+    return w > 1 and h > 1
+
+
+def input_problems(screens, links):
+    """Touch targets too small, off screen or overlapping; screens with no way on."""
+    problems = []
+    for dump in screens:
+        where = f"{dump['locale']} {dump['screen']}"
+        full = [0, 0, *dump["size"]]
+        active = [c for c in dump["controls"] if c["interactive"] and not c["disabled"]]
+        for c in active:
+            w, h = c["rect"][2:]
+            if w < MIN_TOUCH_CSS - 0.5 or h < MIN_TOUCH_CSS - 0.5:
+                problems.append(f"{where} {c['path']} {w:.0f}x{h:.0f} < {MIN_TOUCH_CSS}")
+            elif not _inside(c["rect"], full):
+                problems.append(f"{where} {c['path']} off screen")
+        for i, a in enumerate(active):
+            for b in active[i + 1:]:
+                nested = b["path"].startswith(a["path"] + "/") or \
+                    a["path"].startswith(b["path"] + "/")
+                if not nested and _overlap(a["rect"], b["rect"]):
+                    problems.append(f"{where} {a['path']} overlaps {b['path']}")
+    for screen, targets in links.items():
+        if not targets:
+            problems.append(f"{screen} is a dead end (no control leads to another screen)")
+    return problems
+
+
+def luminance(color):
+    """WCAG relative luminance of an 'rrggbb' color."""
+    channels = [int(color[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
+    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
+
+
+def contrast(fg, bg):
+    hi, lo = sorted((luminance(fg), luminance(bg)), reverse=True)
+    return (hi + 0.05) / (lo + 0.05)
+
+
+def readability_problems(screens):
+    """Text too small or low contrast; text or targets outside the safe area."""
+    problems = []
+    for dump in screens:
+        where = f"{dump['locale']} {dump['screen']}"
+        for c in dump["controls"]:
+            text = c.get("text", "").strip()
+            if (text or c["interactive"]) and not _inside(c["rect"], dump["safe"]):
+                problems.append(f"{where} {c['path']} outside the safe area")
+            if not text or c["disabled"]:
+                continue
+            if c["font_px"] < MIN_TEXT_CSS - 0.05:
+                problems.append(f"{where} '{text[:20]}' {c['font_px']} px < {MIN_TEXT_CSS}")
+            need = 3.0 if c["font_px"] >= LARGE_TEXT_CSS else 4.5
+            ratio = contrast(c["fg"], c["bg"])
+            if ratio < need:
+                problems.append(f"{where} '{text[:20]}' contrast {ratio:.2f} < {need}")
+    return problems
+
+
+def _ui_gate(ctx, check, label):
+    try:
+        screens, links = _ui_dump(ctx)
+    except RuntimeError as exc:
+        return False, str(exc)
+    if not screens:
+        return False, "ui dump printed no screens"
+    problems = check(screens, links)
+    if problems:
+        ctx.note(label, "\n".join(problems))
+        return False, f"{len(problems)} problem(s): {problems[0][:110]}"
+    count = sum(len(d["controls"]) for d in screens)
+    return True, f"{len(screens)} screen layouts, {count} controls ok"
+
+
+@_needs_godot
+def gate_input(ctx):
+    """Touch targets >= 48 dp, on screen, not overlapping; no dead-end screen."""
+    return _ui_gate(ctx, input_problems, "input problems")
+
+
+@_needs_godot
+def gate_readability(ctx):
+    """Text >= 14 css px, contrast >= 4.5 (3.0 for large text), all inside the safe area."""
+    return _ui_gate(ctx, lambda screens, _links: readability_problems(screens),
+                    "readability problems")
+
+
+@_needs_godot
+def gate_onboarding(ctx):
+    """A bot pressing only what the on-screen hint points at wins level 1."""
+    code, text = ctx.godot(["--script", ONBOARDING_SCRIPT], timeout=300)
+    error = _first_error(text)
+    if code != 0 or error:
+        return False, f"onboarding run failed: {error or f'exit {code}'}"
+    lines = [l for l in text.splitlines() if l.startswith("ONBOARDING ")]
+    if not lines:
+        return False, "onboarding run printed no result"
+    report = json.loads(lines[-1][len("ONBOARDING "):])
+    if not (report["finished"] and report["won"]):
+        return False, report["reason"] or "level 1 ended without a win"
+    return True, f"hint-only bot won level 1 in {report['presses']} presses"
+
+
 GATES = {
     "launch": gate_launch,
     "rules": gate_rules,
@@ -330,6 +474,9 @@ GATES = {
     "i18n": gate_i18n,
     "size": gate_size,
     "monetization": gate_monetization,
+    "input": gate_input,
+    "onboarding": gate_onboarding,
+    "readability": gate_readability,
 }
 
 

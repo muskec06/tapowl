@@ -17,6 +17,7 @@ inside a scaffolded game (tools/test_kit.py).
 - `flow/flow.gd` (autoload `Flow`): `await goto(screen, params)` with fade; screens are
   `res://scenes/<name>.tscn` (menu, level, result; pause optional) and read `Flow.params`
   in `_ready`; `back()`, `pause(on)`. Prints `FLOW <screen>` in editor builds (launch gate).
+  `dry_run = true` records `requests` ({screen, params}; back = "<back>") instead of moving.
 - `flow/boot.tscn`: every game's main scene; goes to `menu`.
 - `ui/ui.gd` (autoload `UI`): theme from `ui/palette.json` (kit default, overridden by the
   game's `res://ui/palette.json`; keys background, surface, primary, on_primary, text,
@@ -72,6 +73,12 @@ never mutate their input and never touch nodes, time or global randomness.
   `PLAYTEST {"bot","episodes","wins","avg_steps","timeouts"}`. Episode i uses seed
   `seed + i`; an episode that hits max steps is a timeout and counts as no win.
 - `bridge/bots.gd`: `random`, `idle` (never acts), `greedy` (uses `hint`, else the first action).
+- `bridge/ui_dump.gd`: per screen and locale at 390x844 prints `UI {json}` (visible controls: rect in
+  css px, text, font px, fg/bg colors, interactive) and, pressing each button with `Flow.dry_run`,
+  `LINKS {screen, targets}` (input and readability gates).
+- `bridge/onboarding.gd`: presses only `level.onboarding_target()` on level 1 until the screen asks
+  for the result; prints `ONBOARDING {finished, won, presses, reason}` (onboarding gate).
+  Level screens implement `onboarding_target() -> Control` (null when no hint is shown).
 - `bridge/levels_dump.gd`: prints `LEVEL {json}` per level from a game's `res://rules/generator.gd`
   (`generate(level)`, `params(level)`); read by `tools/levels.py <id> --dump N`.
 - Driven by `python3 tools/playtest.py <id> --bot <name> [--episodes N]`.

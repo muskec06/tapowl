@@ -32,6 +32,11 @@ func _run() -> void:
 	check(await flow.back(), "back works")
 	check(flow.current == "menu" and current_scene.name == "Menu", "back to menu")
 	check(flow.history == ["menu"], "history after back: %s" % [flow.history])
+	flow.dry_run = true
+	check(not await flow.goto("level", {"level": 4}) and not await flow.back(), "dry run moves")
+	check(flow.current == "menu" and flow.requests == [{"screen": "level", "params": {"level": 4}},
+			{"screen": "<back>", "params": {}}], "dry run records: %s" % [flow.requests])
+	flow.dry_run = false
 	if failures.is_empty():
 		print("KIT FLOW PASS")
 	else:

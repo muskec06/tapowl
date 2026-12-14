@@ -8,6 +8,7 @@ var rules := Rules.new()
 var level := 1
 var state: Dictionary
 var value_label: Label
+var action_buttons := {}
 
 
 func _ready() -> void:
@@ -15,6 +16,7 @@ func _ready() -> void:
 	state = rules.new_game(level, level)
 	Analytics.level_start(level)
 	var box := UI.screen_root(self)
+	box.add_child(UI.button(tr("MENU"), func(): Flow.goto("menu")))
 	box.add_child(UI.label(tr("LEVEL_N") % level, "large", true))
 	value_label = UI.label("", "title")
 	box.add_child(value_label)
@@ -26,6 +28,7 @@ func _ready() -> void:
 		var b := UI.button("+%d" % action, _on_action.bind(action))
 		b.custom_minimum_size.x = UI.min_touch * 1.5
 		row.add_child(b)
+		action_buttons[action] = b
 	box.add_child(UI.button(tr("HINT"), func():
 		Ads.offer_rewarded(self, "hint", func():
 			UI.toast(self, tr("HINT_TEXT") % rules.hint(state)))))
@@ -60,3 +63,13 @@ func _on_action(action: int) -> void:
 
 func _refresh() -> void:
 	value_label.text = "%d / %d" % [state.value, state.target]
+	var target := onboarding_target()
+	if target != null:
+		target.grab_focus()  # the focus border is the level 1 hint
+
+
+## The control the on-screen hint points at (level 1 shows the best move), else null.
+func onboarding_target() -> Control:
+	if level != 1 or rules.is_done(state):
+		return null
+	return action_buttons.get(rules.hint(state))

@@ -59,6 +59,32 @@ class PlainGatesTest(Base):
             self.assertIn("size", gates)
         self.assertEqual(verify.STAGE_GATES["content"],
                          verify.STAGE_GATES["greybox"] + ["difficulty", "i18n", "monetization"])
+        self.assertEqual(verify.STAGE_GATES["polish"], verify.STAGE_GATES["content"]
+                         + ["input", "onboarding", "readability"])
+
+    def test_contrast(self):
+        self.assertAlmostEqual(verify.contrast("ffffff", "000000"), 21.0, places=1)
+        self.assertAlmostEqual(verify.contrast("777777", "777777"), 1.0)
+
+    def test_ui_problem_checks(self):
+        def control(path, rect, **kw):
+            return {"path": path, "rect": rect, "interactive": kw.pop("interactive", True),
+                    "disabled": False, **kw}
+        dump = {"screen": "s", "locale": "en", "size": [390, 844], "safe": [0, 40, 390, 760],
+                "controls": [control("A", [10, 100, 60, 60]), control("B", [60, 110, 60, 60]),
+                             control("A/C", [10, 100, 48, 48]), control("D", [10, 300, 30, 60]),
+                             control("L", [10, 10, 100, 20], interactive=False, text="hi",
+                                     font_px=12, fg="777777", bg="747474")]}
+        problems = verify.input_problems([dump], {"s": [], "t": ["s"]})
+        self.assertEqual(len(problems), 3, problems)
+        self.assertTrue(any("A overlaps B" in p for p in problems))
+        self.assertTrue(any("D 30x60" in p for p in problems))
+        self.assertTrue(any("s is a dead end" in p for p in problems))
+        problems = verify.readability_problems([dump])
+        self.assertEqual(len(problems), 3, problems)
+        self.assertTrue(any("outside the safe area" in p for p in problems))
+        self.assertTrue(any("12 px < 14" in p for p in problems))
+        self.assertTrue(any("contrast 1.0" in p and "< 4.5" in p for p in problems))
 
     def test_size_passes_and_records(self):
         results, out = self.run_gates("size")
@@ -126,7 +152,7 @@ class PlainGatesTest(Base):
 
     def test_unknown_gate(self):
         with self.assertRaises(ValueError):
-            self.run_gates("readability")
+            self.run_gates("nope")
 
 
 @unittest.skipUnless(HAS_GODOT or REQUIRED, "Godot not installed; run tools/setup_godot.sh")
@@ -146,6 +172,42 @@ class GodotGatesTest(Base):
         results, out = self.run_gates("i18n")
         self.assertEqual(results["i18n"], "fail", out)
         self.assertIn("overflow: tr menu", out)
+
+    def test_ui_gates_pass_on_blank(self):
+        results, out = self.run_gates("input", "onboarding", "readability")
+        self.assertEqual(set(results.values()), {"pass"}, out)
+        self.assertIn("hint-only bot won level 1", out)
+
+    def test_input_fails_on_small_target(self):
+        self.edit("project/scenes/menu.gd", "\tvar box := UI.screen_root(self)\n",
+                  "\tvar box := UI.screen_root(self)\n\tvar tiny := TextureButton.new()\n"
+                  "\ttiny.custom_minimum_size = Vector2(20, 20)\n"
+                  "\ttiny.size_flags_horizontal = Control.SIZE_SHRINK_CENTER\n"
+                  "\tbox.add_child(tiny)\n")
+        results, out = self.run_gates("input")
+        self.assertEqual(results["input"], "fail", out)
+        self.assertRegex(out, r"en menu \S*TextureButton\S* \d+x\d+ < 48")
+
+    def test_input_fails_on_dead_end(self):
+        self.edit("project/scenes/result.gd", 'func(): Flow.goto("level", {"level": level})',
+                  "func(): pass")
+        self.edit("project/scenes/result.gd", 'func(): Flow.goto("menu")', "func(): pass")
+        results, out = self.run_gates("input")
+        self.assertEqual(results["input"], "fail", out)
+        self.assertIn("result is a dead end", out)
+
+    def test_onboarding_fails_without_hint(self):
+        self.edit("project/scenes/level.gd", "\treturn action_buttons.get(rules.hint(state))",
+                  "\treturn null")
+        results, out = self.run_gates("onboarding")
+        self.assertEqual(results["onboarding"], "fail", out)
+        self.assertIn("no hint shown", out)
+
+    def test_readability_fails_on_low_contrast(self):
+        self.edit("project/ui/palette.json", '"text_muted": "#b5c0d4"', '"text_muted": "#3a4766"')
+        results, out = self.run_gates("readability")
+        self.assertEqual(results["readability"], "fail", out)
+        self.assertRegex(out, r"contrast \d\.\d\d < 4\.5")
 
     def test_monetization_fails_on_early_interstitial(self):
         self.edit("project/addons/tapowl_kit/money/ads.gd",

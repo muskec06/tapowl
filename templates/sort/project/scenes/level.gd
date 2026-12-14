@@ -7,6 +7,7 @@ extends Control
 const Rules := preload("res://rules/rules.gd")
 const ITEM := preload("res://art/item.svg")
 const TUBE := preload("res://art/tube.svg")
+const POINTER := preload("res://art/pointer.svg")
 const SHAPES := [preload("res://art/shape_0.svg"), preload("res://art/shape_1.svg"),
 		preload("res://art/shape_2.svg"), preload("res://art/shape_3.svg"),
 		preload("res://art/shape_4.svg"), preload("res://art/shape_5.svg"),
@@ -26,6 +27,8 @@ var grid: VBoxContainer
 var tube_nodes: Array = []
 var undo_button: Button
 var busy := false
+var pointer: TextureRect
+var pointer_tween: Tween
 
 
 func _ready() -> void:
@@ -37,6 +40,9 @@ func _ready() -> void:
 	var top := HBoxContainer.new()
 	top.alignment = BoxContainer.ALIGNMENT_CENTER
 	box.add_child(top)
+	var menu := UI.button(tr("MENU"), func(): Flow.goto("menu"))
+	menu.custom_minimum_size.x = UI.min_touch
+	top.add_child(menu)
 	var title := UI.label(tr("LEVEL_N") % level, "large", true)
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(title)
@@ -44,7 +50,7 @@ func _ready() -> void:
 		UI.popup(self, tr("HELP"), tr("HOW"), [[tr("KIT_OK"), null]]))
 	help.custom_minimum_size.x = UI.min_touch
 	top.add_child(help)
-	var goal := UI.label(tr("GOAL"), "body", true)
+	var goal := UI.label(tr("TUTORIAL" if level == 1 else "GOAL"), "body", true)
 	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(goal)
 	grid = VBoxContainer.new()
@@ -62,6 +68,15 @@ func _ready() -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		bar.add_child(b)
 	_build_tubes()
+	pointer = TextureRect.new()
+	pointer.texture = POINTER
+	pointer.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	pointer.size = Vector2.ONE * 36.0 * UI.px
+	pointer.top_level = true
+	pointer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	pointer.modulate = UI.color("accent")
+	pointer.visible = false
+	add_child(pointer)
 	_refresh()
 
 
@@ -152,6 +167,36 @@ func _refresh() -> void:
 		var glass: NinePatchRect = t.glass
 		glass.modulate = UI.color("accent") if i == selected else Color.WHITE
 		t.root.modulate.a = 0.4 if state.locked[i] else 1.0
+	_place_pointer.call_deferred()
+
+
+## The control the on-screen hint points at: on level 1 the tube to tap next, else null.
+func onboarding_target() -> Control:
+	if level != 1 or busy or rules.is_done(state):
+		return null
+	var move: Variant = rules.hint(state)
+	if move == null:
+		return null
+	if selected < 0:
+		return tube_nodes[move.x].root
+	return tube_nodes[move.y if selected == move.x else selected].root
+
+
+func _place_pointer() -> void:
+	var target := onboarding_target()
+	pointer.visible = target != null
+	if target == null:
+		return
+	var rect := target.get_global_rect()
+	var at := Vector2(rect.get_center().x - pointer.size.x / 2.0,
+			rect.position.y - pointer.size.y - 22.0 * UI.px)
+	if pointer_tween != null:
+		pointer_tween.kill()
+	pointer.position = at
+	if not Feel.reduce_motion():
+		pointer_tween = pointer.create_tween().set_loops()
+		pointer_tween.tween_property(pointer, "position:y", at.y - 8.0 * UI.px, 0.35)
+		pointer_tween.tween_property(pointer, "position:y", at.y, 0.35)
 
 
 func _top_run(i: int) -> int:

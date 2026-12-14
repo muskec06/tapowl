@@ -56,3 +56,6 @@ msgstr "Baştan"
 
 msgid "STARS"
 msgstr "Yıldız: %d / 3"
+
+msgid "TUTORIAL"
+msgstr "Okun gösterdiği tüpe dokun."

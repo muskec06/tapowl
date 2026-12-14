@@ -71,7 +71,8 @@ class HeadlessTest(unittest.TestCase):
     def test_gates_on_30_levels(self):
         out = []
         results = verify.verify("sort-game",
-                                ["launch", "rules", "solvable", "difficulty", "size"],
+                                ["launch", "rules", "solvable", "difficulty", "size",
+                                 "input", "onboarding", "readability"],
                            root=self.root, out=_Lines(out))
         self.assertEqual(set(results.values()), {"pass"}, "".join(out))
 
