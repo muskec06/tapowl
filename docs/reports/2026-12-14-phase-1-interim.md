@@ -15,7 +15,7 @@ fake monetization providers, then the sort template.
 
 ## Numbers
 - Steps: 4/11
-- Tool tests: 67 plus 5 kit test scripts run inside a scaffolded game; CI: green; web: green
+- Tool tests: 63 plus 5 kit test scripts run inside a scaffolded game; CI: green; web: green
 - Games: 0 (blank fixture on Pages: https://muskec06.github.io/tapowl/)
 - Export size: web 32 MB (wasm dominates); unchanged by the kit
 
