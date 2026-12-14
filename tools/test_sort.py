@@ -3,10 +3,12 @@
 import json
 import os
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
 
+import export_web
 import godot
 import levels
 import newgame
@@ -17,6 +19,14 @@ import web_play
 REQUIRED = os.environ.get("TAPOWL_REQUIRE_GODOT") == "1"
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURES = ROOT / "templates" / "sort" / "project" / "rules" / "levels.gd"
+
+
+def has_playwright():
+    try:
+        return subprocess.run(["node", "-e", "require('playwright')"],
+                              capture_output=True, timeout=30).returncode == 0
+    except (OSError, subprocess.TimeoutExpired):
+        return False
 
 
 def fixture_count():
@@ -83,6 +93,19 @@ class HeadlessTest(unittest.TestCase):
         self.assertTrue(all(0 < x < 390 and 0 < y < 844 for x, y in taps), taps)
         self.assertEqual([s["shot"] for s in plan["steps"] if "shot" in s],
                          ["menu", "level-start", "level-mid", "result"])
+
+    def test_touch_play_wins_level_1(self):
+        # Taps are touches (Godot adds an emulated mouse click to each); a tube that
+        # counted both would select and deselect itself and level 1 would never be won.
+        if not export_web.template_path().exists() or not has_playwright():
+            if REQUIRED:
+                raise AssertionError("web template or playwright missing")
+            self.skipTest("web template or playwright missing")
+        plan = web_play.make_plan("sort-game", root=self.root)
+        out = export_web.export("sort-game", root=self.root)["out"]
+        result = web_play.play(out, plan, self.root / "play")
+        self.assertEqual(web_play.problems(result, plan), [])
+        self.assertIn("TAPOWL won level 1", result["marks"])
 
     def test_levels_dump(self):
         rows = levels.dump("sort-game", 12, root=self.root)

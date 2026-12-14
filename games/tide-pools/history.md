@@ -1,5 +1,14 @@
 # Tide Pools — older handoff notes
 
+### verified — done (864f9b7)
+- Has: store/listing.json EN/TR (from the brief; free-to-play terms match level.gd: 3 undos,
+  rewarded hint/undo/gate, interstitial from level 5), store/screenshots 4x1080x1920 (0.3 MB)
+- tests/web_plan.gd synced with the template (--phone WxH for store shots)
+- Export: web 32.5 MB total (wasm 32.0 MB, pck 0.15 MB); committed game files 0.45 MB
+- Next step uses: demo: tools/publish web demo of games at stage demo
+- Run: python3 tools/store.py tide-pools check; python3 tools/stage.py tide-pools advance
+- Open/issue: hook/meta reward from the brief review still open; uid churn after kit_sync
+
 ### polish — done (e2010e3)
 - Has: beach palette (ui/palette.json, items.json), creature symbols shape_0..7, pool.svg,
   gate.svg (locked pool overlay), sand.svg (buried items), waves.svg backdrop tinted per

@@ -79,8 +79,9 @@ def shots(game_id, root=ROOT, scale=1):
     plan = web_play.make_plan(game_id, root=root)
     export_dir = Path(export_web.export(game_id, root=root)["out"])
     result = web_play.play(export_dir, plan, out, scale=scale)
-    if not result["started"] or result["errors"]:
-        raise FeelError(f"browser run failed: {result['errors'][:2]}")
+    failed = web_play.problems(result, plan)
+    if failed:
+        raise FeelError(f"browser run failed: {failed[:2]}")
     (out / "events.md").write_text(events(game_dir), encoding="utf-8")
     return result["shots"] + [str(out / "events.md")]
 

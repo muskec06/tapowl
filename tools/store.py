@@ -124,8 +124,9 @@ def shots(game_id, root=ROOT):
     report = export_web.export(game_id, root=root)
     raw = game_dir / "build" / "logs" / "store"
     result = web_play.play(report["out"], plan, raw, scale=SHOT_SCALE, viewport=SHOT_PHONE)
-    if not result["started"] or result["errors"]:
-        raise StoreError(f"browser run failed: {result['errors'][:2]}")
+    failed = web_play.problems(result, plan)
+    if failed:
+        raise StoreError(f"browser run failed: {failed[:2]}")
     out = game_dir / "store" / "screenshots"
     shutil.rmtree(out, ignore_errors=True)
     out.mkdir(parents=True)

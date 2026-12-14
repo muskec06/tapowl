@@ -223,10 +223,19 @@ func _top_run(i: int) -> int:
 
 
 func _on_tube_input(event: InputEvent, index: int) -> void:
-	var press: bool = event is InputEventMouseButton and event.pressed \
-			and event.button_index == MOUSE_BUTTON_LEFT
-	if press or (event is InputEventScreenTouch and event.pressed):
+	if is_tap(event):
 		tap(index)
+
+
+## True once per press: a touch, or a real mouse click. Godot also sends a mouse
+## click emulated from each touch (device DEVICE_ID_EMULATION); counting both would
+## select a tube and deselect it again on phones.
+static func is_tap(event: InputEvent) -> bool:
+	if event is InputEventScreenTouch:
+		return event.pressed
+	return event is InputEventMouseButton and event.pressed \
+			and event.button_index == MOUSE_BUTTON_LEFT \
+			and event.device != InputEvent.DEVICE_ID_EMULATION
 
 
 ## Select a tube or move the selected run onto it.
@@ -307,6 +316,8 @@ func _on_hint() -> void:
 func _finish() -> void:
 	busy = true
 	var result: Dictionary = rules.result(state)
+	# Read by tools/web_play.py: a scripted browser run must end with this line.
+	print("TAPOWL %s level %d" % ["won" if result.won else "lost", level])
 	if result.won:
 		Save.record_level(level, result.stars)
 		Feel.particles("confetti", self, Vector2(get_viewport_rect().size.x / 2.0,

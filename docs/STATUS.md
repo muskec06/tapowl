@@ -42,6 +42,14 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 
 ## Latest handoff notes
 
+### fix-touch-tap — done (HASH)
+- Bug (user report): on phones a pool tap did nothing useful; Godot sends a touch and an
+  emulated mouse click, the tube handled both and deselected itself. Fix: level.gd is_tap()
+  ignores DEVICE_ID_EMULATION clicks (templates/sort and tide-pools)
+- web_play taps are touches now; level.gd prints "TAPOWL won level N"; web_play.problems()
+  fails a run whose plan has moves but no win (used by web_play, store and feel shots)
+- Test: test_sort touch_play_wins_level_1; tide-pools feel re-reviewed 12/13. Decision: D-032
+
 ### 09-game-demo — done (0697917)
 - Has: web_play.py --url (play a published demo; page_url), README "Games" table with links;
   tide-pools demo live at https://muskec06.github.io/tapowl/tide-pools/ (index: sort · demo)
@@ -56,15 +64,6 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 - Next step uses: web.yml publishes demo-stage games; web_play against the Pages URL
 - Run: python3 tools/verify.py tide-pools --stage
 - Open/issue: hook/meta reward (brief review) still open; web export 32.5 MB (wasm 32 MB)
-
-### 07-store-assets — done (e36fe72)
-- Has: tools/scaffold/store/listing.json, tools/store.py (init, shots, check, jpeg_size,
-  listing_problems), gate `store` for verified+; web_play.make_plan(phone=(w, h)) and the
-  sort web_plan.gd `-- --phone WxH` (PLAN echoes "phone")
-- Next step uses: store.py tide-pools init → write listing → shots (needs tide-pools
-  tests/web_plan.gd updated from the template) → verify --stage → stage.py advance
-- Run: python3 tools/store.py <id> check
-- Decision: D-031; screenshots 1080x1920 JPEG q85 (sort sample: 4 shots, 0.26 MB)
 
 ## Tried and dropped
 

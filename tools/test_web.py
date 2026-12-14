@@ -32,6 +32,14 @@ class IndexTest(unittest.TestCase):
         self.assertIn('name="viewport"', page)
         self.assertIn("No demos yet.", export_web.index_page([]))
 
+    def test_play_problems(self):
+        plan = {"level": 1, "moves": 3}
+        ok = {"started": True, "errors": [], "marks": ["TAPOWL won level 1"]}
+        self.assertEqual(web_play.problems(ok, plan), [])
+        self.assertEqual(web_play.problems({**ok, "marks": []}, {"steps": []}), [])
+        self.assertIn("level 1 was not won", web_play.problems({**ok, "marks": []}, plan)[0])
+        self.assertEqual(len(web_play.problems({"started": False, "errors": ["x"]}, {})), 2)
+
     def test_page_url(self):
         for base in ("https://x.github.io/r/g", "https://x.github.io/r/g/",
                      "https://x.github.io/r/g/index.html"):

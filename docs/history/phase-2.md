@@ -17,3 +17,12 @@
 - Next step uses: feel.py tide-pools shots → reviewer agent (checklist + shots + events.md
   only) → feel.py tide-pools record '<json>'; tide-pools must take both fixes (kit_sync, level.gd)
 - Decision: D-030; reviewer also gets events.md (sound/haptics cannot show in screenshots)
+
+### 07-store-assets — done (e36fe72)
+- Has: tools/scaffold/store/listing.json, tools/store.py (init, shots, check, jpeg_size,
+  listing_problems), gate `store` for verified+; web_play.make_plan(phone=(w, h)) and the
+  sort web_plan.gd `-- --phone WxH` (PLAN echoes "phone")
+- Next step uses: store.py tide-pools init → write listing → shots (needs tide-pools
+  tests/web_plan.gd updated from the template) → verify --stage → stage.py advance
+- Run: python3 tools/store.py <id> check
+- Decision: D-031; screenshots 1080x1920 JPEG q85 (sort sample: 4 shots, 0.26 MB)

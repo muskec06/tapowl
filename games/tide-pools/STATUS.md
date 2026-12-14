@@ -14,6 +14,12 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
+### fix-touch-tap — done (HASH)
+- Phone taps on pools counted twice (touch + emulated click), so a selected pool was
+  deselected at once and no move happened; level.gd is_tap() fixes it (same in the template)
+- level.gd prints "TAPOWL won level N" for web_play; feel re-reviewed 12/13 (design/feel.json)
+- Run: python3 tools/web_play.py tide-pools --url https://muskec06.github.io/tapowl/tide-pools/
+
 ### demo — done (0697917)
 - Link: https://muskec06.github.io/tapowl/tide-pools/ (site index lists it as sort · demo)
 - Pages run at 390x844 (web_play --url): level 1 solved in 7 moves, 3 stars, no console errors
@@ -21,14 +27,5 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Next: release only on the user's decision (stage.py never advances demo → release)
 - Open/issue: hook/meta reward (beach collection) from the brief review; idle life not seen
   by the feel reviewer; kit_sync uid churn; wasm size is the engine (Phase 3 size work)
-
-### verified — done (864f9b7)
-- Has: store/listing.json EN/TR (from the brief; free-to-play terms match level.gd: 3 undos,
-  rewarded hint/undo/gate, interstitial from level 5), store/screenshots 4x1080x1920 (0.3 MB)
-- tests/web_plan.gd synced with the template (--phone WxH for store shots)
-- Export: web 32.5 MB total (wasm 32.0 MB, pck 0.15 MB); committed game files 0.45 MB
-- Next step uses: demo: tools/publish web demo of games at stage demo
-- Run: python3 tools/store.py tide-pools check; python3 tools/stage.py tide-pools advance
-- Open/issue: hook/meta reward from the brief review still open; uid churn after kit_sync
 
 ## Tried and dropped

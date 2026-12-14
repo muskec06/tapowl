@@ -4,7 +4,7 @@
 Usage: python3 tools/web_play.py <id> [--dir EXPORT_DIR | --url URL] [--out DIR] [--scale N]
 --url plays a published demo (e.g. the GitHub Pages link) instead of a local export.
 The game's tests/web_plan.gd prints `PLAN {"steps": [...]}`: each step is
-{"tap": [x, y], "wait": ms}, {"wait": ms} or {"shot": name}, in CSS pixels of a 390x844
+{"tap": [x, y], "wait": ms} (a touch), {"wait": ms} or {"shot": name}, in CSS pixels of a 390x844
 phone. Screenshots go to DIR/<name>.png; exit code 1 on browser errors.
 """
 import argparse
@@ -26,10 +26,16 @@ const [url, planFile, outDir, scale, w, h] = process.argv.slice(1);
 const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
 (async () => {
   const browser = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
-  const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +scale });
+  // Taps are touches, as on a phone: Godot then sends a touch and an emulated mouse click.
+  const page = await browser.newPage({ viewport: { width: +w, height: +h }, deviceScaleFactor: +scale,
+                                       hasTouch: true });
   const errors = [];
   const shots = [];
-  page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+  const marks = [];
+  page.on('console', m => {
+    if (m.type() === 'error') errors.push(m.text());
+    else if (m.text().startsWith('TAPOWL ')) marks.push(m.text());
+  });
   page.on('pageerror', e => errors.push(String(e)));
   await page.goto(url);
   await page.waitForFunction(() => {
@@ -38,7 +44,7 @@ const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
   }, null, { timeout: 90000 });
   await page.waitForTimeout(2000);
   for (const step of plan.steps) {
-    if (step.tap) await page.mouse.click(step.tap[0], step.tap[1]);
+    if (step.tap) await page.touchscreen.tap(step.tap[0], step.tap[1]);
     if (step.wait) await page.waitForTimeout(step.wait);
     if (step.shot) {
       const path = outDir + '/' + step.shot + '.png';
@@ -47,8 +53,8 @@ const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
     }
   }
   await browser.close();
-  console.log(JSON.stringify({ started: true, errors, shots }));
-})().catch(e => { console.log(JSON.stringify({ started: false, errors: [String(e)], shots: [] })); process.exit(1); });
+  console.log(JSON.stringify({ started: true, errors, shots, marks }));
+})().catch(e => { console.log(JSON.stringify({ started: false, errors: [String(e)], shots: [], marks: [] })); process.exit(1); });
 """
 
 
@@ -86,6 +92,17 @@ def make_plan(game_id, root=ROOT, timeout=300, phone=None):
     if phone and [round(v) for v in plan.get("phone", [])] != list(phone):
         raise PlayError(f"{PLAN_SCRIPT} ignores --phone; update it from the template")
     return plan
+
+
+def problems(result, plan):
+    """Why a run failed: not started, browser errors, or a plan with moves not won."""
+    out = []
+    if not result.get("started"):
+        out.append("game did not start")
+    out += [f"browser error: {e}" for e in result.get("errors", [])[:3]]
+    if plan.get("moves") and not any(m.startswith("TAPOWL won") for m in result.get("marks", [])):
+        out.append(f"level {plan.get('level', 1)} was not won (marks: {result.get('marks', [])})")
+    return out
 
 
 def page_url(base):
@@ -140,7 +157,9 @@ def main(argv=None):
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(json.dumps({**result, "moves": plan.get("moves")}))
-    return 0 if result["started"] and not result["errors"] else 1
+    for problem in problems(result, plan):
+        print(f"error: {problem}", file=sys.stderr)
+    return 1 if problems(result, plan) else 0
 
 
 if __name__ == "__main__":
