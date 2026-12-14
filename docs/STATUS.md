@@ -28,7 +28,7 @@ Rules: CLAUDE.md → "Session order".
 | --- | --- | --- |
 | [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | done | 5e74025 |
 | [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | done | aa39746 |
-| [03-kit-feel](steps/phase-1/03-kit-feel.md) | done | HASH |
+| [03-kit-feel](steps/phase-1/03-kit-feel.md) | done | 8c42de8 |
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | pending | |
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | pending | |
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | pending | |
@@ -40,7 +40,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 03-kit-feel — done (HASH)
+### 03-kit-feel — done (8c42de8)
 - Has: kit/feel/feel.gd (Feel: tween presets, hit_stop, screen_shake, particles, haptic),
   kit/feel/preview.tscn, kit/tests/test_feel.gd; TapButton fires a light haptic; blank uses
   pop/burst/shake/confetti/slide_in; kit 0.4.0
