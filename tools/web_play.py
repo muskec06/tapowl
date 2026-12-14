@@ -67,17 +67,24 @@ def parse_plan(text):
     raise PlayError("no PLAN line")
 
 
-def make_plan(game_id, root=ROOT, timeout=300):
-    game = root / "games" / game_id
+def make_plan(game_id, root=ROOT, timeout=300, phone=None):
+    """Plan from the game's tests/web_plan.gd; phone=(w, h) asks for another CSS size."""
+    game = Path(root) / "games" / game_id
     if not (game / PLAN_SCRIPT).exists():
         raise PlayError(f"{game_id} has no {PLAN_SCRIPT}")
     project = game / "project"
     godot.run(["--import"], project, timeout=timeout)
-    code, text = godot.run(["--script", str(game / PLAN_SCRIPT)], project, timeout=timeout)
+    args = ["--script", str(game / PLAN_SCRIPT)]
+    if phone:
+        args += ["--", "--phone", f"{phone[0]}x{phone[1]}"]
+    code, text = godot.run(args, project, timeout=timeout)
     errors = godot.error_lines(text)
     if code != 0 or errors:
         raise PlayError(f"plan failed (code {code}): {errors[:3]}")
-    return parse_plan(text)
+    plan = parse_plan(text)
+    if phone and [round(v) for v in plan.get("phone", [])] != list(phone):
+        raise PlayError(f"{PLAN_SCRIPT} ignores --phone; update it from the template")
+    return plan
 
 
 def play(export_dir, plan, out_dir, scale=1, viewport=shot.VIEWPORT):

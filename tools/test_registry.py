@@ -55,7 +55,7 @@ class BuildTest(RepoTest):
         rows = registry.build(self.root)[len(registry.HEADER):].splitlines()
         self.assertEqual(rows, [
             "| alpha | sort | greybox (partial) | - | 2026-12-01 |",
-            "| zeta | sort | polish | 1/12 pass; fail: rules | 2026-12-01 |",
+            "| zeta | sort | polish | 1/13 pass; fail: rules | 2026-12-01 |",
         ])
 
     def test_invalid_manifest_fails_build(self):

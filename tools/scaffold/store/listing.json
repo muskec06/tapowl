@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "locales": {
+    "en": {
+      "title": "{{TITLE}}",
+      "short": "TODO: one line, at most 80 characters",
+      "full": "TODO: what the player does, why it feels good, what is free; at most 4000 characters"
+    },
+    "tr": {
+      "title": "{{TITLE}}",
+      "short": "TODO: tek satır, en fazla 80 karakter",
+      "full": "TODO: oyuncu ne yapar, neden keyifli, neler ücretsiz; en fazla 4000 karakter"
+    }
+  }
+}

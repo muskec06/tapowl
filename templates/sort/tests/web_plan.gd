@@ -2,7 +2,7 @@
 # Browser play plan for tools/web_play.py: lays out the menu and level 1 at the 390x844
 # phone size headless, then prints `PLAN {"steps":[...]}` with CSS-pixel taps that press
 # Play and solve level 1 with the rules hint, and the screenshots to take on the way.
-# godot --headless --path project --script <this file>
+# godot --headless --path project --script <this file> [-- --phone WxH]  (CSS px, default 390x844)
 extends SceneTree
 
 const PHONE := Vector2(390, 844)
@@ -17,9 +17,15 @@ func _run() -> void:
 	while not root.has_node("Flow") or not root.has_node("UI"):
 		await process_frame
 	var flow: Node = root.get_node("Flow")
+	var phone := PHONE
+	var args := OS.get_cmdline_user_args()
+	var at := args.find("--phone")
+	if at >= 0 and at + 1 < args.size():
+		var parts: PackedStringArray = args[at + 1].split("x")
+		phone = Vector2(float(parts[0]), float(parts[1]))
 	var width: float = ProjectSettings.get_setting("display/window/size/viewport_width")
-	var size := Vector2(width, roundf(width * PHONE.y / PHONE.x))
-	var css := PHONE.x / width
+	var size := Vector2(width, roundf(width * phone.y / phone.x))
+	var css := phone.x / width
 	var steps := [{"shot": "menu"}]
 	var menu := await _build(flow, "menu", size)
 	for b in menu.find_children("*", "Button", true, false):
@@ -42,7 +48,8 @@ func _run() -> void:
 		moves += 1
 	steps.append({"wait": 3500})
 	steps.append({"shot": "result"})
-	print("PLAN " + JSON.stringify({"level": LEVEL, "moves": moves, "steps": steps}))
+	print("PLAN " + JSON.stringify({"level": LEVEL, "moves": moves, "phone": [phone.x, phone.y],
+			"steps": steps}))
 	quit(0)
 
 

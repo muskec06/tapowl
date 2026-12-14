@@ -103,3 +103,11 @@
 - Next step uses: verify --stage polish now needs all 10 gates
 - Run: python3 tools/verify.py <id> --only input,onboarding,readability
 - Decision: D-028; minimum text 14 css px (caption role), body stays 16 (D-024)
+
+### 11-phase-2-plan — done (66472da)
+- Has: docs/steps/phase-2/01..10 (platform: brief-rubric, feel-checklist, store-assets,
+  phase-3-plan; game steps: brief, greybox, content, polish, verified, demo); Phase 1 table
+  and notes 01–08 in docs/history/phase-1.md; Phase 1 final report
+- Next step uses: verify.STAGE_GATES, tools/registry.py next, tools/newgame.py, web_play
+- Decision: first game's theme/title is product direction → step 02 asks the user
+- Open/issue: steps 08–10 had truncated docs/history/phase-1.md (open 'w' before read); rebuilt from git

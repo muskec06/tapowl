@@ -20,6 +20,7 @@ import kit_sync
 import manifest
 import playtest
 import review
+import store
 
 ROOT = Path(__file__).resolve().parent.parent
 SIZE_LIMIT = 5 * 1024 * 1024  # D-014
@@ -55,14 +56,15 @@ DEFAULT_DIFFICULTY = {"random_max_win": 0.3, "greedy_min_win": 0.9}
 _GREYBOX = ["launch", "rules", "solvable", "size"]
 _CONTENT = _GREYBOX + ["difficulty", "i18n", "monetization"]
 _POLISH = _CONTENT + ["input", "onboarding", "readability", "feel"]
+_VERIFIED = _POLISH + ["store"]
 STAGE_GATES = {
     "brief": ["brief", "size"],
     "greybox": _GREYBOX,
     "content": _CONTENT,
     "polish": _POLISH,
-    "verified": _POLISH,
-    "demo": _POLISH,
-    "release": _POLISH,
+    "verified": _VERIFIED,
+    "demo": _VERIFIED,
+    "release": _VERIFIED,
 }
 
 
@@ -468,6 +470,11 @@ def gate_onboarding(ctx):
     return True, f"hint-only bot won level 1 in {report['presses']} presses"
 
 
+def gate_store(ctx):
+    """Store listing complete and within limits in every locale; 9:16 screenshots present."""
+    return store.check(ctx.dir, ctx.data["locales"])
+
+
 def gate_feel(ctx):
     """design/feel.json answers every checklist item, all required yes, project unchanged."""
     return feel.check(ctx.dir)
@@ -491,6 +498,7 @@ GATES = {
     "onboarding": gate_onboarding,
     "readability": gate_readability,
     "feel": gate_feel,
+    "store": gate_store,
 }
 
 
