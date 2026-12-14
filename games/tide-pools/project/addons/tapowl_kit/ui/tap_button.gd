@@ -19,5 +19,9 @@ func _ready() -> void:
 
 
 func _to(target: float) -> void:
+	var feel := get_node_or_null("/root/Feel")
+	if feel != null and feel.reduce_motion():
+		scale = Vector2.ONE
+		return
 	var tween := create_tween()
 	tween.tween_property(self, "scale", Vector2.ONE * target, TIME)

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "date": "2026-12-14",
+  "reviewer": "independent agent: checklist, screenshots and events.md only",
+  "project_sha256": "bd4f810ccd402b10cee8accee1e7c79b72b50a397adc208c152f6868b5330dba",
+  "items": {
+    "press_feedback": {
+      "ok": true,
+      "note": "All 9 UI buttons use the kit TapButton (light haptic, tap sound, scale tween), and tapping a pool plays Audio 'tap' with a light haptic (level.gd:296-297)."
+    },
+    "move_motion": {
+      "ok": true,
+      "note": "A move squashes the grid and bounces the destination pool (level.gd:349, 361), and items pop (level.gd:317); level-mid also shows the selected pool lifted and outlined."
+    },
+    "completion_burst": {
+      "ok": true,
+      "note": "A 'burst' particle effect at the container center, with a pop sound, pop motion and medium haptic, runs at level.gd:313-322."
+    },
+    "win_celebration": {
+      "ok": true,
+      "note": "A win fires confetti, a heavy haptic and a success sound (level.gd:369-372), and result.png shows a clear 'Pools sorted!' screen with 3 popping stars and the move count."
+    },
+    "fail_feedback": {
+      "ok": true,
+      "note": "A wrong tap shakes the pool with a medium haptic (level.gd:307-308), and a level fail gets a screen shake plus a 'fail' sound (level.gd:374-376), so a wrong action is never silent."
+    },
+    "sound_events": {
+      "ok": true,
+      "note": "Tap ('tap'), move ('tap' at level.gd:338 next to the move animations; it reuses the tap sound), win ('success') and fail ('fail') each have an Audio.play call."
+    },
+    "haptics": {
+      "ok": true,
+      "note": "Light, medium and heavy haptics are called on tap, invalid move, completion, win and fail."
+    },
+    "reduce_motion": {
+      "ok": true,
+      "note": "Shakes, bounces, pops and squash all go through kit Feel presets that honor reduce motion, and custom motion is guarded by Feel.reduce_motion() (level.gd:105, 251); only the kit button's press-scale tween (tap_button.gd:27) is not shown to check the setting."
+    },
+    "glanceable": {
+      "ok": true,
+      "note": "Five tall pools with large, high-contrast items, a selection outline and a pointing arrow make the level state readable at a glance at 390x844."
+    },
+    "shape_coding": {
+      "ok": true,
+      "note": "Each kind has its own symbol: red has a fan shell, blue a spiral and green a star."
+    },
+    "palette": {
+      "ok": true,
+      "note": "The menu, level and result screens share the dark teal background, peach buttons and coral accents, so they look like one game."
+    },
+    "clear_next": {
+      "ok": true,
+      "note": "The menu centers Play, the level shows an arrow plus the instruction 'Tap the pool the arrow points at.', and the result screen leads with Next."
+    },
+    "idle_life": {
+      "ok": false,
+      "note": "Nothing in the evidence shows idle motion: the wave background looks static in the screenshots, and no idle or looping animation call appears in events.md (the purpose of the reduce_motion guards at level.gd:105/251 is not shown)."
+    }
+  }
+}

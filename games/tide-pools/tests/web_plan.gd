@@ -20,7 +20,7 @@ func _run() -> void:
 	var width: float = ProjectSettings.get_setting("display/window/size/viewport_width")
 	var size := Vector2(width, roundf(width * PHONE.y / PHONE.x))
 	var css := PHONE.x / width
-	var steps := []
+	var steps := [{"shot": "menu"}]
 	var menu := await _build(flow, "menu", size)
 	for b in menu.find_children("*", "Button", true, false):
 		if b.text == menu.tr("PLAY"):

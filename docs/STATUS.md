@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-2/06-game-polish
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-2/07-store-assets
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-2-interim.md
 **Completed phases:** 0, 1 (tables in docs/history/phase-0.md, phase-1.md)
 
@@ -34,7 +34,7 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [03-game-greybox](steps/phase-2/03-game-greybox.md) | done | 262c0ec |
 | [04-game-content](steps/phase-2/04-game-content.md) | done | 1752187 |
 | [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | done | e131078 |
-| [06-game-polish](steps/phase-2/06-game-polish.md) | pending | |
+| [06-game-polish](steps/phase-2/06-game-polish.md) | done | HASH |
 | [07-store-assets](steps/phase-2/07-store-assets.md) | pending | |
 | [08-game-verified](steps/phase-2/08-game-verified.md) | pending | |
 | [09-game-demo](steps/phase-2/09-game-demo.md) | pending | |

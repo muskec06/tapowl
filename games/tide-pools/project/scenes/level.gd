@@ -7,7 +7,12 @@ extends Control
 const Rules := preload("res://rules/rules.gd")
 const Generator := preload("res://rules/generator.gd")
 const ITEM := preload("res://art/item.svg")
-const TUBE := preload("res://art/tube.svg")
+const TUBE := preload("res://art/pool.svg")
+const GATE := preload("res://art/gate.svg")
+const SAND := preload("res://art/sand.svg")
+const WAVES := preload("res://art/waves.svg")
+## Backdrop tint per 10 levels: dawn, morning, noon, afternoon, dusk, night tide.
+const BEACH_TINTS := ["#7fd6d0", "#8fd3f0", "#a5e6c8", "#f2d79b", "#f5b08f", "#9fb4f0"]
 const POINTER := preload("res://art/pointer.svg")
 const SHAPES := [preload("res://art/shape_0.svg"), preload("res://art/shape_1.svg"),
 		preload("res://art/shape_2.svg"), preload("res://art/shape_3.svg"),
@@ -30,6 +35,7 @@ var undo_button: Button
 var busy := false
 var pointer: TextureRect
 var pointer_tween: Tween
+var pointer_base := Vector2.INF
 
 
 func _ready() -> void:
@@ -37,6 +43,7 @@ func _ready() -> void:
 	state = rules.new_game(level, level)
 	_load_colors()
 	Analytics.level_start(level)
+	_add_backdrop()
 	var box := UI.screen_root(self)
 	var top := HBoxContainer.new()
 	top.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -79,6 +86,28 @@ func _ready() -> void:
 	pointer.visible = false
 	add_child(pointer)
 	_refresh()
+
+
+## Waves and sand along the bottom; the tint changes every 10 levels (visible progress).
+func _add_backdrop() -> void:
+	var waves := TextureRect.new()
+	waves.texture = WAVES
+	waves.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	waves.stretch_mode = TextureRect.STRETCH_SCALE
+	waves.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	waves.anchor_left = -0.05
+	waves.anchor_right = 1.05
+	waves.anchor_top = 0.62
+	waves.anchor_bottom = 1.0
+	var band := clampi((level - 1) / 10, 0, BEACH_TINTS.size() - 1)
+	waves.modulate = Color(BEACH_TINTS[band])
+	add_child(waves)
+	if not Feel.reduce_motion():
+		var sway := waves.create_tween().set_loops()
+		sway.tween_property(waves, "position:x", 10.0 * UI.px, 2.4).as_relative() \
+				.set_trans(Tween.TRANS_SINE)
+		sway.tween_property(waves, "position:x", -10.0 * UI.px, 2.4).as_relative() \
+				.set_trans(Tween.TRANS_SINE)
 
 
 ## The line under the title: a tutorial or a new-mechanic note on its first level.
@@ -136,7 +165,15 @@ func _build_tubes() -> void:
 		stack.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		tube.add_child(stack)
 		row.add_child(tube)
-		tube_nodes.append({"root": tube, "glass": glass, "stack": stack, "item": item})
+		var gate := TextureRect.new()
+		gate.texture = GATE
+		gate.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		gate.stretch_mode = TextureRect.STRETCH_SCALE
+		gate.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		gate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tube.add_child(gate)
+		tube_nodes.append({"root": tube, "glass": glass, "stack": stack, "item": item,
+				"gate": gate})
 
 
 func _item_node(color_index: int, size: float) -> Control:
@@ -145,8 +182,7 @@ func _item_node(color_index: int, size: float) -> Control:
 	node.pivot_offset = node.size / 2.0
 	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var layers: Array = [ITEM]
-	if color_index >= 0:
-		layers.append(SHAPES[color_index % SHAPES.size()])
+	layers.append(SHAPES[color_index % SHAPES.size()] if color_index >= 0 else SAND)
 	for texture in layers:
 		var rect := TextureRect.new()
 		rect.texture = texture
@@ -178,7 +214,8 @@ func _refresh() -> void:
 			stack.add_child(node)
 		var glass: NinePatchRect = t.glass
 		glass.modulate = UI.color("accent") if i == selected else Color.WHITE
-		t.root.modulate.a = 0.4 if state.locked[i] else 1.0
+		var gate: TextureRect = t.gate
+		gate.visible = state.locked[i]
 	_place_pointer.call_deferred()
 
 
@@ -195,13 +232,19 @@ func onboarding_target() -> Control:
 
 
 func _place_pointer() -> void:
+	if pointer == null:
+		return
 	var target := onboarding_target()
 	pointer.visible = target != null
 	if target == null:
+		pointer_base = Vector2.INF
 		return
 	var rect := target.get_global_rect()
 	var at := Vector2(rect.get_center().x - pointer.size.x / 2.0,
 			rect.position.y - pointer.size.y - 22.0 * UI.px)
+	if at.distance_to(pointer_base) < 1.0:
+		return
+	pointer_base = at
 	if pointer_tween != null:
 		pointer_tween.kill()
 	pointer.position = at
@@ -209,6 +252,12 @@ func _place_pointer() -> void:
 		pointer_tween = pointer.create_tween().set_loops()
 		pointer_tween.tween_property(pointer, "position:y", at.y - 8.0 * UI.px, 0.35)
 		pointer_tween.tween_property(pointer, "position:y", at.y, 0.35)
+
+
+## The layout settles over the first frames (and on resize): keep the pointer on target.
+func _process(_delta: float) -> void:
+	if level == 1:
+		_place_pointer()
 
 
 func _top_run(i: int) -> int:

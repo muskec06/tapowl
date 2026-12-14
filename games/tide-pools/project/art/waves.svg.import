@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://2hr3sfupehvf"
-path="res://.godot/imported/tube.svg-7d65059aef1ad6fab4c3f648f93c8e3a.ctex"
+uid="uid://batl50g5xmk1q"
+path="res://.godot/imported/waves.svg-41f64b1e6b396669d6125743ce6be119.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/tube.svg"
-dest_files=["res://.godot/imported/tube.svg-7d65059aef1ad6fab4c3f648f93c8e3a.ctex"]
+source_file="res://art/waves.svg"
+dest_files=["res://.godot/imported/waves.svg-41f64b1e6b396669d6125743ce6be119.ctex"]
 
 [params]
 

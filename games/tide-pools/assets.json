@@ -32,12 +32,6 @@
       "license": "AGPL-3.0-or-later"
     },
     {
-      "path": "project/art/tube.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later"
-    },
-    {
       "path": "project/art/star.svg",
       "kind": "image",
       "source": "authored for the tapowl sort template (vector, hand-written SVG)",
@@ -46,55 +40,79 @@
     {
       "path": "project/art/shape_0.svg",
       "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "project/art/shape_1.svg",
       "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "project/art/shape_2.svg",
       "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "project/art/shape_3.svg",
       "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "project/art/shape_4.svg",
       "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "project/art/shape_5.svg",
       "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "project/art/shape_6.svg",
       "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "project/art/shape_7.svg",
       "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
       "license": "AGPL-3.0-or-later"
     },
     {
       "path": "project/art/pointer.svg",
       "kind": "image",
       "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/pool.svg",
+      "kind": "image",
+      "source": "authored for Tide Pools (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/gate.svg",
+      "kind": "image",
+      "source": "authored for Tide Pools (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/sand.svg",
+      "kind": "image",
+      "source": "authored for Tide Pools (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/waves.svg",
+      "kind": "image",
+      "source": "authored for Tide Pools (vector, hand-written SVG)",
       "license": "AGPL-3.0-or-later"
     }
   ]

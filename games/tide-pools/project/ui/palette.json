@@ -1,10 +1,10 @@
 {
-  "background": "#24304a",
-  "surface": "#33415f",
-  "primary": "#7cd992",
-  "on_primary": "#14202f",
-  "text": "#f5f7fa",
-  "text_muted": "#b5c0d4",
-  "accent": "#ffd166",
-  "danger": "#ef6f6c"
+  "background": "#0f3d4a",
+  "surface": "#1d5a68",
+  "primary": "#ffd59a",
+  "on_primary": "#3a2814",
+  "text": "#f4fbfb",
+  "text_muted": "#c4e3e6",
+  "accent": "#ff9f80",
+  "danger": "#ff6b6b"
 }

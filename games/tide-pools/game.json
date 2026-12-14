@@ -4,12 +4,12 @@
   "title": "Tide Pools",
   "template": "sort",
   "theme": "shells and sea stars sorted into rock pools at low tide",
-  "stage": "polish",
+  "stage": "verified",
   "state": "active",
   "created": "2026-12-14",
   "updated": "2026-12-14",
   "version": "0.1.0",
-  "kit_version": "0.9.0",
+  "kit_version": "0.9.1",
   "locales": [
     "en",
     "tr"
@@ -55,6 +55,10 @@
     "solvable": "pass",
     "difficulty": "pass",
     "i18n": "pass",
-    "monetization": "pass"
+    "monetization": "pass",
+    "input": "pass",
+    "onboarding": "pass",
+    "readability": "pass",
+    "feel": "pass"
   }
 }

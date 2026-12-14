@@ -8,11 +8,21 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | brief | done |
 | greybox | done |
 | content | done |
-| polish | pending |
+| polish | done |
 | verified | pending |
 | demo | pending |
 
 ## Latest handoff notes
+
+### polish — done (HASH)
+- Has: beach palette (ui/palette.json, items.json), creature symbols shape_0..7, pool.svg,
+  gate.svg (locked pool overlay), sand.svg (buried items), waves.svg backdrop tinted per
+  10 levels with a slow sway; pointer fix from the template; kit 0.9.1; menu shot in web_plan
+- Feel review 12/13 (design/feel.json); only idle_life no: events.md lists no tween loops,
+  so the wave sway is invisible to the reviewer (feel.py could list set_loops lines)
+- Next step uses: verified: store listing + screenshots (phase-2/07 store tool first)
+- Open/issue: kit_sync deletes addons .uid files and import makes new ones (uid churn);
+  hook/meta reward from the brief review still open
 
 ### content — done (1752187)
 - Has: playtest levels 60 (curve 3→7 kinds, solver steps 7→25, flat 25 from level 30);
@@ -31,14 +41,5 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Next step uses: Generator.generate(level) → {containers, steps, locked, hidden}; tools/levels.py
 - Run: python3 tools/verify.py tide-pools --stage
 - Open/issue: gate and buried items are plain greybox (dimmed pool, grey ball) until polish
-
-### brief — done (5ed3752)
-- Has: design/brief.md (beach theme, 60 levels, hidden from 21, tide gate from 36),
-  design/review.json 26/30 (hook 3); TR title "Gelgit Havuzları"; idea 0001 removed
-- Next step uses: greybox: hidden items and locked tube via template flags in the game's
-  rules/generator copy; tide-gate levels must stay solvable with the gate closed (test it)
-- Run: python3 tools/verify.py tide-pools --stage
-- Open/issue: reviewer: weak hook after level 24 (only flags + backdrop); add a visible
-  meta reward (e.g. beach collection) at content or polish
 
 ## Tried and dropped
