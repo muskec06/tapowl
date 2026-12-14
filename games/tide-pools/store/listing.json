@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "locales": {
+    "en": {
+      "title": "Tide Pools",
+      "short": "Calm sorting puzzles: move shells and sea stars until each pool holds one kind.",
+      "full": "The tide is out and the rock pools are a jumble. Tap a pool, then another, to move shells, sea stars, snails and crabs until every pool holds a single kind.\n\nHOW TO PLAY\n- Tap a pool to lift its top creatures of the same kind.\n- Tap another pool to drop them on an empty pool or on the same kind.\n- Each pool holds four. Sort them all to clear the level.\n\nWHY YOU WILL LIKE IT\n- 60 hand-checked levels, each one proven solvable.\n- Short sessions: most levels take a minute or two.\n- New twists as you go: creatures buried in the sand and a tide gate that hides an extra pool.\n- A new beach color every ten levels.\n- Every creature has its own shape as well as its own color, so you can play by shape.\n- Gentle sounds, light haptics and a reduce-motion setting.\n\nFREE TO PLAY\nTide Pools is free. Restart any time and undo three moves per level. Optional videos show a hint, give more undos or open the tide gate; every level can be solved without them. Short ads appear between levels from level 5, never inside a level. A one-time purchase removes ads.\n\nAvailable in English and Turkish."
+    },
+    "tr": {
+      "title": "Gelgit Havuzları",
+      "short": "Sakin sıralama bulmacaları: kabukları ve deniz yıldızlarını havuzlara ayır.",
+      "full": "Deniz çekildi ve kaya havuzları karmakarışık. Bir havuza, sonra başka birine dokunarak kabukları, deniz yıldızlarını, salyangozları ve yengeçleri taşı; her havuzda tek bir tür kalsın.\n\nNASIL OYNANIR\n- Bir havuza dokun: en üstteki aynı türden canlılar kalkar.\n- Başka bir havuza dokun: boş bir havuza ya da aynı türün üstüne bırak.\n- Her havuz dört canlı alır. Hepsini ayırınca bölüm biter.\n\nNEDEN SEVECEKSİN\n- 60 bölüm, her biri çözülebilir olduğu kontrol edilmiş.\n- Kısa oturumlar: çoğu bölüm bir iki dakika sürer.\n- İlerledikçe yenilikler: kuma gömülü canlılar ve fazladan bir havuzu saklayan gelgit kapısı.\n- Her on bölümde yeni bir sahil rengi.\n- Her canlının kendi rengi kadar kendi şekli de var; şekle bakarak da oynayabilirsin.\n- Yumuşak sesler, hafif titreşim ve hareketi azaltma ayarı.\n\nÜCRETSİZ\nGelgit Havuzları ücretsizdir. İstediğin an yeniden başla, her bölümde üç hamleyi geri al. İsteğe bağlı videolar ipucu gösterir, daha fazla geri alma hakkı verir ya da gelgit kapısını açar; her bölüm bunlar olmadan da çözülebilir. 5. bölümden sonra bölümler arasında kısa reklamlar çıkar, bölüm içinde asla. Tek seferlik bir satın alma reklamları kaldırır.\n\nİngilizce ve Türkçe."
+    }
+  }
+}

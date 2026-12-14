@@ -3,9 +3,9 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-2/08-game-verified
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-14-phase-2-interim.md
+**Next step:** phase-2/09-game-demo
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-14-phase-2-interim-2.md
 **Completed phases:** 0, 1 (tables in docs/history/phase-0.md, phase-1.md)
 
 ## Phases
@@ -36,11 +36,18 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [05-feel-checklist](steps/phase-2/05-feel-checklist.md) | done | e131078 |
 | [06-game-polish](steps/phase-2/06-game-polish.md) | done | e2010e3 |
 | [07-store-assets](steps/phase-2/07-store-assets.md) | done | e36fe72 |
-| [08-game-verified](steps/phase-2/08-game-verified.md) | pending | |
+| [08-game-verified](steps/phase-2/08-game-verified.md) | done | HASH |
 | [09-game-demo](steps/phase-2/09-game-demo.md) | pending | |
 | [10-phase-3-plan](steps/phase-2/10-phase-3-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08-game-verified — done (HASH)
+- Has: tide-pools at stage demo; store/listing.json EN/TR, store/screenshots (4 JPEG,
+  0.3 MB); tests/web_plan.gd synced with the template (--phone); all 13 gates pass
+- Next step uses: web.yml publishes demo-stage games; web_play against the Pages URL
+- Run: python3 tools/verify.py tide-pools --stage
+- Open/issue: hook/meta reward (brief review) still open; web export 32.5 MB (wasm 32 MB)
 
 ### 07-store-assets — done (e36fe72)
 - Has: tools/scaffold/store/listing.json, tools/store.py (init, shots, check, jpeg_size,
@@ -59,15 +66,6 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 - Next step uses: feel.py tide-pools shots → reviewer agent (checklist + shots + events.md
   only) → feel.py tide-pools record '<json>'; tide-pools must take both fixes (kit_sync, level.gd)
 - Decision: D-030; reviewer also gets events.md (sound/haptics cannot show in screenshots)
-
-### 01-brief-rubric — done (eda590c)
-- Has: tools/scaffold/design/brief.md (7 sections), docs/rubric.md (6 criteria, pass 22/30,
-  min 3), tools/review.py (record, check, brief_hash), verify gate `brief` (brief stage),
-  tools/stage.py (advance: stage gates recorded, next stage, game STATUS row, REGISTRY)
-- Next step uses: newgame → write brief → reviewer subagent with rubric + brief only →
-  `review.py <id> record '<json>'` → `stage.py <id> advance`
-- Run: python3 tools/stage.py <id> advance
-- Decision: D-029
 
 ## Tried and dropped
 

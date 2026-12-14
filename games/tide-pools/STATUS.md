@@ -9,10 +9,19 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | greybox | done |
 | content | done |
 | polish | done |
-| verified | pending |
+| verified | done |
 | demo | pending |
 
 ## Latest handoff notes
+
+### verified — done (HASH)
+- Has: store/listing.json EN/TR (from the brief; free-to-play terms match level.gd: 3 undos,
+  rewarded hint/undo/gate, interstitial from level 5), store/screenshots 4x1080x1920 (0.3 MB)
+- tests/web_plan.gd synced with the template (--phone WxH for store shots)
+- Export: web 32.5 MB total (wasm 32.0 MB, pck 0.15 MB); committed game files 0.45 MB
+- Next step uses: demo: tools/publish web demo of games at stage demo
+- Run: python3 tools/store.py tide-pools check; python3 tools/stage.py tide-pools advance
+- Open/issue: hook/meta reward from the brief review still open; uid churn after kit_sync
 
 ### polish — done (e2010e3)
 - Has: beach palette (ui/palette.json, items.json), creature symbols shape_0..7, pool.svg,
@@ -32,14 +41,5 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Run: python3 tools/levels.py tide-pools --dump 60; python3 tools/verify.py tide-pools --stage
 - Open/issue: steps flat after 30 (7 kinds cap from brief); difficulty there comes from
   buried items and the gate only; meta reward for the hook still open (polish)
-
-### greybox — done (262c0ec)
-- Has: rules/generator.gd flags HIDDEN_FROM 21 (1 buried/pool), HIDDEN_DEEP_FROM 41 (2),
-  GATE_FROM 36 (extra empty locked pool, solver proves levels with it closed);
-  level.gd: tap a gate → rewarded "extra_container" → rules.unlock; game.json rewarded +extra_container
-- Fix (also in templates/sort): undo keeps unlocks and undoes the last real move
-- Next step uses: Generator.generate(level) → {containers, steps, locked, hidden}; tools/levels.py
-- Run: python3 tools/verify.py tide-pools --stage
-- Open/issue: gate and buried items are plain greybox (dimmed pool, grey ball) until polish
 
 ## Tried and dropped

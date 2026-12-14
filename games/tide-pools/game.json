@@ -4,7 +4,7 @@
   "title": "Tide Pools",
   "template": "sort",
   "theme": "shells and sea stars sorted into rock pools at low tide",
-  "stage": "verified",
+  "stage": "demo",
   "state": "active",
   "created": "2026-12-14",
   "updated": "2026-12-14",
@@ -59,6 +59,7 @@
     "input": "pass",
     "onboarding": "pass",
     "readability": "pass",
-    "feel": "pass"
+    "feel": "pass",
+    "store": "pass"
   }
 }
