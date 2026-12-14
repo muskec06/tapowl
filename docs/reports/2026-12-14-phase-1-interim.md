@@ -11,7 +11,7 @@ fake monetization providers, then the sort template.
 | 01-kit-flow-save | Flow (screens, fade, back, pause), Save (versioned, atomic), autoloads via kit_sync | b0535ae |
 | 02-kit-ui-theme | palette theme, 16 css px text, 48 dp targets, safe area, popup, toast | b2cb7fe |
 | 03-kit-feel | tween presets, hit-stop, screen shake, 3 particle presets, haptics | 0da5935 |
-| 04-kit-audio | buses, SFX pool, music crossfade, mute settings, generated blips | see STATUS |
+| 04-kit-audio | buses, SFX pool, music crossfade, mute settings, generated blips | 9ada060 |
 
 ## Numbers
 - Steps: 4/11

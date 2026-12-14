@@ -29,7 +29,7 @@ Rules: CLAUDE.md → "Session order".
 | [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | done | 5e74025 |
 | [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | done | aa39746 |
 | [03-kit-feel](steps/phase-1/03-kit-feel.md) | done | 8c42de8 |
-| [04-kit-audio](steps/phase-1/04-kit-audio.md) | done | HASH |
+| [04-kit-audio](steps/phase-1/04-kit-audio.md) | done | 9ada060 |
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | pending | |
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | pending | |
 | [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | pending | |
@@ -40,7 +40,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 04-kit-audio — done (HASH)
+### 04-kit-audio — done (9ada060)
 - Has: kit/audio/audio.gd (Audio), kit/audio/synth.gd (generated blips), kit/audio/sounds.json,
   kit/tests/test_audio.gd; template.json "assets" merged into assets.json by newgame;
   blank: pop/success/fail sounds, sound toggle in menu; kit 0.5.0
