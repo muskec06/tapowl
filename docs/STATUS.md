@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-1/07-sort-rules-solver
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-1/08-sort-generator
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-1-interim.md
 **Completed phases:** 0 (table in docs/history/phase-0.md)
 
@@ -32,13 +32,22 @@ Rules: CLAUDE.md → "Session order".
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | done | 9ada060 |
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | done | 30294f4 |
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | done | e8dab89 |
-| [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | pending | |
+| [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | done | HASH |
 | [08-sort-generator](steps/phase-1/08-sort-generator.md) | pending | |
 | [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | pending | |
 | [10-gates-ui](steps/phase-1/10-gates-ui.md) | pending | |
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 07-sort-rules-solver — done (HASH)
+- Has: templates/sort/project/rules/{rules.gd (Vector2i(from,to) moves, undo, unlock,
+  visible_items, hint), solver.gd (weighted A*, canonical keys, node budget), levels.gd (5 hand-made)};
+  greybox level scene (tubes as buttons); template.json; tools/test_sort.py
+- Next step uses: Solver.solve(state, budget) -> {solved, moves, nodes, reason}; levels.gd LEVELS format
+- Run: cd tools && python3 -m unittest -q test_sort
+- Decision: sort random_max_win 1.0 for now (random rarely loses with 2 empty tubes); 08 must
+  measure difficulty from solver steps/dead ends instead; hint = solver path, not always shortest
 
 ### 06-kit-monetization — done (e8dab89)
 - Has: kit/money/{ads,iap,analytics,consent,fake_providers}.gd (autoloads Consent, Analytics,
@@ -56,14 +65,6 @@ Rules: CLAUDE.md → "Session order".
 - Next step uses: kit screens dir for any kit-provided popup/screen; KIT_ keys for kit text
 - Run: python3 tools/verify.py <id> --only i18n
 - Decision: D-025 KIT_ key prefix; layout check by building screens per locale headless
-
-### 04-kit-audio — done (9ada060)
-- Has: kit/audio/audio.gd (Audio), kit/audio/synth.gd (generated blips), kit/audio/sounds.json,
-  kit/tests/test_audio.gd; template.json "assets" merged into assets.json by newgame;
-  blank: pop/success/fail sounds, sound toggle in menu; kit 0.5.0
-- Next step uses: kit strings (Sound on/off, OK…) still live in blank .po; move to kit/i18n
-- Run: python3 -m unittest discover -s tools -q (TAPOWL_REQUIRE_GODOT=1 for kit tests)
-- Open/issue: web audio checked only as "AudioContext running, no errors" (cannot listen here)
 
 ## Tried and dropped
 

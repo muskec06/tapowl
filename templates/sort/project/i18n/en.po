@@ -1,0 +1,49 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "TITLE"
+msgstr "{{TITLE}}"
+
+msgid "WON"
+msgstr "Solved!"
+
+msgid "LOST"
+msgstr "Too far!"
+
+msgid "PLAY"
+msgstr "Play"
+
+msgid "NEXT"
+msgstr "Next"
+
+msgid "RETRY"
+msgstr "Retry"
+
+msgid "MENU"
+msgstr "Menu"
+
+msgid "GOAL"
+msgstr "Sort every color into its own tube."
+
+msgid "HELP"
+msgstr "How to play"
+
+msgid "HOW"
+msgstr "Tap a tube, then another. The top color moves onto an empty tube or the same color. Fill each tube with one color."
+
+msgid "LEVEL_N"
+msgstr "Level %d"
+
+msgid "STEPS_ONE"
+msgstr "{n} move"
+
+msgid "STEPS_OTHER"
+msgstr "{n} moves"
+
+msgid "HINT"
+msgstr "Hint"
+
+msgid "HINT_TEXT"
+msgstr "Move %d → %d"

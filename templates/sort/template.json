@@ -1,0 +1,40 @@
+{
+  "description": "Sort puzzle: move the top color run between tubes until each tube holds one color.",
+  "manifest": {
+    "playtest": {
+      "episodes": 20,
+      "max_steps": 300,
+      "levels": 5,
+      "difficulty": {
+        "random_max_win": 1.0,
+        "greedy_min_win": 1.0
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "synth:tap",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:pop",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:success",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:fail",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    }
+  ]
+}

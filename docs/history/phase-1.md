@@ -24,3 +24,11 @@
 - Next step uses: Feel autoload order Save, UI, Feel, Flow (kit/autoloads.json); add Audio before Flow
 - Run: set main_scene to res://addons/tapowl_kit/feel/preview.tscn in a temp game, export, shot.py
 - Decision: CPUParticles2D only (safe in Compatibility and web); no textures yet (squares)
+
+### 04-kit-audio — done (9ada060)
+- Has: kit/audio/audio.gd (Audio), kit/audio/synth.gd (generated blips), kit/audio/sounds.json,
+  kit/tests/test_audio.gd; template.json "assets" merged into assets.json by newgame;
+  blank: pop/success/fail sounds, sound toggle in menu; kit 0.5.0
+- Next step uses: kit strings (Sound on/off, OK…) still live in blank .po; move to kit/i18n
+- Run: python3 -m unittest discover -s tools -q (TAPOWL_REQUIRE_GODOT=1 for kit tests)
+- Open/issue: web audio checked only as "AudioContext running, no errors" (cannot listen here)
