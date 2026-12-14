@@ -1,0 +1,66 @@
+name: android
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "games/**"
+      - "kit/**"
+      - "templates/**"
+      - "tools/**"
+      - ".github/workflows/android.yml"
+  schedule:
+    - cron: "17 2 * * *"  # nightly
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
+      TAPOWL_REQUIRE_ANDROID: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Cache Godot and Android templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            ${{ github.workspace }}/../tapowl-cache/godot
+            ~/.local/share/godot/export_templates
+          key: godot-android-${{ hashFiles('tools/godot-version.json') }}
+      - name: Setup Godot and Android templates
+        run: tools/setup_godot.sh --android
+      - name: Pinned build-tools (SDK from the runner image)
+        run: |
+          BT=$(python3 -c "import json; print(json.load(open('tools/godot-version.json'))['android']['build_tools'])")
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BT" > /dev/null
+      - name: Android export tests
+        run: python3 -m unittest discover -s tools -p "test_android.py" -v
+      - name: Debug APKs of verified+ games
+        run: python3 tools/export_android.py --all --out apk
+      - name: Sizes
+        run: |
+          python3 -c "import json
+          for r in json.load(open('apk/sizes.json')):
+              print(f\"| {r['id']} | {r['bytes'] / 1048576:.1f} MB | {', '.join(r['abis'])} |\")" > rows.md
+          { echo "| Game | APK | ABIs |"; echo "| --- | --- | --- |"; cat rows.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk-debug
+          path: apk/
+          retention-days: 14

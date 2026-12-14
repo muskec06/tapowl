@@ -39,17 +39,19 @@ def error_lines(text):
     return [line for line in text.splitlines() if any(m in line for m in ERROR_MARKERS)]
 
 
-def run(args, project=None, timeout=120, log=None):
+def run(args, project=None, timeout=120, log=None, env=None):
     """Run Godot headless; return (exit_code, log_text).
 
     exit_code is TIMEOUT_CODE when the run is killed by the timeout.
+    env: extra environment variables for this run.
     """
     cmd = [str(binary_path()), "--headless"]
     if project:
         cmd += ["--path", str(project)]
     cmd += list(args)
     try:
-        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+        proc = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout,
+                              env={**os.environ, **env} if env else None)
         code, text = proc.returncode, proc.stdout + proc.stderr
     except subprocess.TimeoutExpired as exc:
         out = (exc.stdout or b"") + (exc.stderr or b"")

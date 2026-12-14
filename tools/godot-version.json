@@ -16,5 +16,17 @@
       "version.txt": "b1d37ee01dcb783a3cced4e715ac55b26c2af716fecfa113de291ca3d2c79dce07fa7dd29fcc8d16873e3b1237a91380943eda798e8becedd617ef8b644b52f8",
       "web_nothreads_release.zip": "599a58ae0d190d395eac4daafb2ad0b769bafb575c9b57ed9eeff2a4af9f73212348585181dfc5f7305bbd3d1939c29d0155860a5054b8a15b658ffea14292fe"
     }
+  },
+  "android_templates": {
+    "note": "Entries taken from export_templates by range request (tools/remote_zip.py); non-gradle APK export",
+    "files": {
+      "android_debug.apk": "a0f2b741a4ec08582418a94e0920b1ad9340e20a9e2d5f199c3abdab6bb031c8e990453e7763c0b24536b45de2c9e15740aea1b0965d617b52436e13f7a2e8dc",
+      "android_release.apk": "17c25ea450584a65b19a806d367e34d695c06ca14c039aee1b65c17ccb4ce0b6343adcabdd19773666665e83d93b58fefe4a41c419b9766249fdd7968893e671"
+    }
+  },
+  "android": {
+    "note": "SDK comes from ANDROID_HOME (GitHub runner image); only build-tools is pinned",
+    "build_tools": "35.0.0",
+    "java": "17"
   }
 }
