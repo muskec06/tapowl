@@ -2,9 +2,9 @@
   "description": "Sort puzzle: move the top color run between tubes until each tube holds one color.",
   "manifest": {
     "playtest": {
-      "episodes": 20,
-      "max_steps": 300,
-      "levels": 5,
+      "episodes": 10,
+      "max_steps": 200,
+      "levels": 30,
       "difficulty": {
         "random_max_win": 1.0,
         "greedy_min_win": 1.0

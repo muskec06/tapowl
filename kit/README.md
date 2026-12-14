@@ -72,4 +72,6 @@ never mutate their input and never touch nodes, time or global randomness.
   `PLAYTEST {"bot","episodes","wins","avg_steps","timeouts"}`. Episode i uses seed
   `seed + i`; an episode that hits max steps is a timeout and counts as no win.
 - `bridge/bots.gd`: `random`, `idle` (never acts), `greedy` (uses `hint`, else the first action).
+- `bridge/levels_dump.gd`: prints `LEVEL {json}` per level from a game's `res://rules/generator.gd`
+  (`generate(level)`, `params(level)`); read by `tools/levels.py <id> --dump N`.
 - Driven by `python3 tools/playtest.py <id> --bot <name> [--episodes N]`.

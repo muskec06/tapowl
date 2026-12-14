@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Hand-made sort levels (until the generator, phase-1/08). Colors are ints, containers
+# Hand-made sort layouts used as solver test fixtures (rules.from_spec). Colors are ints, containers
 # list items bottom to top. Optional "locked" (container cannot be used until unlocked)
 # and "hidden" (count of bottom items not shown yet).
 extends RefCounted

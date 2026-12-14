@@ -6,7 +6,7 @@
 # Pure functions over plain dictionaries; deterministic per seed (D-002).
 extends RefCounted
 
-const Levels := preload("res://rules/levels.gd")
+const Generator := preload("res://rules/generator.gd")
 const Solver := preload("res://rules/solver.gd")
 const UNLOCK := -1  # Vector2i(container, UNLOCK) in the move list unlocks a container
 
@@ -15,21 +15,23 @@ var _plan := {}  # real state key -> next move, filled by hint()
 
 
 func new_game(seed_value: int, level: int) -> Dictionary:
-	var spec: Dictionary = Levels.LEVELS[(level - 1) % Levels.LEVELS.size()]
+	return from_spec(Generator.generate(level), seed_value, level)
+
+
+## Build a start state from a layout {capacity, containers, optional locked/hidden}.
+## The seed only relabels colors, so solver steps (difficulty) depend on the layout alone.
+func from_spec(spec: Dictionary, seed_value: int, level := 0) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([seed_value, level])
 	var colors := _color_count(spec.containers)
 	var perm := range(colors)
 	_shuffle(perm, rng)
-	var order := range(spec.containers.size())
-	_shuffle(order, rng)
 	var containers := []
-	var locked := []
-	var hidden := []
-	for i in order:
-		containers.append(spec.containers[i].map(func(c): return perm[c]))
-		locked.append(spec.locked[i] if spec.has("locked") else false)
-		hidden.append(spec.hidden[i] if spec.has("hidden") else 0)
+	for c in spec.containers:
+		containers.append(c.map(func(x): return perm[x]))
+	var n := containers.size()
+	var locked: Array = spec.locked.duplicate() if spec.has("locked") else _filled(n, false)
+	var hidden: Array = spec.hidden.duplicate() if spec.has("hidden") else _filled(n, 0)
 	var start := {"containers": containers, "locked": locked, "hidden": hidden}
 	var state := start.duplicate(true)
 	state.merge({"capacity": spec.capacity, "colors": colors, "level": level,
@@ -151,6 +153,13 @@ static func _color_count(containers: Array) -> int:
 		for x in c:
 			top = maxi(top, x)
 	return top + 1
+
+
+static func _filled(n: int, value: Variant) -> Array:
+	var a := []
+	a.resize(n)
+	a.fill(value)
+	return a
 
 
 static func _shuffle(items: Array, rng: RandomNumberGenerator) -> void:

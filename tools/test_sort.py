@@ -8,17 +8,18 @@ import unittest
 from pathlib import Path
 
 import godot
+import levels
 import newgame
 import playtest
 import verify
 
 REQUIRED = os.environ.get("TAPOWL_REQUIRE_GODOT") == "1"
 ROOT = Path(__file__).resolve().parent.parent
-LEVELS = ROOT / "templates" / "sort" / "project" / "rules" / "levels.gd"
+FIXTURES = ROOT / "templates" / "sort" / "project" / "rules" / "levels.gd"
 
 
-def hand_made_levels():
-    return len(re.findall(r'^\t\{"capacity"', LEVELS.read_text(), re.M))
+def fixture_count():
+    return len(re.findall(r'^\t\{"capacity"', FIXTURES.read_text(), re.M))
 
 
 class ScaffoldTest(unittest.TestCase):
@@ -29,8 +30,10 @@ class ScaffoldTest(unittest.TestCase):
             game = newgame.create("sort-game", "Sort Game", "sort", root=root)
             data = json.loads((game / "game.json").read_text())
             self.assertEqual(data["template"], "sort")
-            self.assertEqual(data["playtest"]["levels"], hand_made_levels())
+            self.assertEqual(data["playtest"]["levels"], 30)
+            self.assertGreaterEqual(fixture_count(), 5)
             for rel in ("project/rules/rules.gd", "project/rules/solver.gd",
+                        "project/rules/generator.gd",
                         "project/rules/levels.gd", "tests/test_rules.gd"):
                 self.assertTrue((game / rel).is_file(), rel)
 
@@ -51,17 +54,22 @@ class HeadlessTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_greybox_gates(self):
+    def test_gates_on_30_levels(self):
         out = []
-        results = verify.verify("sort-game", ["launch", "rules", "solvable", "size"],
+        results = verify.verify("sort-game",
+                                ["launch", "rules", "solvable", "difficulty", "size"],
                            root=self.root, out=_Lines(out))
         self.assertEqual(set(results.values()), {"pass"}, "".join(out))
 
-    def test_greedy_wins_every_hand_made_level(self):
-        for level in range(1, hand_made_levels() + 1):
-            run = playtest.run("sort-game", "greedy", episodes=5, level=level,
-                               max_steps=200, root=self.root)
-            self.assertEqual(run["wins"], 5, (level, run))
+    def test_levels_dump(self):
+        rows = levels.dump("sort-game", 12, root=self.root)
+        self.assertEqual([r["level"] for r in rows], list(range(1, 13)))
+        steps = [r["steps"] for r in rows]
+        self.assertEqual(steps, sorted(steps))
+        self.assertIn("| level | colors |", levels.table(rows))
+        with self.assertRaises(levels.LevelsError):
+            newgame.create("plain-game", "Plain", "blank", root=self.root)
+            levels.dump("plain-game", 3, root=self.root)
 
     def test_random_and_idle_bots(self):
         random_run = playtest.run("sort-game", "random", episodes=10, level=3,

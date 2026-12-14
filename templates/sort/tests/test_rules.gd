@@ -6,6 +6,7 @@ extends SceneTree
 const Rules := preload("res://rules/rules.gd")
 const Solver := preload("res://rules/solver.gd")
 const Levels := preload("res://rules/levels.gd")
+const Generator := preload("res://rules/generator.gd")
 
 var rules := Rules.new()
 var failures: Array[String] = []
@@ -42,7 +43,7 @@ func play_hints(state: Dictionary) -> Dictionary:
 func _init() -> void:
 	# Determinism.
 	check(rules.new_game(7, 1) == rules.new_game(7, 1), "same seed gives a different state")
-	check(rules.new_game(7, 2) != rules.new_game(8, 2), "seed does not change the layout")
+	check(rules.new_game(7, 2) != rules.new_game(8, 2), "seed does not relabel colors")
 	check(play_hints(rules.new_game(7, 2)) == play_hints(rules.new_game(7, 2)),
 			"same seed gives a different run")
 	# Moves and illegal moves.
@@ -94,7 +95,7 @@ func _init() -> void:
 			"canonical key ignores tube order")
 	for level in range(1, Levels.LEVELS.size() + 1):
 		for seed_value in range(5):
-			var start := rules.new_game(seed_value, level)
+			var start := rules.from_spec(Levels.LEVELS[level - 1], seed_value, level)
 			var solution := Solver.solve(start)
 			check(solution.solved, "solver failed level %d seed %d" % [level, seed_value])
 			var walk := start
@@ -103,6 +104,23 @@ func _init() -> void:
 			check(rules.is_won(walk), "solution does not win level %d" % level)
 			check(rules.result(play_hints(start)).won,
 					"hint play lost level %d seed %d" % [level, seed_value])
+	# Generator: deterministic, proven, in band, steps never drop, seed-independent.
+	check(Generator.generate(4) == Generator.generate(4), "generator is not deterministic")
+	var last := 0
+	for level in range(1, 31):
+		var gen := Generator.generate(level)
+		var p := Generator.params(level)
+		check(gen.containers.size() == p.colors + p.empties, "tube count level %d" % level)
+		check(not Generator.trivial(gen.containers, gen.capacity), "trivial level %d" % level)
+		check(gen.steps >= Generator.band_start(level)
+				and gen.steps <= Generator.band_start(level + 1), "level %d off band" % level)
+		check(gen.steps >= last, "steps drop at level %d" % level)
+		last = gen.steps
+		if level % 6 == 1:
+			for seed_value in [1, 2]:
+				var end := play_hints(rules.new_game(seed_value, level))
+				check(rules.result(end).won and end.steps == gen.steps,
+						"hint play level %d seed %d" % [level, seed_value])
 	if failures.is_empty():
 		print("RULES PASS")
 	else:

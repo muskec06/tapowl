@@ -3,9 +3,9 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-1/08-sort-generator
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-14-phase-1-interim.md
+**Next step:** phase-1/09-sort-scenes
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-14-phase-1-interim-2.md
 **Completed phases:** 0 (table in docs/history/phase-0.md)
 
 ## Phases
@@ -33,12 +33,21 @@ Rules: CLAUDE.md → "Session order".
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | done | 30294f4 |
 | [06-kit-monetization](steps/phase-1/06-kit-monetization.md) | done | e8dab89 |
 | [07-sort-rules-solver](steps/phase-1/07-sort-rules-solver.md) | done | e9c7dd6 |
-| [08-sort-generator](steps/phase-1/08-sort-generator.md) | pending | |
+| [08-sort-generator](steps/phase-1/08-sort-generator.md) | done | HASH |
 | [09-sort-scenes](steps/phase-1/09-sort-scenes.md) | pending | |
 | [10-gates-ui](steps/phase-1/10-gates-ui.md) | pending | |
 | [11-phase-2-plan](steps/phase-1/11-phase-2-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08-sort-generator — done (HASH)
+- Has: templates/sort/project/rules/generator.gd (CURVE, band_start, generate(level) cached,
+  deal, trivial, branching); rules.from_spec(spec, seed); levels.gd now solver fixtures;
+  kit/bridge/levels_dump.gd + tools/levels.py (dump, table); sort playtest levels 30; kit 0.8.0
+- Next step uses: rules.new_game/apply/undo/hint/visible_items/move_amount for the scenes
+- Run: python3 tools/levels.py <id> --dump 30 (table in games/<id>/build/logs/)
+- Decision: D-027; tubes dealt from a shuffled solved set (not reverse moves): same shape
+  every time, solver proves it anyway; 30 levels: 3→7 colors, steps 7→25, all in band
 
 ### 07-sort-rules-solver — done (e9c7dd6)
 - Has: templates/sort/project/rules/{rules.gd (Vector2i(from,to) moves, undo, unlock,
@@ -57,14 +66,6 @@ Rules: CLAUDE.md → "Session order".
 - Next step uses: sort template must call Ads.offer_rewarded / on_level_end only
 - Run: python3 tools/verify.py <id> --only monetization
 - Decision: D-026 opt-in by construction (offer_rewarded popup); rules re-checked in Python
-
-### 05-kit-i18n — done (30294f4)
-- Has: kit/i18n/i18n.gd (I18n), kit/i18n/{en,tr}.po (KIT_* keys), kit settings screen with
-  Flow kit-screen fallback and `Flow.reload()`, kit/bridge/i18n_measure.gd; i18n gate checks
-  placeholders and 390x844 layout; toast label no longer wraps (bug found by the gate); kit 0.6.0
-- Next step uses: kit screens dir for any kit-provided popup/screen; KIT_ keys for kit text
-- Run: python3 tools/verify.py <id> --only i18n
-- Decision: D-025 KIT_ key prefix; layout check by building screens per locale headless
 
 ## Tried and dropped
 
