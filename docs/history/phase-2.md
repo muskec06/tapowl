@@ -8,3 +8,12 @@
   `review.py <id> record '<json>'` → `stage.py <id> advance`
 - Run: python3 tools/stage.py <id> advance
 - Decision: D-029
+
+### 05-feel-checklist — done (e131078)
+- Has: docs/feel-checklist.md, tools/feel.py (shots → build/logs/feel/*.png + events.md,
+  record, check, project_hash), gate `feel` in polish+; sort web_plan adds a menu shot
+- Fixes found by the review: sort level pointer missed level start (now re-placed per
+  frame), kit TapButton press tween ignored reduce motion (kit 0.9.1)
+- Next step uses: feel.py tide-pools shots → reviewer agent (checklist + shots + events.md
+  only) → feel.py tide-pools record '<json>'; tide-pools must take both fixes (kit_sync, level.gd)
+- Decision: D-030; reviewer also gets events.md (sound/haptics cannot show in screenshots)

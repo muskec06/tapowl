@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-2/09-game-demo
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-2/10-phase-3-plan
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-2-interim-2.md
 **Completed phases:** 0, 1 (tables in docs/history/phase-0.md, phase-1.md)
 
@@ -37,10 +37,18 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 | [06-game-polish](steps/phase-2/06-game-polish.md) | done | e2010e3 |
 | [07-store-assets](steps/phase-2/07-store-assets.md) | done | e36fe72 |
 | [08-game-verified](steps/phase-2/08-game-verified.md) | done | 864f9b7 |
-| [09-game-demo](steps/phase-2/09-game-demo.md) | pending | |
+| [09-game-demo](steps/phase-2/09-game-demo.md) | done | HASH |
 | [10-phase-3-plan](steps/phase-2/10-phase-3-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 09-game-demo — done (HASH)
+- Has: web_play.py --url (play a published demo; page_url), README "Games" table with links;
+  tide-pools demo live at https://muskec06.github.io/tapowl/tide-pools/ (index: sort · demo)
+- Pages run 390x844: level 1 won in 7 moves, 3 stars, 0 console errors (result.png kept
+  in the session scratchpad only, not in the repo)
+- Run: python3 tools/web_play.py tide-pools --url https://muskec06.github.io/tapowl/tide-pools/
+- Next step uses: phase-2/10 writes docs/steps/phase-3/ from PROJECT.md (Android)
 
 ### 08-game-verified — done (864f9b7)
 - Has: tide-pools at stage demo; store/listing.json EN/TR, store/screenshots (4 JPEG,
@@ -57,15 +65,6 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
   tests/web_plan.gd updated from the template) → verify --stage → stage.py advance
 - Run: python3 tools/store.py <id> check
 - Decision: D-031; screenshots 1080x1920 JPEG q85 (sort sample: 4 shots, 0.26 MB)
-
-### 05-feel-checklist — done (e131078)
-- Has: docs/feel-checklist.md, tools/feel.py (shots → build/logs/feel/*.png + events.md,
-  record, check, project_hash), gate `feel` in polish+; sort web_plan adds a menu shot
-- Fixes found by the review: sort level pointer missed level start (now re-placed per
-  frame), kit TapButton press tween ignored reduce motion (kit 0.9.1)
-- Next step uses: feel.py tide-pools shots → reviewer agent (checklist + shots + events.md
-  only) → feel.py tide-pools record '<json>'; tide-pools must take both fixes (kit_sync, level.gd)
-- Decision: D-030; reviewer also gets events.md (sound/haptics cannot show in screenshots)
 
 ## Tried and dropped
 

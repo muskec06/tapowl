@@ -10,9 +10,17 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | content | done |
 | polish | done |
 | verified | done |
-| demo | pending |
+| demo | done |
 
 ## Latest handoff notes
+
+### demo — done (HASH)
+- Link: https://muskec06.github.io/tapowl/tide-pools/ (site index lists it as sort · demo)
+- Pages run at 390x844 (web_play --url): level 1 solved in 7 moves, 3 stars, no console errors
+- Export: web 32.5 MB (wasm 32.0 MB, pck 0.15 MB); store screenshots 0.3 MB
+- Next: release only on the user's decision (stage.py never advances demo → release)
+- Open/issue: hook/meta reward (beach collection) from the brief review; idle life not seen
+  by the feel reviewer; kit_sync uid churn; wasm size is the engine (Phase 3 size work)
 
 ### verified — done (864f9b7)
 - Has: store/listing.json EN/TR (from the brief; free-to-play terms match level.gd: 3 undos,
@@ -22,24 +30,5 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Next step uses: demo: tools/publish web demo of games at stage demo
 - Run: python3 tools/store.py tide-pools check; python3 tools/stage.py tide-pools advance
 - Open/issue: hook/meta reward from the brief review still open; uid churn after kit_sync
-
-### polish — done (e2010e3)
-- Has: beach palette (ui/palette.json, items.json), creature symbols shape_0..7, pool.svg,
-  gate.svg (locked pool overlay), sand.svg (buried items), waves.svg backdrop tinted per
-  10 levels with a slow sway; pointer fix from the template; kit 0.9.1; menu shot in web_plan
-- Feel review 12/13 (design/feel.json); only idle_life no: events.md lists no tween loops,
-  so the wave sway is invisible to the reviewer (feel.py could list set_loops lines)
-- Next step uses: verified: store listing + screenshots (phase-2/07 store tool first)
-- Open/issue: kit_sync deletes addons .uid files and import makes new ones (uid churn);
-  hook/meta reward from the brief review still open
-
-### content — done (1752187)
-- Has: playtest levels 60 (curve 3→7 kinds, solver steps 7→25, flat 25 from level 30);
-  themed EN/TR text (pools, creatures), intro lines at levels 1/21/36 (TUTORIAL, BURIED,
-  GATE via level.gd _intro_key); monetization rewarded hint, undo, extra_container
-- Next step uses: polish: palette/items.json, creature SVGs, gate and sand visuals, feel
-- Run: python3 tools/levels.py tide-pools --dump 60; python3 tools/verify.py tide-pools --stage
-- Open/issue: steps flat after 30 (7 kinds cap from brief); difficulty there comes from
-  buried items and the gate only; meta reward for the hook still open (polish)
 
 ## Tried and dropped

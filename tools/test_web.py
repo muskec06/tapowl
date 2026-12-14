@@ -10,6 +10,7 @@ import export_web
 import godot
 import newgame
 import shot
+import web_play
 
 REQUIRED = os.environ.get("TAPOWL_REQUIRE_GODOT") == "1"
 CAN_EXPORT = godot.binary_path().exists() and export_web.template_path().exists()
@@ -30,6 +31,11 @@ class IndexTest(unittest.TestCase):
         self.assertIn('<a href="a-b/">&lt;A&amp;B&gt;</a>', page)
         self.assertIn('name="viewport"', page)
         self.assertIn("No demos yet.", export_web.index_page([]))
+
+    def test_page_url(self):
+        for base in ("https://x.github.io/r/g", "https://x.github.io/r/g/",
+                     "https://x.github.io/r/g/index.html"):
+            self.assertEqual(web_play.page_url(base), "https://x.github.io/r/g/index.html")
 
     def test_missing_godot_or_template_is_reported(self):
         if CAN_EXPORT:

@@ -1,7 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Play a web export in a headless browser from a plan made by the game itself.
 
-Usage: python3 tools/web_play.py <id> [--dir EXPORT_DIR] [--out DIR] [--scale N]
+Usage: python3 tools/web_play.py <id> [--dir EXPORT_DIR | --url URL] [--out DIR] [--scale N]
+--url plays a published demo (e.g. the GitHub Pages link) instead of a local export.
 The game's tests/web_plan.gd prints `PLAN {"steps": [...]}`: each step is
 {"tap": [x, y], "wait": ms}, {"wait": ms} or {"shot": name}, in CSS pixels of a 390x844
 phone. Screenshots go to DIR/<name>.png; exit code 1 on browser errors.
@@ -87,21 +88,30 @@ def make_plan(game_id, root=ROOT, timeout=300, phone=None):
     return plan
 
 
-def play(export_dir, plan, out_dir, scale=1, viewport=shot.VIEWPORT):
-    """Run the plan against export_dir/index.html; return {started, errors, shots}."""
+def page_url(base):
+    """Index page URL of a published demo folder or page."""
+    return base if base.endswith(".html") else base.rstrip("/") + "/index.html"
+
+
+def play(export_dir, plan, out_dir, scale=1, viewport=shot.VIEWPORT, url=None):
+    """Run the plan against export_dir/index.html (or url); return {started, errors, shots}."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     plan_file = out_dir / "plan.json"
     plan_file.write_text(json.dumps(plan), encoding="utf-8")
-    server, port = shot.serve(export_dir)
+    server = None
+    if url is None:
+        server, port = shot.serve(export_dir)
+        url = f"http://127.0.0.1:{port}/index.html"
     try:
         proc = subprocess.run(
-            ["node", "-e", NODE_SCRIPT, f"http://127.0.0.1:{port}/index.html", str(plan_file),
+            ["node", "-e", NODE_SCRIPT, page_url(url), str(plan_file),
              str(out_dir), str(scale), str(viewport[0]), str(viewport[1])],
             capture_output=True, text=True, timeout=600)
     finally:
-        server.shutdown()
-        server.server_close()
+        if server is not None:
+            server.shutdown()
+            server.server_close()
     lines = [l for l in proc.stdout.splitlines() if l.startswith("{")]
     if not lines:
         raise PlayError(f"browser failed: {proc.stderr.strip()[-300:]}")
@@ -111,16 +121,21 @@ def play(export_dir, plan, out_dir, scale=1, viewport=shot.VIEWPORT):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("id")
-    parser.add_argument("--dir", help="existing web export (default: export now)")
+    where = parser.add_mutually_exclusive_group()
+    where.add_argument("--dir", help="existing web export (default: export now)")
+    where.add_argument("--url", help="published demo URL, e.g. https://<user>.github.io/<repo>/<id>/")
     parser.add_argument("--out", help="screenshot folder (default build/logs/web_play)")
     parser.add_argument("--scale", type=int, default=1)
     args = parser.parse_args(argv)
     game = ROOT / "games" / args.id
     try:
         plan = make_plan(args.id)
-        export_dir = Path(args.dir) if args.dir else Path(export_web.export(args.id)["out"])
+        if args.url:
+            export_dir = None
+        else:
+            export_dir = Path(args.dir) if args.dir else Path(export_web.export(args.id)["out"])
         out = Path(args.out) if args.out else game / "build" / "logs" / "web_play"
-        result = play(export_dir, plan, out, scale=args.scale)
+        result = play(export_dir, plan, out, scale=args.scale, url=args.url)
     except (PlayError, export_web.ExportError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

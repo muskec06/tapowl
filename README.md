@@ -21,6 +21,14 @@ ideas/ → brief → greybox → content → polish → verified → web demo �
 
 Design: [docs/PROJECT.md](docs/PROJECT.md).
 
+## Games
+
+Playable web demos (phone size works best): https://muskec06.github.io/tapowl/
+
+| Game | Template | Stage | Demo |
+| --- | --- | --- | --- |
+| Tide Pools | sort | demo | [play](https://muskec06.github.io/tapowl/tide-pools/) |
+
 ## Development
 
 ```
