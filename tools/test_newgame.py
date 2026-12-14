@@ -37,7 +37,10 @@ class ScaffoldTest(unittest.TestCase):
                     "project/i18n/en.po", "project/i18n/tr.po",
                     "project/addons/tapowl_kit/VERSION"):
             self.assertTrue((self.game / rel).exists(), rel)
-        self.assertEqual(json.loads((self.game / "assets.json").read_text())["assets"], [])
+        assets = json.loads((self.game / "assets.json").read_text())["assets"]
+        self.assertEqual([a["path"] for a in assets],
+                         ["synth:tap", "synth:pop", "synth:success", "synth:fail"])
+        self.assertTrue(all(a["source"] and a["license"] for a in assets))
 
     def test_placeholders_filled(self):
         for path in self.game.rglob("*"):

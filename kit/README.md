@@ -28,6 +28,11 @@ inside a scaffolded game (tools/test_kit.py).
   null under reduce motion; `hit_stop(s)`, `screen_shake(trauma)`; `particles(sparkle|burst|
   confetti, parent, at)` (CPUParticles2D, palette colors, self-freeing); `haptic(light|medium|
   heavy)` on Android/iOS only, honoring the haptics setting. Preview: `feel/preview.tscn`.
+- `audio/audio.gd` (autoload `Audio`): Music and SFX buses; `play(name, pitch_jitter)` from an
+  8-player pool; `play_music(name, fade)` crossfade; `set_sound_enabled/set_music_enabled`
+  (saved). Names resolve via `audio/sounds.json` overlaid by `res://audio/sounds.json`;
+  `synth:<preset>` = tone generated in code (`audio/synth.gd`); missing names/files warn once.
+  On the web, audio starts after the first input. TapButton plays `tap`.
 - `ui/safe_area.gd`: MarginContainer from `DisplayServer.get_display_safe_area()`.
 
 ## Rules contract (D-002)

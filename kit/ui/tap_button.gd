@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Button with press feedback: shrinks while held, light haptic on phones
+# Button with press feedback: shrinks while held, tap sound, light haptic on phones
 # (pressed color comes from the theme).
 extends Button
 
@@ -12,7 +12,9 @@ func _ready() -> void:
 	button_down.connect(_to.bind(PRESSED_SCALE))
 	button_down.connect(func():
 		if has_node("/root/Feel"):
-			get_node("/root/Feel").haptic("light"))
+			get_node("/root/Feel").haptic("light")
+		if has_node("/root/Audio"):
+			get_node("/root/Audio").play("tap"))
 	button_up.connect(_to.bind(1.0))
 
 

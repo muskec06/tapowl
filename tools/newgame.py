@@ -99,9 +99,11 @@ def create(game_id, title, template, theme=None, root=ROOT, today=None):
     today = today or datetime.date.today().isoformat()
     data = default_manifest(game_id, title, template,
                             theme or "to be chosen at the brief stage", today)
+    template_info = {}
     overrides = template_dir / "template.json"
     if overrides.exists():
-        _merge(data, json.loads(overrides.read_text())["manifest"])
+        template_info = json.loads(overrides.read_text())
+        _merge(data, template_info.get("manifest", {}))
     errors = manifest.validate(data, "game.json", game_id)
     if errors:
         raise ScaffoldError("\n".join(errors))
@@ -122,6 +124,11 @@ def create(game_id, title, template, theme=None, root=ROOT, today=None):
             if not any((game_dir / folder).iterdir()):
                 (game_dir / folder / ".gitkeep").write_text("")
         (game_dir / "game.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        if template_info.get("assets"):
+            assets_path = game_dir / "assets.json"
+            assets = json.loads(assets_path.read_text())
+            assets["assets"].extend(template_info["assets"])
+            assets_path.write_text(json.dumps(assets, indent=2, ensure_ascii=False) + "\n")
         kit_sync.sync(game_dir)
         manifest.load(game_dir / "game.json")
     except Exception:

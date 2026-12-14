@@ -1,6 +1,37 @@
 {
   "description": "Pipeline test template: reach a target sum with +1/+2/+3; overshoot loses.",
   "manifest": {
-    "playtest": {"difficulty": {"random_max_win": 0.75, "greedy_min_win": 1.0}}
-  }
+    "playtest": {
+      "difficulty": {
+        "random_max_win": 0.75,
+        "greedy_min_win": 1.0
+      }
+    }
+  },
+  "assets": [
+    {
+      "path": "synth:tap",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:pop",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:success",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:fail",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    }
+  ]
 }

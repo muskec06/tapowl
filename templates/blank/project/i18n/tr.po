@@ -41,3 +41,9 @@ msgstr "Anladım"
 
 msgid "SAVED"
 msgstr "İlerleme kaydedildi"
+
+msgid "SOUND_ON"
+msgstr "Ses: açık"
+
+msgid "SOUND_OFF"
+msgstr "Ses: kapalı"
