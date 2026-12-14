@@ -27,7 +27,7 @@ Rules: CLAUDE.md → "Session order".
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-kit-flow-save](steps/phase-1/01-kit-flow-save.md) | done | 5e74025 |
-| [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | done | HASH |
+| [02-kit-ui-theme](steps/phase-1/02-kit-ui-theme.md) | done | aa39746 |
 | [03-kit-feel](steps/phase-1/03-kit-feel.md) | pending | |
 | [04-kit-audio](steps/phase-1/04-kit-audio.md) | pending | |
 | [05-kit-i18n](steps/phase-1/05-kit-i18n.md) | pending | |
@@ -40,7 +40,7 @@ Rules: CLAUDE.md → "Session order".
 
 ## Latest handoff notes
 
-### 02-kit-ui-theme — done (HASH)
+### 02-kit-ui-theme — done (aa39746)
 - Has: kit/ui/ui.gd (UI: `px`, `min_touch`, `font_size()`, `color()`, `button()`, `popup()`,
   `toast()`, `screen_root()`), kit/ui/safe_area.gd, kit/ui/tap_button.gd, kit/ui/palette.json,
   templates/blank/project/ui/palette.json; blank screens use UI; kit 0.3.0
