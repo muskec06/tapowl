@@ -241,6 +241,9 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
         texts = []
         for args in (["--import"], export_args):
             code, text = godot.run(args, project, timeout=1800, env=env)
+            if aab and code != 0 and "could not resolve" in text.lower():
+                # Gradle plugin/library downloads fail now and then: retry once.
+                code, text = godot.run(args, project, timeout=1800, env=env)
             texts.append(text)
             errors = [e for e in godot.error_lines(text) if not any(k in e for k in BENIGN)]
             if code != 0 or errors:

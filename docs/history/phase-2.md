@@ -71,3 +71,10 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
 - Test: test_sort touch_play_wins_level_1; tide-pools feel re-reviewed 12/13. Decision: D-032
 - CI: godot job installs Playwright; kit 0.9.2 runner prints "trace" (state hash) so the
   rules gate no longer passes a randomized game by chance (CI flake). tide-pools keeps kit 0.9.1
+
+### 10-phase-3-plan — done (09b9f0a)
+- Has: docs/steps/phase-3/01..08 (APK, emulator smoke, AAB, size, slim template build/use,
+  game Android, phase-4 plan); Phase 2 table and notes in docs/history/phase-2.md
+- Report: docs/reports/2026-12-14-phase-2-final.md
+- Next step uses: tools/godot-version.json pins (range fetch as web, D-022); android.yml
+- Open/issue: release signing needs GitHub Secrets from the user (Phase 7)
