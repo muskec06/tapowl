@@ -37,6 +37,9 @@ ABIS = ("arm64-v8a", "armeabi-v7a", "x86_64", "x86")
 DEFAULT_ABIS = ("arm64-v8a", "armeabi-v7a")
 KEY_ALIAS = "androiddebugkey"
 KEY_PASS = "android"  # the public, well-known Android debug key password
+# Error lines Godot prints that do not mean a failed export (checked by the output file).
+BENIGN = ('EditorSettings not instantiated yet when getting setting '
+          '"export/android/shutdown_adb_on_exit"',)
 
 
 class ExportError(Exception):
@@ -239,11 +242,13 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
         for args in (["--import"], export_args):
             code, text = godot.run(args, project, timeout=1800, env=env)
             texts.append(text)
-            errors = godot.error_lines(text)
+            errors = [e for e in godot.error_lines(text) if not any(k in e for k in BENIGN)]
             if code != 0 or errors:
                 if log:
                     Path(log).write_text("\n".join(texts))
-                raise ExportError(f"godot {' '.join(args[:2])} failed (code {code}): {errors[:5]}")
+                tail = "\n".join(text.splitlines()[-25:])
+                raise ExportError(f"godot {' '.join(args[:2])} failed (code {code}): "
+                                  f"{errors[:5]}\n--- last lines ---\n{tail}")
     if log:
         Path(log).parent.mkdir(parents=True, exist_ok=True)
         Path(log).write_text("\n".join(texts))
