@@ -42,7 +42,7 @@ only in GitHub Actions (D-005).
 
 ### 02-emulator-smoke — done (14130e0..9c17b0b)
 - Has: tools/android_smoke.py (run, screen, phone_dp, to_px, problems, godot_errors);
-  android.yml builds x86_64 APKs and runs it on an API 34 pixel_6 emulator (artifact
+  android.yml builds x86_64 APKs and runs it on an API 30 AOSP pixel_6 emulator (artifact
   emulator-smoke: shots + logcat); tide-pools: started, level 1 won in 7 moves
 - Fixes found: Godot editor stops adb on exit (reconnect after make_plan); fresh emulator
   relaunches the activity and Godot quits (30 s idle, relaunch); SwiftShader shader errors

@@ -74,10 +74,12 @@ jobs:
       - name: Emulator smoke test (start, play level 1)
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 34
-          target: google_apis
+          api-level: 30
+          target: default
           arch: x86_64
           profile: pixel_6
+          cores: 3
+          ram-size: 3072M
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: python3 tools/android_smoke.py --all --apk-dir apk-x86_64 --out smoke

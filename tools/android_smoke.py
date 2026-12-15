@@ -130,6 +130,7 @@ def run(game_id, apk, out=None, play=True, root=ROOT):
     # Skip Android's one-time "Viewing full screen" hint so it does not cover the game.
     adb("shell", "settings", "put", "secure", "immersive_mode_confirmations", "confirmed",
         check=False)
+    adb("shell", "settings", "put", "global", "hide_error_dialogs", "1", check=False)
     time.sleep(IDLE)
     for _ in range(LAUNCHES):
         adb("shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1")
