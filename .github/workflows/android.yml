@@ -23,7 +23,7 @@ concurrency:
 jobs:
   apk:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
       TAPOWL_REQUIRE_ANDROID: "1"
@@ -64,3 +64,27 @@ jobs:
           name: apk-debug
           path: apk/
           retention-days: 14
+      - name: Emulator APKs (x86_64)
+        run: python3 tools/export_android.py --all --abi x86_64 --out apk-x86_64
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Emulator smoke test (start, play level 1)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: python3 tools/android_smoke.py --all --apk-dir apk-x86_64 --out smoke
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: emulator-smoke
+          path: smoke/
+          retention-days: 14
+          if-no-files-found: ignore
