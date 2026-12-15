@@ -40,7 +40,7 @@ only in GitHub Actions (D-005).
 
 ## Latest handoff notes
 
-### 06-slim-template-use — done (ab884ba..HASH)
+### 06-slim-template-use — done (ab884ba..82cc242)
 - Has: godot.py (slim_dir, slim_missing, template_env: slim files linked into their own
   XDG_DATA_HOME); export_web/export_android --stock, report "templates"; slim Android exports
   are release builds signed with the debug key; size gate fails over budget from verified
