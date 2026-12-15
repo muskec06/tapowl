@@ -5,9 +5,11 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import audio
 import godot
 import kit_sync
 import newgame
+import test_audio
 
 REQUIRED = os.environ.get("TAPOWL_REQUIRE_GODOT") == "1"
 PROJECT = """config_version=5
@@ -79,6 +81,9 @@ class KitHeadlessTest(unittest.TestCase):
             (Path(tmp) / "games").mkdir()
             game = newgame.create("kit-game", "Kit Game", "blank", root=tmp)
             project = game / "project"
+            ogg = audio.tools_ready()
+            if ogg:  # kit test_audio.gd plays it (res://audio/kit_test.ogg)
+                audio.convert(test_audio.tone(Path(tmp) / "t.wav"), project / "audio" / "kit_test.ogg")
             self.assertEqual(godot.run(["--import"], project=project, timeout=300)[0], 0)
             tests = sorted((game / kit_sync.ADDON / "tests").glob("test_*.gd"))
             self.assertGreaterEqual(len(tests), 2)
@@ -88,6 +93,8 @@ class KitHeadlessTest(unittest.TestCase):
                 self.assertEqual(code, 0, text[-1500:])
                 self.assertRegex(text, r"KIT \w+ PASS")
                 self.assertEqual([e for e in godot.error_lines(text)], [], text[-1500:])
+                if test.name == "test_audio.gd" and ogg:
+                    self.assertIn("KIT AUDIO OGG checked", text)
 
 
 if __name__ == "__main__":

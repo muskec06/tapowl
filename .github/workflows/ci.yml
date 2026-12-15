@@ -33,6 +33,7 @@ jobs:
       TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
       TAPOWL_REQUIRE_GODOT: "1"
       TAPOWL_REQUIRE_SLIM: "1"
+      TAPOWL_REQUIRE_FFMPEG: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,6 +48,8 @@ jobs:
           key: godot-web-${{ hashFiles('tools/godot-version.json') }}
       - name: Setup Godot and web template
         run: tools/setup_godot.sh --web --slim
+      - name: ffmpeg (audio conversion and checks)
+        run: command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; }; ffmpeg -version | head -1
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -64,6 +67,7 @@ jobs:
     env:
       TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
       TAPOWL_REQUIRE_SLIM: "1"
+      TAPOWL_REQUIRE_FFMPEG: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -92,6 +96,9 @@ jobs:
       - name: Setup Godot
         if: steps.changed.outputs.ids != ''
         run: tools/setup_godot.sh --slim
+      - name: ffmpeg (audio conversion and checks)
+        if: steps.changed.outputs.ids != ''
+        run: command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; }; ffmpeg -version | head -1
       - name: Verify changed games (stage gates)
         if: steps.changed.outputs.ids != ''
         run: |

@@ -5,7 +5,8 @@ Usage: python3 tools/asset_add.py <id> <provider> <request> [--name NAME] [--rep
        python3 tools/asset_add.py --list
 <provider>: authored-svg (request: an SVG file), synth (request: a kit synth preset),
 fake (tests; needs TAPOWL_FAKE_PROVIDER_KEY). The file goes to project/art/<name>.svg
-(images) or project/audio/<name>.<ext> (sounds); NAME defaults to the request's stem.
+(images) or project/audio/<name>.ogg (sounds, converted and checked by tools/audio.py);
+NAME defaults to the request's stem.
 The entry gets the provider's source and license and the file's sha256; the assets gate
 must pass afterwards. --replace overwrites an asset that is already listed.
 """
@@ -14,9 +15,11 @@ import argparse
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 import assets
+import audio
 import providers
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,14 +43,24 @@ def add(game_id, provider_name, request, name=None, replace=False, root=ROOT):
     name = name or Path(request).stem
     if not NAME.match(name):
         raise AddError(f"asset name {name!r}: lowercase letters, digits and _")
-    rel = f"project/{FOLDERS[provider.kinds[0]]}/{name}{provider.extension}"
+    kind = provider.kinds[0]
+    sound = kind in ("sfx", "music")
+    rel = f"project/{FOLDERS[kind]}/{name}{'.ogg' if sound else provider.extension}"
     data = assets.load(game_dir)
     listed = [e for e in data["assets"] if e.get("path") == rel]
     if listed and not replace:
         raise AddError(f"{rel} is already listed (use --replace)")
     out = game_dir / rel
     out.parent.mkdir(parents=True, exist_ok=True)
-    result = provider.make(request, out)
+    if sound:  # every sound ships as checked OGG (tools/audio.py)
+        with tempfile.TemporaryDirectory() as tmp:
+            result = provider.make(request, Path(tmp) / f"raw{provider.extension}")
+            try:
+                audio.convert(result.path, out, kind)
+            except audio.AudioError as exc:
+                raise AddError(str(exc)) from None
+    else:
+        result = provider.make(request, out)
     entry = {"path": rel, "kind": result.kind, "source": result.source,
              "license": result.license, "sha256": assets.sha256(out)}
     data["assets"] = [e for e in data["assets"] if e.get("path") != rel] + [entry]

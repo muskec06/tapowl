@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""synth: a kit synth preset (kit/audio/synth.gd) rendered to a WAV file by headless Godot."""
+"""synth: a kit synth preset (kit/audio/synth.gd) rendered to WAV by headless Godot
+(asset_add.py converts it to OGG)."""
 
 import re
 import shutil
@@ -57,4 +58,4 @@ class Synth(Provider):
         if code != 0 or "RENDER ok" not in text or not out.is_file():
             raise ProviderError(f"synth render failed (code {code}): {text.strip()[-300:]}")
         return Result(out, "sfx", f"rendered from the kit synth preset {request!r} "
-                      "(kit/audio/synth.gd)", "AGPL-3.0-or-later")
+                      "(kit/audio/synth.gd), converted to OGG", "AGPL-3.0-or-later")

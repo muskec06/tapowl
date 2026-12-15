@@ -90,5 +90,19 @@ class SizeTest(unittest.TestCase):
         self.assertTrue(manifest.validate(data))
 
 
+    def test_audio_bytes(self):
+        game = self.dir / "g"
+        (game / "project" / "audio").mkdir(parents=True)
+        (game / "project" / "audio" / "a.ogg").write_bytes(b"x" * 10)
+        (game / "project" / "i.svg").write_bytes(b"x" * 99)
+        (game / "assets.json").write_text(json.dumps({"schema": 1, "assets": [
+            {"path": "project/audio/a.ogg", "kind": "sfx"}, {"path": "synth:tap", "kind": "sfx"},
+            {"path": "project/i.svg", "kind": "image"}]}))
+        self.assertEqual(size.audio_bytes(game), 10)
+        self.assertEqual(size.audio_bytes(self.dir / "none"), 0)
+        self.assertEqual(size.size_block(audio=10, today=datetime.date(2026, 1, 2)),
+                         {"measured": "2026-01-02", "audio": 10})
+
+
 if __name__ == "__main__":
     unittest.main()

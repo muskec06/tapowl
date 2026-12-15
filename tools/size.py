@@ -106,9 +106,22 @@ def android_report(sizes_files, game_id):
     return out
 
 
-def size_block(web=None, android=None, today=None):
+def audio_bytes(game_dir):
+    """Bytes of the game's sound and music files (assets.json), counted in the budget."""
+    game_dir = Path(game_dir)
+    try:
+        entries = json.loads((game_dir / "assets.json").read_text())["assets"]
+    except (OSError, ValueError, KeyError):
+        return 0
+    return sum((game_dir / e["path"]).stat().st_size for e in entries
+               if e.get("kind") in ("sfx", "music") and (game_dir / e["path"]).is_file())
+
+
+def size_block(web=None, android=None, today=None, audio=None):
     """The game.json "size" block."""
     block = {"measured": (today or datetime.date.today()).isoformat()}
+    if audio is not None:
+        block["audio"] = audio
     if web:
         block["web_total"] = web["total"]
         block["web_download"] = web["download"]
@@ -164,6 +177,8 @@ def plain(game_id, web, android, block):
             lines.append(f"  apk engine {abi}: {n / MB:.1f} MB")
         for abi, n in android.get("download", {}).items():
             lines.append(f"  play download {abi}: {n / MB:.1f} MB")
+    if "audio" in block:
+        lines.append(f"  audio files: {block['audio'] / 1024:.1f} KB (inside the web and Android sizes)")
     lines += [f"  budget: {w}" for w in budget_warnings(block)] or ["  budget: ok"]
     return "\n".join(lines)
 
@@ -199,7 +214,7 @@ def main(argv=None):
                 import export_web
                 web = web_report(export_web.export(game_id)["out"])
             android = android_report(args.android, game_id) if args.android else None
-            block = size_block(web, android)
+            block = size_block(web, android, audio=audio_bytes(ROOT / "games" / game_id))
             rows.append((game_id, block))
             if args.record:
                 record(ROOT / "games" / game_id, block)

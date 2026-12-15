@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Audio (autoload): Music/SFX buses, pooled SFX, music crossfade, mute settings.
-# Names resolve through kit/audio/sounds.json overlaid by res://audio/sounds.json.
+# Names resolve through kit/audio/sounds.json overlaid by res://audio/sounds.json; game
+# entries are res:// OGG files (tools/audio.py) or synth:<preset>.
 # On the web nothing plays before the first input (browser autoplay rule).
 extends Node
 
@@ -12,6 +13,7 @@ const SFX_DB := -6.0
 const MUSIC_DB := -10.0
 
 var table := {"sfx": {}, "music": {}}
+var kit_table := {"sfx": {}, "music": {}}  # kit defaults: fallback when a game file fails
 var unlocked := true
 var warned := {}
 var _pool: Array[AudioStreamPlayer] = []
@@ -60,6 +62,8 @@ func load_table() -> Dictionary:
 			var part: Variant = json.data.get(kind, {})
 			if part is Dictionary:
 				result[kind].merge(part, true)
+				if path == KIT_TABLE:
+					kit_table[kind] = part.duplicate()
 	return result
 
 
@@ -134,22 +138,38 @@ func current_music() -> String:
 
 
 ## Resolves a name to a stream; logs a missing name or file once and returns null.
+## A game entry that cannot load (e.g. a missing OGG) falls back to the kit default.
 func stream_for(kind: String, sound: String, loop := false) -> AudioStream:
 	var key := kind + ":" + sound
 	if _cache.has(key):
 		return _cache[key]
 	var source: Variant = table.get(kind, {}).get(sound)
-	var stream: AudioStream = null
 	if source == null:
 		_warn_once(key, "audio: no %s named %s" % [kind, sound])
-	elif str(source).begins_with("synth:") and Synth.has(str(source).trim_prefix("synth:")):
-		stream = Synth.make(str(source).trim_prefix("synth:"), loop)
-	elif ResourceLoader.exists(str(source)):
-		stream = load(str(source)) as AudioStream
-	if stream == null and source != null:
-		_warn_once(key, "audio: cannot load %s for %s" % [source, key])
+		return null
+	var stream := _load_source(str(source), loop)
+	if stream == null:
+		var fallback: Variant = kit_table.get(kind, {}).get(sound)
+		var usable := fallback != null and str(fallback) != str(source)
+		_warn_once(key, "audio: cannot load %s for %s%s" % [source, key,
+				" (kit default used)" if usable else ""])
+		if usable:
+			stream = _load_source(str(fallback), loop)
 	if stream != null:
 		_cache[key] = stream
+	return stream
+
+
+func _load_source(source: String, loop: bool) -> AudioStream:
+	if source.begins_with("synth:"):
+		var preset := source.trim_prefix("synth:")
+		return Synth.make(preset, loop) if Synth.has(preset) else null
+	if not ResourceLoader.exists(source):
+		return null
+	var stream := load(source) as AudioStream
+	if stream is AudioStreamOggVorbis and loop:
+		stream = stream.duplicate()
+		stream.loop = true
 	return stream
 
 

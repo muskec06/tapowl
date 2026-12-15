@@ -34,7 +34,9 @@ inside a scaffolded game (tools/test_kit.py).
 - `audio/audio.gd` (autoload `Audio`): Music and SFX buses; `play(name, pitch_jitter)` from an
   8-player pool; `play_music(name, fade)` crossfade; `set_sound_enabled/set_music_enabled`
   (saved). Names resolve via `audio/sounds.json` overlaid by `res://audio/sounds.json`;
-  `synth:<preset>` = tone generated in code (`audio/synth.gd`); missing names/files warn once.
+  `synth:<preset>` = tone generated in code (`audio/synth.gd`); game files are `res://` OGG
+  (made by tools/asset_add.py / tools/audio.py; music loops). A game file that cannot load
+  falls back to the kit default (`kit_table`); missing names/files warn once.
   On the web, audio starts after the first input. TapButton plays `tap`.
 - `i18n/i18n.gd` (autoload `I18n`): loads kit strings (`i18n/*.po`, keys `KIT_*`);
   locale = saved, else OS language if supported, else en; `set_locale()` saves and calls

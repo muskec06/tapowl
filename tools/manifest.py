@@ -42,7 +42,7 @@ REWARDED = ("hint", "undo", "extra_move", "continue", "extra_container", "double
 PRODUCT_TYPES = ("consumable", "non_consumable")
 REQUIRED_LOCALES = ("en", "tr")
 DIFFICULTY_KEYS = ("random_max_win", "greedy_min_win")
-SIZE_KEYS = ("web_total", "web_download", "apk", "aab", "android_download")  # bytes
+SIZE_KEYS = ("web_total", "web_download", "apk", "aab", "android_download", "audio")  # bytes
 
 SLUG = re.compile(r"^[a-z][a-z0-9-]{1,31}$")
 SNAKE = re.compile(r"^[a-z][a-z0-9_]{1,39}$")

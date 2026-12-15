@@ -7,25 +7,30 @@ Every entry needs a path (a file under the game folder, or "synth:<preset>" for 
 the kit makes in code), a kind, a source text, a license from LICENSES and, for files,
 the sha256 of the file. Asset files under project/ (by extension, outside addons/ and
 .godot/) that are not listed fail, and so do listed files that are gone.
+Sounds (sfx, music) must be OGG files that pass tools/audio.py check (needs ffprobe;
+TAPOWL_REQUIRE_FFMPEG=1 makes its absence an error).
 --fix-checksums writes missing or stale checksums (after a deliberate change of a file).
 """
 
 import argparse
 import hashlib
 import json
+import os
 import re
 import sys
 from pathlib import Path
+
+import audio
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = 1
 KINDS = {
     "image": (".svg", ".png", ".webp", ".jpg", ".jpeg"),
-    "sfx": (".ogg", ".wav"),
+    "sfx": (".ogg",),  # WAV and others go through tools/audio.py convert
     "music": (".ogg",),
     "font": (".ttf", ".otf", ".woff2"),
 }
-EXTENSIONS = sorted({ext for exts in KINDS.values() for ext in exts} | {".mp3", ".woff"})
+EXTENSIONS = sorted({ext for exts in KINDS.values() for ext in exts} | {".mp3", ".wav", ".woff"})
 # Licenses whose terms allow shipping inside an AGPL-3.0-or-later game (D-007).
 LICENSES = ("AGPL-3.0-or-later", "CC0-1.0", "CC-BY-4.0", "OFL-1.1", "MIT", "Apache-2.0",
             "BSD-2-Clause", "BSD-3-Clause", "Zlib")
@@ -98,6 +103,11 @@ def check(game_dir):
             problems.append(f"{where}: {file.suffix} is not a {kind} file")
         if entry.get("sha256") != sha256(file):
             problems.append(f"{where}: sha256 missing or stale (assets.py --fix-checksums)")
+        if kind in ("sfx", "music") and file.suffix.lower() == ".ogg":
+            if audio.tools_ready():
+                problems += [f"{where}: {p}" for p in audio.check(file, kind)]
+            elif os.environ.get("TAPOWL_REQUIRE_FFMPEG") == "1":
+                problems.append(f"{where}: ffprobe missing, audio not checked")
     for path in asset_files(game_dir):
         if path not in seen:
             problems.append(f"{path}: not listed in assets.json")

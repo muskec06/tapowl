@@ -9,6 +9,7 @@ from unittest import mock
 
 import asset_add
 import assets
+import audio
 import godot
 import newgame
 import providers
@@ -87,13 +88,14 @@ class AddTest(unittest.TestCase):
         self.assertEqual(json.loads((self.game / "assets.json").read_text())["assets"][-1], entry)
         self.assertEqual(assets.check(self.game), [])
 
-    @unittest.skipUnless(godot.binary_path().exists() or REQUIRED, "Godot missing")
+    @unittest.skipUnless((godot.binary_path().exists() and audio.tools_ready()) or REQUIRED,
+                         "Godot or ffmpeg missing")
     def test_synth_render(self):
         entry = asset_add.add("add-game", "synth", "pop", root=self.root)
-        wav = (self.game / entry["path"]).read_bytes()
-        self.assertEqual(entry["path"], "project/audio/pop.wav")
-        self.assertEqual(wav[:4] + wav[8:12], b"RIFFWAVE")
-        self.assertGreater(len(wav), 4000)  # 0.1 s of 16-bit mono at 22050 Hz
+        ogg = (self.game / entry["path"]).read_bytes()
+        self.assertEqual(entry["path"], "project/audio/pop.ogg")
+        self.assertEqual(ogg[:4], b"OggS")
+        self.assertEqual(audio.check(self.game / entry["path"]), [])
         self.assertEqual(assets.check(self.game), [])
         with self.assertRaises(providers.ProviderError):
             asset_add.add("add-game", "synth", "boom", root=self.root)
