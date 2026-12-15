@@ -46,7 +46,8 @@ only in GitHub Actions (D-005).
   are release builds signed with the debug key; size gate fails over budget from verified
 - CI: setup_godot.sh --slim and TAPOWL_REQUIRE_SLIM=1 in ci, web, android
 - tide-pools: web download 9.3 → 4.6 MB; APK 53.2 → 23.0 MB; Play download 29.1 → 13.1 MB
-- Decision: D-038. Open/issue: kit bridges still ship in exports
+- Decision: D-038. Open/issue: kit bridges still ship in exports; the CI emulator often
+  hangs on shutdown after a passing test (step limit 10 min, judged by smoke/result.txt)
 
 ### 05-slim-template-build — done (9abe843..59c1e44)
 - Has: tools/slim/profile.json (flags/modules with reasons), tools/slim/scons_args.py (args,

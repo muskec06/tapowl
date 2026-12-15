@@ -85,7 +85,7 @@ jobs:
       - name: Emulator smoke test (start, play level 1)
         # The emulator now and then hangs on shutdown after the test has finished: the step
         # time limit cuts that, and the next step judges smoke/result.txt instead.
-        timeout-minutes: 20
+        timeout-minutes: 10  # the test itself takes about 3 minutes
         continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
