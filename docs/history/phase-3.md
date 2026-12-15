@@ -78,3 +78,10 @@ only in GitHub Actions (D-005).
   cron has not fired yet since android.yml was added: check it in 08)
 - Decision: D-039. Open/issue: templates/scaffold games get the back button from the kit;
   kit bridges still ship in exports
+
+### 08-phase-4-plan — done (9905fd7)
+- Has: docs/steps/phase-4/01..08 (manifest gate, provider interface, audio, art + export
+  filter, licensed font, external providers (user decision), tide-pools assets, phase 5
+  plan); Phase 3 table in docs/history/phase-3.md; report docs/reports/2026-12-15-phase-3-final.md
+- Next step uses: games/<id>/assets.json (schema 1: path, kind, source, license)
+- Open/issue: android nightly cron has not fired yet (only push runs so far)

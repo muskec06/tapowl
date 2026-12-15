@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-4/03-audio-pipeline
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-4/04-art-pipeline
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-3-final.md
 **Completed phases:** 0, 1, 2, 3 (tables in docs/history/phase-0.md … phase-3.md)
 
@@ -31,7 +31,7 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | --- | --- | --- |
 | [01-asset-manifest-gate](steps/phase-4/01-asset-manifest-gate.md) | done | fe2bd3a |
 | [02-provider-interface](steps/phase-4/02-provider-interface.md) | done | 1eb2009 |
-| [03-audio-pipeline](steps/phase-4/03-audio-pipeline.md) | pending | |
+| [03-audio-pipeline](steps/phase-4/03-audio-pipeline.md) | done | 1b43a40 |
 | [04-art-pipeline](steps/phase-4/04-art-pipeline.md) | pending | |
 | [05-licensed-font](steps/phase-4/05-licensed-font.md) | pending | |
 | [06-external-providers](steps/phase-4/06-external-providers.md) | pending | |
@@ -39,6 +39,15 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | [08-phase-5-plan](steps/phase-4/08-phase-5-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 03-audio-pipeline — done (1b43a40)
+- Has: tools/audio.py (convert, check, probe, peak_db; RATE, PEAK_DB, MAX_SECONDS); assets
+  gate checks OGG sounds; asset_add converts sound output to OGG; size block "audio";
+  kit 0.9.4 audio.gd (_load_source, kit_table fallback, OGG music loop); CI installs ffmpeg
+- Kit test plays an OGG headless (tools/test_kit.py writes res://audio/kit_test.ogg)
+- Run: python3 tools/audio.py convert SRC DST.ogg [--kind music] | check FILE.ogg
+- Decision: D-042. Open/issue: tide-pools still on kit 0.9.3 (syncs in 07); ffmpeg from the
+  runner's apt (version printed in CI, not pinned further)
 
 ### 02-provider-interface — done (1eb2009)
 - Has: tools/providers/ (Provider, Result, ProviderError, registry, get; authored_svg.py
@@ -57,13 +66,6 @@ Step 06 needs the user's decision (external services, cost, license); without it
 - Run: python3 tools/assets.py <id> [--fix-checksums] | --all
 - Decision: D-040. Open/issue: kit files (addons/) are not scanned; the kit font (05) needs
   its own license record
-
-### 08-phase-4-plan — done (9905fd7)
-- Has: docs/steps/phase-4/01..08 (manifest gate, provider interface, audio, art + export
-  filter, licensed font, external providers (user decision), tide-pools assets, phase 5
-  plan); Phase 3 table in docs/history/phase-3.md; report docs/reports/2026-12-15-phase-3-final.md
-- Next step uses: games/<id>/assets.json (schema 1: path, kind, source, license)
-- Open/issue: android nightly cron has not fired yet (only push runs so far)
 
 ## Tried and dropped
 
