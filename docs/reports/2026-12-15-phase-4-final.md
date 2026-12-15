@@ -13,7 +13,7 @@ review. Phase 5 (block and merge templates) is planned in 10 steps.
 | 05-licensed-font | kit Nunito 700 subset (30 KB), tools/font.py, i18n glyph check | 51ae313 |
 | 06-external-providers | waiting on user (external/paid service choice) | — |
 | 07-game-assets | tide-pools OGG sfx, idle life via Feel.drift, feel 13/13 | 4f58380 |
-| 08-phase-5-plan | docs/steps/phase-5/01..10, Phase 5 table, this report | see STATUS |
+| 08-phase-5-plan | docs/steps/phase-5/01..10, Phase 5 table, this report | d4e5c96 |
 
 ## Numbers
 - Steps: 8/9 done (04 split into 04a/04b; 06 waiting on user)

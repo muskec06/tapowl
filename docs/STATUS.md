@@ -43,7 +43,7 @@ user (external/paid services) and runs when the user decides.
 
 ## Latest handoff notes
 
-### 08-phase-5-plan — done (HASH)
+### 08-phase-5-plan — done (d4e5c96)
 - Has: docs/steps/phase-5/01..10 (template contract; block rules/generator/scenes; merge
   rules/generator/scenes; one block and one merge game; Phase 6 plan); Phase 4 table in
   docs/history/phase-4.md; docs/reports/2026-12-15-phase-4-final.md
