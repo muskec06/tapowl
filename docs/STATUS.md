@@ -40,7 +40,7 @@ only in GitHub Actions (D-005).
 
 ## Latest handoff notes
 
-### 05-slim-template-build — done (9abe843..HASH)
+### 05-slim-template-build — done (9abe843..59c1e44)
 - Has: tools/slim/profile.json (flags/modules with reasons), tools/slim/scons_args.py (args,
   profile_hash); .github/workflows/templates.yml (web + android arm64/arm32/x86_64, release
   "slim-<hash>"); setup_godot.sh --slim → <cache>/godot/4.8-stable/slim/<tag>/; test_slim.py
