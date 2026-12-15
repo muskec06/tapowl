@@ -3,9 +3,9 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-4/04a-art-rules-export-filter
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-15-phase-3-final.md
+**Next step:** phase-4/04b-style-sheet
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-15-phase-4-interim.md
 **Completed phases:** 0, 1, 2, 3 (tables in docs/history/phase-0.md … phase-3.md)
 
 ## Phases
@@ -32,7 +32,7 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | [01-asset-manifest-gate](steps/phase-4/01-asset-manifest-gate.md) | done | fe2bd3a |
 | [02-provider-interface](steps/phase-4/02-provider-interface.md) | done | 1eb2009 |
 | [03-audio-pipeline](steps/phase-4/03-audio-pipeline.md) | done | 1b43a40 |
-| [04a-art-rules-export-filter](steps/phase-4/04a-art-rules-export-filter.md) | pending | |
+| [04a-art-rules-export-filter](steps/phase-4/04a-art-rules-export-filter.md) | done | b8f3100 |
 | [04b-style-sheet](steps/phase-4/04b-style-sheet.md) | pending | |
 | [05-licensed-font](steps/phase-4/05-licensed-font.md) | pending | |
 | [06-external-providers](steps/phase-4/06-external-providers.md) | pending | |
@@ -40,6 +40,15 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | [08-phase-5-plan](steps/phase-4/08-phase-5-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 04a-art-rules-export-filter — done (b8f3100)
+- Has: assets.py image_problems (image_size, import_problems; MAX_RASTER_BYTES/SIDE);
+  kit_sync.EXPORT_EXCLUDE + ensure_export_filter (also in export_android preset_text);
+  step 04 split into 04a/04b; report docs/reports/2026-12-15-phase-4-interim.md
+- tide-pools: kit 0.9.4, presets exclude bridges/tests; pack 168 → 126 KB; web download
+  4.6 MB; feel re-reviewed 12/13; 14/14 gates
+- Next step uses: authored_svg.check_svg, kit ui palette.json, verify.contrast(fg, bg)
+- Decision: D-043
 
 ### 03-audio-pipeline — done (1b43a40)
 - Has: tools/audio.py (convert, check, probe, peak_db; RATE, PEAK_DB, MAX_SECONDS); assets
@@ -58,15 +67,6 @@ Step 06 needs the user's decision (external services, cost, license); without it
   asset_add.FOLDERS (audio → project/audio/)
 - Run: python3 tools/asset_add.py <id> <provider> <request> [--name N] | --list
 - Decision: D-041
-
-### 01-asset-manifest-gate — done (fe2bd3a)
-- Has: tools/assets.py (check, fix_checksums, gate, asset_files; KINDS, LICENSES); gate
-  "assets" in verify.py (from stage content) and manifest.GATES; newgame writes checksums
-- tide-pools: 20 assets (16 files) with sha256, gate pass (14/14)
-- Next step uses: assets.fix_checksums(game_dir), assets.KINDS/LICENSES for provider output
-- Run: python3 tools/assets.py <id> [--fix-checksums] | --all
-- Decision: D-040. Open/issue: kit files (addons/) are not scanned; the kit font (05) needs
-  its own license record
 
 ## Tried and dropped
 
