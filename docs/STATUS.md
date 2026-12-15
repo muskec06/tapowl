@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-3/07-game-android
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-3/08-phase-4-plan
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-3-interim.md
 **Completed phases:** 0, 1, 2 (tables in docs/history/phase-0.md, phase-1.md, phase-2.md)
 
@@ -35,10 +35,18 @@ only in GitHub Actions (D-005).
 | [04-size-budget](steps/phase-3/04-size-budget.md) | done | eddcddc |
 | [05-slim-template-build](steps/phase-3/05-slim-template-build.md) | done | 9abe843 |
 | [06-slim-template-use](steps/phase-3/06-slim-template-use.md) | done | ab884ba |
-| [07-game-android](steps/phase-3/07-game-android.md) | pending | |
+| [07-game-android](steps/phase-3/07-game-android.md) | done | b1e7ae2 |
 | [08-phase-4-plan](steps/phase-3/08-phase-4-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 07-game-android — done (b1e7ae2..HASH)
+- Has: kit 0.9.3 flow.gd (back_action, go_back; quit_on_go_back off), android_smoke presses
+  back twice (back_problems, smoke/result.txt), tide-pools on kit 0.9.3
+- tide-pools Android green in run 49502550483 (push run of the same workflow; the nightly
+  cron has not fired yet since android.yml was added: check it in 08)
+- Decision: D-039. Open/issue: templates/scaffold games get the back button from the kit;
+  kit bridges still ship in exports
 
 ### 06-slim-template-use — done (ab884ba..82cc242)
 - Has: godot.py (slim_dir, slim_missing, template_env: slim files linked into their own
@@ -57,14 +65,6 @@ only in GitHub Actions (D-005).
 - Next step uses: custom_template paths from setup_godot.sh --slim; android_source.zip for AAB
 - Decision: D-037. Open/issue: Android needs vulkan=yes to compile in 4.8; text_server_fb
   has no RTL/complex scripts
-
-### 04-size-budget — done (eddcddc)
-- Has: tools/size.py (pck_files, web_report, apk_libs, android_report, size_block,
-  budget_warnings, record, markdown); game.json "size" block (manifest SIZE_KEYS); size gate
-  warnings; size tables in the android and web job summaries
-- tide-pools: web download 9.3 MB, Play download 29.1 MB (max ABI); budgets 8 / 20 MB
-- Next step uses: size.py numbers before/after the slim templates; BUDGETS in size.py
-- Decision: D-036. Open/issue: kit bridges (ui_dump, runner...) ship in exports: exclude them
 
 ## Tried and dropped
 

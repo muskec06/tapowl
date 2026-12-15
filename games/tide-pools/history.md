@@ -50,3 +50,9 @@
 - Next: release only on the user's decision (stage.py never advances demo → release)
 - Open/issue: hook/meta reward (beach collection) from the brief review; idle life not seen
   by the feel reviewer; kit_sync uid churn; wasm size is the engine (Phase 3 size work)
+
+### fix-touch-tap — done (a965378)
+- Phone taps on pools counted twice (touch + emulated click), so a selected pool was
+  deselected at once and no move happened; level.gd is_tap() fixes it (same in the template)
+- level.gd prints "TAPOWL won level N" for web_play; feel re-reviewed 12/13 (design/feel.json)
+- Run: python3 tools/web_play.py tide-pools --url https://muskec06.github.io/tapowl/tide-pools/

@@ -28,3 +28,11 @@
 - Run: python3 tools/export_android.py tide-pools --aab (needs ANDROID_HOME, network)
 - Decision: D-035. Open/issue: one gradle run failed to download the Kotlin plugin (retry
   added); release signing waits for Phase 7
+
+### 04-size-budget — done (eddcddc)
+- Has: tools/size.py (pck_files, web_report, apk_libs, android_report, size_block,
+  budget_warnings, record, markdown); game.json "size" block (manifest SIZE_KEYS); size gate
+  warnings; size tables in the android and web job summaries
+- tide-pools: web download 9.3 MB, Play download 29.1 MB (max ABI); budgets 8 / 20 MB
+- Next step uses: size.py numbers before/after the slim templates; BUDGETS in size.py
+- Decision: D-036. Open/issue: kit bridges (ui_dump, runner...) ship in exports: exclude them
