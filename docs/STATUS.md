@@ -40,7 +40,7 @@ only in GitHub Actions (D-005).
 
 ## Latest handoff notes
 
-### 03-aab-build — done (2c1757a..HASH)
+### 03-aab-build — done (2c1757a..51db2c6)
 - Has: export_android.py --aab (bundletool, bundle_sizes, parse_sizes; android_source.zip,
   build-tools 36.1.0, android-36, bundletool 1.18.3 pinned); android.yml uploads aab-debug,
   AAB size table in the job summary, export logs on failure
