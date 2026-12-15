@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """android_smoke helpers: screen parsing, dp to px, logcat checks (no emulator needed)."""
+import tempfile
 import unittest
+from pathlib import Path
+from unittest import mock
 
 import android_smoke as smoke
 
@@ -44,6 +47,14 @@ class SmokeTest(unittest.TestCase):
                       "E/godot   ( 4242):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)\n")
         self.assertEqual(smoke.problems(gpu, PKG), [])
         self.assertIn("did not start", smoke.problems("", PKG, expect_win=False)[0])
+
+
+    def test_result_file(self):
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(smoke, "run", return_value={"problems": [], "screen": [1, 2, 3]}):
+            self.assertEqual(smoke.main(["g", "--apk", "g.apk", "--out", tmp]), 0)
+            self.assertEqual((Path(tmp) / "result.txt").read_text(),
+                             "PASS android g [1, 2, 3] started, level 1 won\n")
 
 
 if __name__ == "__main__":

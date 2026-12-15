@@ -183,6 +183,7 @@ def main(argv=None):
     jobs = ([(args.id, Path(args.apk))] if args.id else
             [(g, Path(args.apk_dir) / f"{g}.apk") for g in export_android.exportable()])
     failed = False
+    lines = []
     for game_id, apk in jobs:
         out = Path(args.out) / game_id if args.out else None
         try:
@@ -192,8 +193,13 @@ def main(argv=None):
         status = "FAIL" if result["problems"] else "PASS"
         failed |= bool(result["problems"])
         ok = "started" if args.no_play else "started, level 1 won"
-        print(f"{status} android {game_id} {result.get('screen', '')} "
-              f"{'; '.join(result['problems']) or ok}")
+        lines.append(f"{status} android {game_id} {result.get('screen', '')} "
+                     f"{'; '.join(result['problems']) or ok}")
+        print(lines[-1])
+    if args.out:
+        # The CI emulator can hang on shutdown after the test; the workflow reads this file.
+        Path(args.out).mkdir(parents=True, exist_ok=True)
+        (Path(args.out) / "result.txt").write_text("\n".join(lines) + "\n")
     return 1 if failed else 0
 
 

@@ -83,6 +83,10 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Emulator smoke test (start, play level 1)
+        # The emulator now and then hangs on shutdown after the test has finished: the step
+        # time limit cuts that, and the next step judges smoke/result.txt instead.
+        timeout-minutes: 20
+        continue-on-error: true
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 30
@@ -94,6 +98,11 @@ jobs:
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
           script: python3 tools/android_smoke.py --all --apk-dir apk-x86_64 --out smoke
+      - name: Emulator smoke result
+        run: |
+          test -s smoke/result.txt || { echo "no smoke result (emulator did not run the test)"; exit 1; }
+          cat smoke/result.txt
+          ! grep -q '^FAIL' smoke/result.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:
