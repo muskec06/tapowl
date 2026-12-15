@@ -70,3 +70,11 @@ only in GitHub Actions (D-005).
 - tide-pools: web download 9.3 → 4.6 MB; APK 53.2 → 23.0 MB; Play download 29.1 → 13.1 MB
 - Decision: D-038. Open/issue: kit bridges still ship in exports; the CI emulator often
   hangs on shutdown after a passing test (step limit 10 min, judged by smoke/result.txt)
+
+### 07-game-android — done (b1e7ae2..f72787f)
+- Has: kit 0.9.3 flow.gd (back_action, go_back; quit_on_go_back off), android_smoke presses
+  back twice (back_problems, smoke/result.txt), tide-pools on kit 0.9.3
+- tide-pools Android green in run 49502550483 (push run of the same workflow; the nightly
+  cron has not fired yet since android.yml was added: check it in 08)
+- Decision: D-039. Open/issue: templates/scaffold games get the back button from the kit;
+  kit bridges still ship in exports

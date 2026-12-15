@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-4/02-provider-interface
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-4/03-audio-pipeline
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-3-final.md
 **Completed phases:** 0, 1, 2, 3 (tables in docs/history/phase-0.md … phase-3.md)
 
@@ -30,7 +30,7 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-asset-manifest-gate](steps/phase-4/01-asset-manifest-gate.md) | done | fe2bd3a |
-| [02-provider-interface](steps/phase-4/02-provider-interface.md) | pending | |
+| [02-provider-interface](steps/phase-4/02-provider-interface.md) | done | 1eb2009 |
 | [03-audio-pipeline](steps/phase-4/03-audio-pipeline.md) | pending | |
 | [04-art-pipeline](steps/phase-4/04-art-pipeline.md) | pending | |
 | [05-licensed-font](steps/phase-4/05-licensed-font.md) | pending | |
@@ -39,6 +39,15 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | [08-phase-5-plan](steps/phase-4/08-phase-5-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 02-provider-interface — done (1eb2009)
+- Has: tools/providers/ (Provider, Result, ProviderError, registry, get; authored_svg.py
+  check_svg; synth.py presets, headless WAV render; fake.py with TAPOWL_FAKE_PROVIDER_KEY);
+  tools/asset_add.py (add → assets.json entry with sha256); tools/test_providers.py
+- Next step uses: synth provider output (WAV, 22050 Hz mono) as the input to OGG conversion;
+  asset_add.FOLDERS (audio → project/audio/)
+- Run: python3 tools/asset_add.py <id> <provider> <request> [--name N] | --list
+- Decision: D-041
 
 ### 01-asset-manifest-gate — done (fe2bd3a)
 - Has: tools/assets.py (check, fix_checksums, gate, asset_files; KINDS, LICENSES); gate
@@ -55,14 +64,6 @@ Step 06 needs the user's decision (external services, cost, license); without it
   plan); Phase 3 table in docs/history/phase-3.md; report docs/reports/2026-12-15-phase-3-final.md
 - Next step uses: games/<id>/assets.json (schema 1: path, kind, source, license)
 - Open/issue: android nightly cron has not fired yet (only push runs so far)
-
-### 07-game-android — done (b1e7ae2..f72787f)
-- Has: kit 0.9.3 flow.gd (back_action, go_back; quit_on_go_back off), android_smoke presses
-  back twice (back_problems, smoke/result.txt), tide-pools on kit 0.9.3
-- tide-pools Android green in run 49502550483 (push run of the same workflow; the nightly
-  cron has not fired yet since android.yml was added: check it in 08)
-- Decision: D-039. Open/issue: templates/scaffold games get the back button from the kit;
-  kit bridges still ship in exports
 
 ## Tried and dropped
 
