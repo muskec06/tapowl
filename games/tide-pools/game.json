@@ -9,7 +9,7 @@
   "created": "2026-12-14",
   "updated": "2026-12-14",
   "version": "0.1.0",
-  "kit_version": "0.9.5",
+  "kit_version": "0.9.6",
   "locales": [
     "en",
     "tr"
@@ -65,11 +65,11 @@
   },
   "size": {
     "measured": "2026-12-15",
-    "web_total": 15992223,
-    "web_download": 4811256,
+    "web_total": 16016231,
+    "web_download": 4820461,
     "apk": 24161849,
     "aab": 24138787,
     "android_download": 13736815,
-    "audio": 0
+    "audio": 18895
   }
 }

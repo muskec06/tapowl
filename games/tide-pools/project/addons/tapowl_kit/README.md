@@ -31,7 +31,8 @@ inside a scaffolded game (tools/test_kit.py).
   `ui/fonts/fonts.json`, rebuild with `tools/font.py build`) is the theme default and
   `ThemeDB.fallback_font`; the i18n gate fails when a translation uses a glyph it lacks.
 - `feel/feel.gd` (autoload `Feel`): `pop/squash/slide_in/shake/bounce(node)` → Tween or
-  null under reduce motion; `hit_stop(s)`, `screen_shake(trauma)`; `particles(sparkle|burst|
+  null under reduce motion; idle life `drift(node, offset)` / `breathe(node, amount)` (looping
+  tweens, null under reduce motion); `hit_stop(s)`, `screen_shake(trauma)`; `particles(sparkle|burst|
   confetti, parent, at)` (CPUParticles2D, palette colors, self-freeing); `haptic(light|medium|
   heavy)` on Android/iOS only, honoring the haptics setting. Preview: `feel/preview.tscn`.
 - `audio/audio.gd` (autoload `Audio`): Music and SFX buses; `play(name, pitch_jitter)` from an

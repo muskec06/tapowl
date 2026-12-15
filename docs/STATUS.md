@@ -3,7 +3,7 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-4/06-external-providers
+**Next step:** phase-4/07-game-assets (06 waits on the user: external/paid providers)
 **Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-4-interim.md
 **Completed phases:** 0, 1, 2, 3 (tables in docs/history/phase-0.md … phase-3.md)
@@ -35,7 +35,7 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | [04a-art-rules-export-filter](steps/phase-4/04a-art-rules-export-filter.md) | done | b8f3100 |
 | [04b-style-sheet](steps/phase-4/04b-style-sheet.md) | done | eee76d5 |
 | [05-licensed-font](steps/phase-4/05-licensed-font.md) | done | 51ae313 |
-| [06-external-providers](steps/phase-4/06-external-providers.md) | pending | |
+| [06-external-providers](steps/phase-4/06-external-providers.md) | waiting on user | |
 | [07-game-assets](steps/phase-4/07-game-assets.md) | pending | |
 | [08-phase-5-plan](steps/phase-4/08-phase-5-plan.md) | pending | |
 

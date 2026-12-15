@@ -102,12 +102,8 @@ func _add_backdrop() -> void:
 	var band := clampi((level - 1) / 10, 0, BEACH_TINTS.size() - 1)
 	waves.modulate = Color(BEACH_TINTS[band])
 	add_child(waves)
-	if not Feel.reduce_motion():
-		var sway := waves.create_tween().set_loops()
-		sway.tween_property(waves, "position:x", 10.0 * UI.px, 2.4).as_relative() \
-				.set_trans(Tween.TRANS_SINE)
-		sway.tween_property(waves, "position:x", -10.0 * UI.px, 2.4).as_relative() \
-				.set_trans(Tween.TRANS_SINE)
+	# Idle life: the tide sways once the anchors have placed the waves.
+	(func(): Feel.drift(waves, Vector2(12.0 * UI.px, 0), 2.4)).call_deferred()
 
 
 ## The line under the title: a tutorial or a new-mechanic note on its first level.
@@ -248,10 +244,7 @@ func _place_pointer() -> void:
 	if pointer_tween != null:
 		pointer_tween.kill()
 	pointer.position = at
-	if not Feel.reduce_motion():
-		pointer_tween = pointer.create_tween().set_loops()
-		pointer_tween.tween_property(pointer, "position:y", at.y - 8.0 * UI.px, 0.35)
-		pointer_tween.tween_property(pointer, "position:y", at.y, 0.35)
+	pointer_tween = Feel.drift(pointer, Vector2(0, -8.0 * UI.px), 0.35)
 
 
 ## The layout settles over the first frames (and on resize): keep the pointer on target.

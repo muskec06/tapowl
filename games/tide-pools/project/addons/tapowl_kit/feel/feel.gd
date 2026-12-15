@@ -87,6 +87,33 @@ func bounce(node: CanvasItem, height := 30.0, time := 0.4) -> Tween:
 	return t
 
 
+## Idle life: a looping, gentle back-and-forth move by `offset` from the current position
+## (sine in and out, `time` seconds each way). Kill the tween to stop it.
+func drift(node: CanvasItem, offset := Vector2(0, -8), time := 1.2) -> Tween:
+	if reduce_motion():
+		return null
+	var base: Vector2 = node.position
+	var t := node.create_tween().set_loops()
+	t.tween_property(node, "position", base + offset, time).set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(node, "position", base, time).set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_IN_OUT)
+	return t
+
+
+## Idle life: a looping, slow scale pulse around the center (1 + amount at the peak).
+func breathe(node: CanvasItem, amount := 0.04, time := 1.6) -> Tween:
+	if reduce_motion():
+		return null
+	_center_pivot(node)
+	var t := node.create_tween().set_loops()
+	t.tween_property(node, "scale", Vector2.ONE * (1.0 + amount), time) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_property(node, "scale", Vector2.ONE, time).set_trans(Tween.TRANS_SINE) \
+			.set_ease(Tween.EASE_IN_OUT)
+	return t
+
+
 func _center_pivot(node: CanvasItem) -> void:
 	if node is Control:
 		node.pivot_offset = node.size / 2

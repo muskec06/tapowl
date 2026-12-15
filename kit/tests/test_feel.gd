@@ -32,6 +32,15 @@ func _run() -> void:
 		check(node.scale.is_equal_approx(Vector2.ONE), "%s restores scale" % preset)
 		check(node.position.is_equal_approx(Vector2(10, 20)), "%s restores position" % preset)
 
+	for preset in ["drift", "breathe"]:
+		var loop: Tween = feel.call(preset, node, Vector2(0, -6) if preset == "drift" else 0.05, 0.1)
+		check(loop != null and loop.is_valid(), "%s returns a tween" % preset)
+		await create_timer(0.35).timeout
+		check(loop.is_valid() and loop.is_running(), "%s keeps looping" % preset)
+		loop.kill()
+		node.position = Vector2(10, 20)
+		node.scale = Vector2.ONE
+
 	for kind in feel.PARTICLES:
 		var p: CPUParticles2D = feel.particles(kind, root, Vector2(50, 50))
 		check(p != null and p.emitting and p.get_parent() == root, "%s emits" % kind)
@@ -54,6 +63,7 @@ func _run() -> void:
 
 	save.data.settings.reduce_motion = true
 	check(feel.pop(node) == null and node.scale == Vector2.ONE, "reduce motion skips tweens")
+	check(feel.drift(node) == null and feel.breathe(node) == null, "reduce motion skips idle life")
 	feel.screen_shake(1.0)
 	await process_frame
 	check(feel.shake_offset() == Vector2.ZERO, "reduce motion skips screen shake")

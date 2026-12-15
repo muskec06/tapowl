@@ -2,30 +2,6 @@
   "schema": 1,
   "assets": [
     {
-      "path": "synth:tap",
-      "kind": "sfx",
-      "source": "generated in code (kit/audio/synth.gd)",
-      "license": "AGPL-3.0-or-later"
-    },
-    {
-      "path": "synth:pop",
-      "kind": "sfx",
-      "source": "generated in code (kit/audio/synth.gd)",
-      "license": "AGPL-3.0-or-later"
-    },
-    {
-      "path": "synth:success",
-      "kind": "sfx",
-      "source": "generated in code (kit/audio/synth.gd)",
-      "license": "AGPL-3.0-or-later"
-    },
-    {
-      "path": "synth:fail",
-      "kind": "sfx",
-      "source": "generated in code (kit/audio/synth.gd)",
-      "license": "AGPL-3.0-or-later"
-    },
-    {
       "path": "project/art/item.svg",
       "kind": "image",
       "source": "authored for the tapowl sort template (vector, hand-written SVG)",
@@ -136,6 +112,34 @@
       "source": "drawn by hand as SVG for tapowl (scallop from art/shape_0.svg)",
       "license": "AGPL-3.0-or-later",
       "sha256": "c878e44ca859edba83931fb32c3a0bea900ebcde0f73cce806bbdc7ad2cf5196"
+    },
+    {
+      "path": "project/audio/tap.ogg",
+      "kind": "sfx",
+      "source": "rendered from the kit synth preset 'tap' (kit/audio/synth.gd), converted to OGG",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "d044f49dbb36154f9e272f9f2b6e4bcf9da370f72ad7a40e7d50e75d9817cec6"
+    },
+    {
+      "path": "project/audio/pop.ogg",
+      "kind": "sfx",
+      "source": "rendered from the kit synth preset 'pop' (kit/audio/synth.gd), converted to OGG",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "a50c7f65dc21ec171af04c3d0e0c0b114a7fd0c5e2830a10f8b1cc481b8a9fbd"
+    },
+    {
+      "path": "project/audio/success.ogg",
+      "kind": "sfx",
+      "source": "rendered from the kit synth preset 'success' (kit/audio/synth.gd), converted to OGG",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "12ff533401b632f70e88ae5eb8d1aee674099de738457f2ab090e3d0591afd8a"
+    },
+    {
+      "path": "project/audio/fail.ogg",
+      "kind": "sfx",
+      "source": "rendered from the kit synth preset 'fail' (kit/audio/synth.gd), converted to OGG",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "e41823fc8d4a3ebf7dc5ceb8c0c5f7a8623dca1f739200e1c094689a769d8da0"
     }
   ]
 }
