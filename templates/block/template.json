@@ -1,0 +1,13 @@
+{
+  "description": "Block puzzle: cover every cell of the board with the given pieces.",
+  "manifest": {
+    "playtest": {
+      "episodes": 10,
+      "max_steps": 200,
+      "difficulty": {
+        "random_max_win": 1.0,
+        "greedy_min_win": 1.0
+      }
+    }
+  }
+}

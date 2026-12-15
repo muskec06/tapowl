@@ -30,7 +30,15 @@ LEVEL_GATES = ["solvable", "difficulty", "onboarding"]
 
 
 def built():
-    return sorted(p.name for p in TEMPLATES.iterdir() if (p / "project").is_dir())
+    """Templates with scenes: the whole contract applies."""
+    return sorted(p.name for p in TEMPLATES.iterdir()
+                  if (p / "project" / "scenes" / "level.gd").is_file())
+
+
+def in_progress():
+    """Templates being built (rules first, scenes later): only the rules part applies."""
+    return sorted(p.name for p in TEMPLATES.iterdir()
+                  if (p / "project").is_dir() and p.name not in built())
 
 
 def has_levels(name):
@@ -45,6 +53,16 @@ class ContractTest(unittest.TestCase):
     def test_known_templates_are_built(self):
         self.assertIn("sort", built())
         self.assertIn("blank", built())
+
+    def test_rules_part_of_templates_in_progress(self):
+        for name in in_progress():
+            with self.subTest(template=name):
+                folder = TEMPLATES / name
+                for rel in ("template.json", "project/rules/rules.gd", "project/i18n/en.po",
+                            "project/i18n/tr.po", "tests/test_rules.gd"):
+                    self.assertTrue((folder / rel).is_file(), rel)
+                missing = set(RULES_FUNCS) - funcs(folder / "project/rules/rules.gd")
+                self.assertFalse(missing, f"rules.gd lacks {sorted(missing)}")
 
     def test_files_and_functions(self):
         for name in built():
