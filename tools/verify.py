@@ -21,6 +21,7 @@ import kit_sync
 import manifest
 import playtest
 import review
+import style
 import size
 import store
 
@@ -400,16 +401,8 @@ def input_problems(screens, links):
     return problems
 
 
-def luminance(color):
-    """WCAG relative luminance of an 'rrggbb' color."""
-    channels = [int(color[i:i + 2], 16) / 255 for i in (0, 2, 4)]
-    lin = [c / 12.92 if c <= 0.03928 else ((c + 0.055) / 1.055) ** 2.4 for c in channels]
-    return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2]
-
-
-def contrast(fg, bg):
-    hi, lo = sorted((luminance(fg), luminance(bg)), reverse=True)
-    return (hi + 0.05) / (lo + 0.05)
+luminance = style.luminance  # WCAG helpers live in tools/style.py
+contrast = style.contrast
 
 
 def readability_problems(screens):

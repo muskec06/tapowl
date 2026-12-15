@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "colors": {
+    "white": "#ffffff",
+    "black": "#000000",
+    "icon_night": "#24313f",
+    "icon_sky": "#5cc8ff",
+    "icon_cloud": "#e8eef5",
+    "icon_sun": "#ffb454"
+  },
+  "notes": "Write the game's art style here: shapes, strokes, corner radius, mood. Every SVG color must be listed in colors (or come from project/ui/palette.json and items.json).",
+  "contrast": []
+}

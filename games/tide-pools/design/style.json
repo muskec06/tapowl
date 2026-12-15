@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "colors": {
+    "ink": "#14202f",
+    "white": "#ffffff",
+    "black": "#000000",
+    "pool_water": "#7fd6e6",
+    "pool_rim": "#cfe8e4",
+    "pool_stone": "#a89f8e",
+    "sand": "#7a6236",
+    "foam": "#f2dcae",
+    "gate_wood": "#5a3d1e",
+    "gate_light": "#b98a55",
+    "gate_gold": "#ffd166"
+  },
+  "stroke": [3, 4],
+  "radius": 12,
+  "notes": "Flat vector shapes, rounded corners, ink (#14202f) creature symbols on bright item discs; water and sand use soft tints; UI colors come from project/ui/palette.json.",
+  "contrast": [
+    {"fg": "ink", "bg": "items", "min": 3.0, "why": "creature symbols on item colors (WCAG non-text 3:1)"},
+    {"fg": "items", "bg": "background", "min": 3.0, "why": "items on the screen background"},
+    {"fg": "hidden", "bg": "background", "min": 3.0, "why": "hidden items stay visible"}
+  ]
+}

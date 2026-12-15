@@ -21,6 +21,7 @@ from pathlib import Path
 import assets
 import audio
 import providers
+import style
 
 ROOT = Path(__file__).resolve().parent.parent
 FOLDERS = {"image": "art", "sfx": "audio", "music": "audio", "font": "fonts"}
@@ -61,6 +62,11 @@ def add(game_id, provider_name, request, name=None, replace=False, root=ROOT):
                 raise AddError(str(exc)) from None
     else:
         result = provider.make(request, out)
+        if out.suffix == ".svg":
+            off = style.off_palette(game_dir, out)
+            if off:
+                out.unlink()
+                raise AddError(f"{rel}: " + "; ".join(off))
     entry = {"path": rel, "kind": result.kind, "source": result.source,
              "license": result.license, "sha256": assets.sha256(out)}
     data["assets"] = [e for e in data["assets"] if e.get("path") != rel] + [entry]

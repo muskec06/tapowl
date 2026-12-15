@@ -125,6 +125,12 @@ def create(game_id, title, template, theme=None, root=ROOT, today=None):
             if not any((game_dir / folder).iterdir()):
                 (game_dir / folder / ".gitkeep").write_text("")
         (game_dir / "game.json").write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+        if template_info.get("style"):  # template colors and contrast pairs
+            style_path = game_dir / "design" / "style.json"
+            sheet = json.loads(style_path.read_text())
+            sheet["colors"].update(template_info["style"].get("colors", {}))
+            sheet["contrast"] += template_info["style"].get("contrast", [])
+            style_path.write_text(json.dumps(sheet, indent=2, ensure_ascii=False) + "\n")
         if template_info.get("assets"):
             assets_path = game_dir / "assets.json"
             assets = json.loads(assets_path.read_text())

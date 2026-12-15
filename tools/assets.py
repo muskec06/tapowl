@@ -9,7 +9,8 @@ the sha256 of the file. Asset files under project/ (by extension, outside addons
 .godot/) that are not listed fail, and so do listed files that are gone.
 Images: SVGs pass the authored-svg check (self-contained, viewBox, <= 64 KB); rasters are
 at most MAX_RASTER_BYTES and MAX_RASTER_SIDE px; Godot import settings stay lossless
-without mipmaps. Sounds (sfx, music) must be OGG files that pass tools/audio.py check (needs ffprobe;
+without mipmaps; SVG colors come from design/style.json, whose contrast pairs hold
+(tools/style.py; the style sheet is required from stage polish). Sounds (sfx, music) must be OGG files that pass tools/audio.py check (needs ffprobe;
 TAPOWL_REQUIRE_FFMPEG=1 makes its absence an error).
 --fix-checksums writes missing or stale checksums (after a deliberate change of a file).
 """
@@ -24,6 +25,8 @@ import sys
 from pathlib import Path
 
 import audio
+import manifest
+import style
 from providers import authored_svg
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -119,7 +122,19 @@ def check(game_dir):
     for path in asset_files(game_dir):
         if path not in seen:
             problems.append(f"{path}: not listed in assets.json")
+    svgs = [game_dir / e["path"] for e in data["assets"] if isinstance(e, dict)
+            and str(e.get("path", "")).endswith(".svg") and (game_dir / e["path"]).is_file()]
+    problems += style.check(game_dir, required=_from_polish(game_dir), svgs=svgs)
     return problems
+
+
+def _from_polish(game_dir):
+    """True when the game's stage is polish or later (the style sheet is required)."""
+    try:
+        stage = json.loads((Path(game_dir) / "game.json").read_text()).get("stage")
+        return manifest.STAGES.index(stage) >= manifest.STAGES.index("polish")
+    except (OSError, ValueError):
+        return False
 
 
 def image_size(path):

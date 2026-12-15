@@ -83,6 +83,12 @@ class AddTest(unittest.TestCase):
             with self.assertRaisesRegex(asset_add.AddError, "not available"):
                 asset_add.add("add-game", "fake", "a red tile", name="tile", root=self.root)
         with mock.patch.dict(os.environ, {"TAPOWL_FAKE_PROVIDER_KEY": "dummy"}):
+            with self.assertRaisesRegex(asset_add.AddError, "not in design/style.json: #5f3e8c"):
+                asset_add.add("add-game", "fake", "a red tile", name="tile", root=self.root)
+            self.assertFalse((self.game / "project" / "art" / "tile.svg").exists())
+            sheet = json.loads((self.game / "design" / "style.json").read_text())
+            sheet["colors"]["tile"] = "#5f3e8c"
+            (self.game / "design" / "style.json").write_text(json.dumps(sheet))
             entry = asset_add.add("add-game", "fake", "a red tile", name="tile", root=self.root)
         self.assertEqual(entry["license"], "CC0-1.0")
         self.assertEqual(json.loads((self.game / "assets.json").read_text())["assets"][-1], entry)
