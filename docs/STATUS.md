@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-4/01-asset-manifest-gate
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-4/02-provider-interface
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-3-final.md
 **Completed phases:** 0, 1, 2, 3 (tables in docs/history/phase-0.md … phase-3.md)
 
@@ -29,7 +29,7 @@ Step 06 needs the user's decision (external services, cost, license); without it
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-asset-manifest-gate](steps/phase-4/01-asset-manifest-gate.md) | pending | |
+| [01-asset-manifest-gate](steps/phase-4/01-asset-manifest-gate.md) | done | fe2bd3a |
 | [02-provider-interface](steps/phase-4/02-provider-interface.md) | pending | |
 | [03-audio-pipeline](steps/phase-4/03-audio-pipeline.md) | pending | |
 | [04-art-pipeline](steps/phase-4/04-art-pipeline.md) | pending | |
@@ -39,6 +39,15 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | [08-phase-5-plan](steps/phase-4/08-phase-5-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 01-asset-manifest-gate — done (fe2bd3a)
+- Has: tools/assets.py (check, fix_checksums, gate, asset_files; KINDS, LICENSES); gate
+  "assets" in verify.py (from stage content) and manifest.GATES; newgame writes checksums
+- tide-pools: 20 assets (16 files) with sha256, gate pass (14/14)
+- Next step uses: assets.fix_checksums(game_dir), assets.KINDS/LICENSES for provider output
+- Run: python3 tools/assets.py <id> [--fix-checksums] | --all
+- Decision: D-040. Open/issue: kit files (addons/) are not scanned; the kit font (05) needs
+  its own license record
 
 ### 08-phase-4-plan — done (9905fd7)
 - Has: docs/steps/phase-4/01..08 (manifest gate, provider interface, audio, art + export
@@ -54,15 +63,6 @@ Step 06 needs the user's decision (external services, cost, license); without it
   cron has not fired yet since android.yml was added: check it in 08)
 - Decision: D-039. Open/issue: templates/scaffold games get the back button from the kit;
   kit bridges still ship in exports
-
-### 06-slim-template-use — done (ab884ba..82cc242)
-- Has: godot.py (slim_dir, slim_missing, template_env: slim files linked into their own
-  XDG_DATA_HOME); export_web/export_android --stock, report "templates"; slim Android exports
-  are release builds signed with the debug key; size gate fails over budget from verified
-- CI: setup_godot.sh --slim and TAPOWL_REQUIRE_SLIM=1 in ci, web, android
-- tide-pools: web download 9.3 → 4.6 MB; APK 53.2 → 23.0 MB; Play download 29.1 → 13.1 MB
-- Decision: D-038. Open/issue: kit bridges still ship in exports; the CI emulator often
-  hangs on shutdown after a passing test (step limit 10 min, judged by smoke/result.txt)
 
 ## Tried and dropped
 

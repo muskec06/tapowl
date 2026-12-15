@@ -61,3 +61,12 @@ only in GitHub Actions (D-005).
 - Next step uses: custom_template paths from setup_godot.sh --slim; android_source.zip for AAB
 - Decision: D-037. Open/issue: Android needs vulkan=yes to compile in 4.8; text_server_fb
   has no RTL/complex scripts
+
+### 06-slim-template-use — done (ab884ba..82cc242)
+- Has: godot.py (slim_dir, slim_missing, template_env: slim files linked into their own
+  XDG_DATA_HOME); export_web/export_android --stock, report "templates"; slim Android exports
+  are release builds signed with the debug key; size gate fails over budget from verified
+- CI: setup_godot.sh --slim and TAPOWL_REQUIRE_SLIM=1 in ci, web, android
+- tide-pools: web download 9.3 → 4.6 MB; APK 53.2 → 23.0 MB; Play download 29.1 → 13.1 MB
+- Decision: D-038. Open/issue: kit bridges still ship in exports; the CI emulator often
+  hangs on shutdown after a passing test (step limit 10 min, judged by smoke/result.txt)
