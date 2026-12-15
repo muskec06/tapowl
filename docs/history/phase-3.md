@@ -10,3 +10,12 @@
 - Run: python3 tools/export_android.py tide-pools --abi x86_64 (needs ANDROID_HOME)
 - Decision: D-033; tide-pools debug APK 53.2 MB (2 ABIs, stock template)
 - Open/issue: no SDK in the session container; the APK test runs only in android.yml
+
+### 02-emulator-smoke — done (14130e0..550074a)
+- Has: tools/android_smoke.py (run, screen, phone_dp, to_px, problems, godot_errors);
+  android.yml builds x86_64 APKs and runs it on an API 30 AOSP pixel_6 emulator (artifact
+  emulator-smoke: shots + logcat); tide-pools: started, level 1 won in 7 moves
+- Fixes: reconnect adb after Godot (it stops adb on exit); 30 s idle + relaunch on a fresh
+  emulator; 15 s after the banner before taps; AOSP image (Google APIs one too slow)
+- Run: python3 tools/android_smoke.py <id> --apk FILE (needs a running emulator)
+- Decision: D-034. Open/issue: no menu log line in exports (fixed wait); back button (07)
