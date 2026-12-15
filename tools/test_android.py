@@ -29,6 +29,17 @@ class PresetTest(unittest.TestCase):
         self.assertIn("architectures/x86_64=true", emulator)
         self.assertIn("architectures/arm64-v8a=false", emulator)
 
+    def test_aab_preset_and_sizes(self):
+        text = export_android.preset_text(DATA, aab=True)
+        self.assertIn("gradle_build/use_gradle_build=true", text)
+        self.assertIn("gradle_build/export_format=1", text)
+        self.assertIn("gradle_build/export_format=0", export_android.preset_text(DATA))
+        self.assertEqual(export_android.parse_sizes("ABI,MIN,MAX\narm64-v8a,100,120\n"
+                                                    "armeabi-v7a,90,99\n"),
+                         {"arm64-v8a": 120, "armeabi-v7a": 99})
+        with self.assertRaises(export_android.ExportError):
+            export_android.parse_sizes("garbage")
+
     def test_bad_input(self):
         with self.assertRaises(export_android.ExportError):
             export_android.preset_text(DATA, ["mips"])

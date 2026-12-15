@@ -45,10 +45,10 @@ jobs:
           key: godot-android-${{ hashFiles('tools/godot-version.json') }}
       - name: Setup Godot and Android templates
         run: tools/setup_godot.sh --android
-      - name: Pinned build-tools (SDK from the runner image)
+      - name: Pinned build-tools and platform (SDK from the runner image)
         run: |
-          BT=$(python3 -c "import json; print(json.load(open('tools/godot-version.json'))['android']['build_tools'])")
-          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$BT" > /dev/null
+          pin() { python3 -c "import json,sys; print(json.load(open('tools/godot-version.json'))['android'][sys.argv[1]])" "$1"; }
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "build-tools;$(pin build_tools)" "platforms;$(pin platform)" > /dev/null
       - name: Android export tests
         run: python3 -m unittest discover -s tools -p "test_android.py" -v
       - name: Debug APKs of verified+ games
@@ -63,6 +63,20 @@ jobs:
         with:
           name: apk-debug
           path: apk/
+          retention-days: 14
+      - name: App Bundles (gradle build, bundletool sizes)
+        run: python3 tools/export_android.py --all --aab --out aab
+      - name: AAB sizes
+        run: |
+          python3 -c "import json
+          for r in json.load(open('aab/sizes.json')):
+              d = ', '.join(f'{a} {n / 1048576:.1f} MB' for a, n in r['download'].items())
+              print(f\"| {r['id']} | {r['bytes'] / 1048576:.1f} MB | {d} |\")" > aab-rows.md
+          { echo "| Game | AAB | Download per ABI |"; echo "| --- | --- | --- |"; cat aab-rows.md; } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aab-debug
+          path: aab/
           retention-days: 14
       - name: Emulator APKs (x86_64)
         run: python3 tools/export_android.py --all --abi x86_64 --out apk-x86_64

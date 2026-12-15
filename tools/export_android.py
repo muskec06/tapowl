@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Export games as Android APKs (non-gradle, debug-signed).
 
-Usage: python3 tools/export_android.py <id> [--out DIR] [--abi ABI ...] [--release]
-       python3 tools/export_android.py --all --out DIR [--abi ABI ...]
+Usage: python3 tools/export_android.py <id> [--out DIR] [--abi ABI ...] [--release] [--aab]
+       python3 tools/export_android.py --all --out DIR [--abi ABI ...] [--aab]
 <id>: export one game to DIR/<id>.apk (default $TAPOWL_CACHE/android).
 --all: every game at stage "verified" or later.
 --abi: arm64-v8a, armeabi-v7a, x86_64 (emulator), x86; default arm64-v8a armeabi-v7a.
 --release: release template, still signed with the debug key (no release key before
 Phase 7, D-006).
+--aab: Android App Bundle through Godot's gradle build (android_source.zip installed into
+the temporary copy; Gradle and its libraries download from the network), then the pinned
+bundletool builds the device APK set from it and reports download sizes per ABI.
 Needs: tools/setup_godot.sh --android, an Android SDK in $ANDROID_HOME with the pinned
 build-tools, and Java ($JAVA_HOME or java on PATH). The project is copied to a temporary
 folder with a generated Android preset, so the game folder is never changed.
@@ -18,9 +21,11 @@ import json
 import os
 import re
 import shutil
+import hashlib
 import subprocess
 import sys
 import tempfile
+import urllib.request
 from pathlib import Path
 
 import godot
@@ -42,10 +47,10 @@ def cache_dir():
     return Path(os.environ.get("TAPOWL_CACHE", Path.home() / ".cache" / "tapowl"))
 
 
-def template_path(release=False):
+def template_path(release=False, name=None):
     version = godot.pinned()["version"].replace("-", ".")
     data = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local" / "share"))
-    name = "android_release.apk" if release else "android_debug.apk"
+    name = name or ("android_release.apk" if release else "android_debug.apk")
     return data / "godot" / "export_templates" / version / name
 
 
@@ -67,20 +72,23 @@ def java_home():
     return Path(java).resolve().parent.parent if java else None
 
 
-def missing(release=False):
+def missing(release=False, aab=False):
     """What is missing to export, as a list of short reasons (empty when ready)."""
     out = []
     if not godot.binary_path().exists():
         out.append("Godot not installed (tools/setup_godot.sh)")
-    if not template_path(release).exists():
-        out.append(f"Android template missing at {template_path(release)} "
-                   "(setup_godot.sh --android)")
+    template = template_path(release, "android_source.zip" if aab else None)
+    if not template.exists():
+        out.append(f"Android template missing at {template} (setup_godot.sh --android)")
     sdk = sdk_path()
     if sdk is None:
         out.append("ANDROID_HOME is not set")
     elif not (sdk / "build-tools" / build_tools() / "apksigner").exists():
         out.append(f"build-tools {build_tools()} missing in {sdk} "
                    f"(sdkmanager \"build-tools;{build_tools()}\")")
+    elif aab and not (sdk / "platforms" / godot.pinned()["android"]["platform"]).exists():
+        platform = godot.pinned()["android"]["platform"]
+        out.append(f"{platform} missing in {sdk} (sdkmanager \"platforms;{platform}\")")
     if java_home() is None or not shutil.which("keytool"):
         out.append("Java (JAVA_HOME and keytool) not found")
     return out
@@ -100,8 +108,9 @@ def version_code(version):
     return major * 10000 + minor * 100 + patch
 
 
-def preset_text(data, abis=DEFAULT_ABIS):
-    """export_presets.cfg with one Android preset for the game manifest `data`."""
+def preset_text(data, abis=DEFAULT_ABIS, aab=False):
+    """export_presets.cfg with one Android preset for the game manifest `data`.
+    aab: gradle build with the App Bundle format (export_format 1)."""
     unknown = set(abis) - set(ABIS)
     if unknown or not abis:
         raise ExportError(f"unknown or no ABI: {sorted(unknown)}; one of {', '.join(ABIS)}")
@@ -111,7 +120,8 @@ def preset_text(data, abis=DEFAULT_ABIS):
         'name="Android"', 'platform="Android"', "runnable=true",
         'export_filter="all_resources"', 'include_filter=""', 'exclude_filter=""',
         'export_path=""', "", "[preset.0.options]", "",
-        "gradle_build/use_gradle_build=false",
+        f"gradle_build/use_gradle_build={'true' if aab else 'false'}",
+        f"gradle_build/export_format={1 if aab else 0}",
     ]
     lines += [f"architectures/{abi}={'true' if abi in abis else 'false'}" for abi in ABIS]
     lines += [
@@ -160,41 +170,90 @@ def editor_settings(config_home):
         f'[gd_resource type="EditorSettings" format=3]\n\n[resource]\n{body}\n')
 
 
-def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=None):
-    """Export games/<id> to out/<id>.apk; return a size report dict."""
-    problems = missing(release)
+def bundletool():
+    """The pinned bundletool jar, downloaded once into the cache and checked."""
+    pin = godot.pinned()["android"]["bundletool"]
+    path = cache_dir() / "bundletool" / f"bundletool-{pin['version']}.jar"
+    if not path.exists() or hashlib.sha256(path.read_bytes()).hexdigest() != pin["sha256"]:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        req = urllib.request.Request(pin["url"], headers={"User-Agent": "tapowl-setup"})
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            data = resp.read()
+        if hashlib.sha256(data).hexdigest() != pin["sha256"]:
+            raise ExportError("bundletool checksum mismatch")
+        path.write_bytes(data)
+    return path
+
+
+def parse_sizes(csv_text):
+    """bundletool get-size CSV (ABI,MIN,MAX) -> {abi: max download bytes}."""
+    rows = [line.split(",") for line in csv_text.strip().splitlines()]
+    if not rows or [c.upper() for c in rows[0][-2:]] != ["MIN", "MAX"]:
+        raise ExportError(f"unexpected bundletool size output: {csv_text[:200]!r}")
+    return {row[0]: int(row[-1]) for row in rows[1:]}
+
+
+def bundle_sizes(aab):
+    """Build the device APK set from an AAB (proves it is valid); return per-ABI sizes."""
+    jar = str(bundletool())
+    with tempfile.TemporaryDirectory() as tmp:
+        apks = Path(tmp) / "app.apks"
+        steps = [
+            ["build-apks", f"--bundle={aab}", f"--output={apks}", f"--ks={debug_keystore()}",
+             f"--ks-pass=pass:{KEY_PASS}", f"--ks-key-alias={KEY_ALIAS}",
+             f"--key-pass=pass:{KEY_PASS}"],
+            ["get-size", "total", f"--apks={apks}", "--dimensions=ABI"],
+        ]
+        for args in steps:
+            proc = subprocess.run(["java", "-jar", jar, *args], capture_output=True, text=True,
+                                  timeout=600)
+            if proc.returncode != 0:
+                raise ExportError(f"bundletool {args[0]} failed: {proc.stderr.strip()[-400:]}")
+        return parse_sizes(proc.stdout)
+
+
+def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=None,
+           aab=False):
+    """Export games/<id> to out/<id>.apk (or .aab); return a size report dict."""
+    problems = missing(release, aab)
     if problems:
         raise ExportError("; ".join(problems))
     game_dir = Path(root) / "games" / game_id
     data = manifest.load(game_dir / "game.json")
     out = Path(out or cache_dir() / "android").resolve()
     out.mkdir(parents=True, exist_ok=True)
-    apk = out / f"{game_id}.apk"
+    apk = out / f"{game_id}.{'aab' if aab else 'apk'}"
     apk.unlink(missing_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         project = Path(tmp) / "project"
         shutil.copytree(game_dir / "project", project,
                         ignore=shutil.ignore_patterns("build", "export_presets.cfg"))
-        (project / "export_presets.cfg").write_text(preset_text(data, abis))
+        (project / "export_presets.cfg").write_text(preset_text(data, abis, aab))
         editor_settings(Path(tmp) / "config")
         env = {"XDG_CONFIG_HOME": str(Path(tmp) / "config")}
         mode = "--export-release" if release else "--export-debug"
+        export_args = [mode, "Android", str(apk)]
+        if aab:
+            export_args = ["--install-android-build-template"] + export_args
         texts = []
-        for args in (["--import"], [mode, "Android", str(apk)]):
-            code, text = godot.run(args, project, timeout=900, env=env)
+        for args in (["--import"], export_args):
+            code, text = godot.run(args, project, timeout=1800, env=env)
             texts.append(text)
             errors = godot.error_lines(text)
             if code != 0 or errors:
                 if log:
                     Path(log).write_text("\n".join(texts))
-                raise ExportError(f"godot {args[0]} failed (code {code}): {errors[:5]}")
+                raise ExportError(f"godot {' '.join(args[:2])} failed (code {code}): {errors[:5]}")
     if log:
         Path(log).parent.mkdir(parents=True, exist_ok=True)
         Path(log).write_text("\n".join(texts))
     if not apk.exists():
-        raise ExportError("export produced no APK")
-    return {"id": game_id, "apk": str(apk), "bytes": apk.stat().st_size,
-            "abis": list(abis), "release": release}
+        raise ExportError(f"export produced no {apk.suffix[1:].upper()}")
+    report = {"id": game_id, "apk": str(apk), "bytes": apk.stat().st_size,
+              "abis": list(abis), "release": release, "format": apk.suffix[1:]}
+    if aab:
+        report["download"] = bundle_sizes(apk)
+    return report
 
 
 def exportable(root=ROOT):
@@ -211,6 +270,7 @@ def main(argv=None):
     parser.add_argument("--out")
     parser.add_argument("--abi", nargs="+", default=list(DEFAULT_ABIS), choices=ABIS)
     parser.add_argument("--release", action="store_true")
+    parser.add_argument("--aab", action="store_true", help="App Bundle via the gradle build")
     args = parser.parse_args(argv)
     if bool(args.id) == args.all:
         parser.error("give a game id or --all")
@@ -219,9 +279,12 @@ def main(argv=None):
     try:
         for game_id in ids:
             log = ROOT / "games" / game_id / "build" / "logs" / "android.log"
-            report = export(game_id, args.out, abis=args.abi, release=args.release, log=log)
+            report = export(game_id, args.out, abis=args.abi, release=args.release, log=log,
+                            aab=args.aab)
             reports.append(report)
-            print(f"{game_id}: {report['bytes'] / 1024 / 1024:.1f} MB {report['apk']}")
+            extra = "".join(f", {abi} download {n / 1048576:.1f} MB"
+                            for abi, n in report.get("download", {}).items())
+            print(f"{game_id}: {report['bytes'] / 1048576:.1f} MB {report['apk']}{extra}")
     except (ExportError, manifest.ManifestError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
