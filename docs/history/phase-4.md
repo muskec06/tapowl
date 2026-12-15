@@ -19,3 +19,12 @@
   asset_add.FOLDERS (audio → project/audio/)
 - Run: python3 tools/asset_add.py <id> <provider> <request> [--name N] | --list
 - Decision: D-041
+
+### 03-audio-pipeline — done (1b43a40)
+- Has: tools/audio.py (convert, check, probe, peak_db; RATE, PEAK_DB, MAX_SECONDS); assets
+  gate checks OGG sounds; asset_add converts sound output to OGG; size block "audio";
+  kit 0.9.4 audio.gd (_load_source, kit_table fallback, OGG music loop); CI installs ffmpeg
+- Kit test plays an OGG headless (tools/test_kit.py writes res://audio/kit_test.ogg)
+- Run: python3 tools/audio.py convert SRC DST.ogg [--kind music] | check FILE.ogg
+- Decision: D-042. Open/issue: tide-pools still on kit 0.9.3 (syncs in 07); ffmpeg from the
+  runner's apt (version printed in CI, not pinned further)

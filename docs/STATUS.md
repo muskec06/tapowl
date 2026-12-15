@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-4/05-licensed-font
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-4/06-external-providers
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-4-interim.md
 **Completed phases:** 0, 1, 2, 3 (tables in docs/history/phase-0.md … phase-3.md)
 
@@ -34,12 +34,21 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | [03-audio-pipeline](steps/phase-4/03-audio-pipeline.md) | done | 1b43a40 |
 | [04a-art-rules-export-filter](steps/phase-4/04a-art-rules-export-filter.md) | done | b8f3100 |
 | [04b-style-sheet](steps/phase-4/04b-style-sheet.md) | done | eee76d5 |
-| [05-licensed-font](steps/phase-4/05-licensed-font.md) | pending | |
+| [05-licensed-font](steps/phase-4/05-licensed-font.md) | done | 51ae313 |
 | [06-external-providers](steps/phase-4/06-external-providers.md) | pending | |
 | [07-game-assets](steps/phase-4/07-game-assets.md) | pending | |
 | [08-phase-5-plan](steps/phase-4/08-phase-5-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 05-licensed-font — done (51ae313)
+- Has: kit 0.9.5 kit/ui/fonts (nunito.ttf: Nunito 700 subset 30 KB, OFL.txt, fonts.json,
+  .import); UI.load_font() → theme default + ThemeDB.fallback_font; tools/font.py (build,
+  cmap, missing, check_project); gate_i18n fails on glyphs the kit font lacks
+- Next step uses: font.cmap(path), font.missing(texts, points), kit/ui/fonts/fonts.json
+- Run: python3 tools/font.py check [<id>] | build <source.ttf> (fonttools 4.55.3, dev only)
+- Decision: D-045. tide-pools hint text lost "→" (not in Nunito); web download +20 KB
+- Open/issue: source fetched from google/fonts main (sha256 pinned in fonts.json)
 
 ### 04b-style-sheet — done (eee76d5)
 - Has: tools/style.py (load, check, off_palette, resolve, contrast, luminance; verify uses
@@ -58,15 +67,6 @@ Step 06 needs the user's decision (external services, cost, license); without it
   4.6 MB; feel re-reviewed 12/13; 14/14 gates
 - Next step uses: authored_svg.check_svg, kit ui palette.json, verify.contrast(fg, bg)
 - Decision: D-043
-
-### 03-audio-pipeline — done (1b43a40)
-- Has: tools/audio.py (convert, check, probe, peak_db; RATE, PEAK_DB, MAX_SECONDS); assets
-  gate checks OGG sounds; asset_add converts sound output to OGG; size block "audio";
-  kit 0.9.4 audio.gd (_load_source, kit_table fallback, OGG music loop); CI installs ffmpeg
-- Kit test plays an OGG headless (tools/test_kit.py writes res://audio/kit_test.ogg)
-- Run: python3 tools/audio.py convert SRC DST.ogg [--kind music] | check FILE.ogg
-- Decision: D-042. Open/issue: tide-pools still on kit 0.9.3 (syncs in 07); ffmpeg from the
-  runner's apt (version printed in CI, not pinned further)
 
 ## Tried and dropped
 
