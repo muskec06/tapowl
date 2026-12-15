@@ -42,3 +42,11 @@
   design/review.json 26/30 (hook 3); TR title "Gelgit Havuzları"; idea 0001 removed
 - Next step uses: greybox: hidden items and locked tube via template flags
 - Open/issue: reviewer: weak hook after level 24; add a visible meta reward
+
+### demo — done (0697917)
+- Link: https://muskec06.github.io/tapowl/tide-pools/ (site index lists it as sort · demo)
+- Pages run at 390x844 (web_play --url): level 1 solved in 7 moves, 3 stars, no console errors
+- Export: web 32.5 MB (wasm 32.0 MB, pck 0.15 MB); store screenshots 0.3 MB
+- Next: release only on the user's decision (stage.py never advances demo → release)
+- Open/issue: hook/meta reward (beach collection) from the brief review; idle life not seen
+  by the feel reviewer; kit_sync uid churn; wasm size is the engine (Phase 3 size work)

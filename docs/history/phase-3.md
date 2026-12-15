@@ -19,3 +19,12 @@
   emulator; 15 s after the banner before taps; AOSP image (Google APIs one too slow)
 - Run: python3 tools/android_smoke.py <id> --apk FILE (needs a running emulator)
 - Decision: D-034. Open/issue: no menu log line in exports (fixed wait); back button (07)
+
+### 03-aab-build — done (2c1757a..51db2c6)
+- Has: export_android.py --aab (bundletool, bundle_sizes, parse_sizes; android_source.zip,
+  build-tools 36.1.0, android-36, bundletool 1.18.3 pinned); android.yml uploads aab-debug,
+  AAB size table in the job summary, export logs on failure
+- tide-pools AAB 53.1 MB; Play download arm64-v8a 26.3 MB, armeabi-v7a 29.1 MB
+- Run: python3 tools/export_android.py tide-pools --aab (needs ANDROID_HOME, network)
+- Decision: D-035. Open/issue: one gradle run failed to download the Kotlin plugin (retry
+  added); release signing waits for Phase 7

@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-3/06-slim-template-use
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-3/07-game-android
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-3-interim.md
 **Completed phases:** 0, 1, 2 (tables in docs/history/phase-0.md, phase-1.md, phase-2.md)
 
@@ -34,11 +34,19 @@ only in GitHub Actions (D-005).
 | [03-aab-build](steps/phase-3/03-aab-build.md) | done | 2c1757a |
 | [04-size-budget](steps/phase-3/04-size-budget.md) | done | eddcddc |
 | [05-slim-template-build](steps/phase-3/05-slim-template-build.md) | done | 9abe843 |
-| [06-slim-template-use](steps/phase-3/06-slim-template-use.md) | pending | |
+| [06-slim-template-use](steps/phase-3/06-slim-template-use.md) | done | ab884ba |
 | [07-game-android](steps/phase-3/07-game-android.md) | pending | |
 | [08-phase-4-plan](steps/phase-3/08-phase-4-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 06-slim-template-use — done (ab884ba..HASH)
+- Has: godot.py (slim_dir, slim_missing, template_env: slim files linked into their own
+  XDG_DATA_HOME); export_web/export_android --stock, report "templates"; slim Android exports
+  are release builds signed with the debug key; size gate fails over budget from verified
+- CI: setup_godot.sh --slim and TAPOWL_REQUIRE_SLIM=1 in ci, web, android
+- tide-pools: web download 9.3 → 4.6 MB; APK 53.2 → 23.0 MB; Play download 29.1 → 13.1 MB
+- Decision: D-038. Open/issue: kit bridges still ship in exports
 
 ### 05-slim-template-build — done (9abe843..59c1e44)
 - Has: tools/slim/profile.json (flags/modules with reasons), tools/slim/scons_args.py (args,
@@ -56,15 +64,6 @@ only in GitHub Actions (D-005).
 - tide-pools: web download 9.3 MB, Play download 29.1 MB (max ABI); budgets 8 / 20 MB
 - Next step uses: size.py numbers before/after the slim templates; BUDGETS in size.py
 - Decision: D-036. Open/issue: kit bridges (ui_dump, runner...) ship in exports: exclude them
-
-### 03-aab-build — done (2c1757a..51db2c6)
-- Has: export_android.py --aab (bundletool, bundle_sizes, parse_sizes; android_source.zip,
-  build-tools 36.1.0, android-36, bundletool 1.18.3 pinned); android.yml uploads aab-debug,
-  AAB size table in the job summary, export logs on failure
-- tide-pools AAB 53.1 MB; Play download arm64-v8a 26.3 MB, armeabi-v7a 29.1 MB
-- Run: python3 tools/export_android.py tide-pools --aab (needs ANDROID_HOME, network)
-- Decision: D-035. Open/issue: one gradle run failed to download the Kotlin plugin (retry
-  added); release signing waits for Phase 7
 
 ## Tried and dropped
 
