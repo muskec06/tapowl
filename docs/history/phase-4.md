@@ -1,10 +1,10 @@
 
 
-### 04b-style-sheet — done (eee76d5)
-- Has: tools/style.py (load, check, off_palette, resolve, contrast, luminance; verify uses
-  them); assets.check runs style checks (required from polish); asset_add rejects
-  off-palette SVGs; scaffold design/style.json; templates/sort template.json "style"
-- tide-pools: design/style.json (11 art colors, 3 contrast pairs), 16 SVGs pass
-- Run: python3 tools/style.py <id>
-- Decision: D-044. Open/issue: colors set in GDScript (BEACH_TINTS, modulate) are not
-  checked, only SVG files
+### 05-licensed-font — done (51ae313)
+- Has: kit 0.9.5 kit/ui/fonts (nunito.ttf: Nunito 700 subset 30 KB, OFL.txt, fonts.json,
+  .import); UI.load_font() → theme default + ThemeDB.fallback_font; tools/font.py (build,
+  cmap, missing, check_project); gate_i18n fails on glyphs the kit font lacks
+- Next step uses: font.cmap(path), font.missing(texts, points), kit/ui/fonts/fonts.json
+- Run: python3 tools/font.py check [<id>] | build <source.ttf> (fonttools 4.55.3, dev only)
+- Decision: D-045. tide-pools hint text lost "→" (not in Nunito); web download +20 KB
+- Open/issue: source fetched from google/fonts main (sha256 pinned in fonts.json)

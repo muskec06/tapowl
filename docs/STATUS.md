@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/01-template-contract
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/02-block-rules-solver
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-4-final.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -30,7 +30,7 @@ user (external/paid services) and runs when the user decides.
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-template-contract](steps/phase-5/01-template-contract.md) | pending | |
+| [01-template-contract](steps/phase-5/01-template-contract.md) | done | 18bc766 |
 | [02-block-rules-solver](steps/phase-5/02-block-rules-solver.md) | pending | |
 | [03-block-generator](steps/phase-5/03-block-generator.md) | pending | |
 | [04-block-scenes](steps/phase-5/04-block-scenes.md) | pending | |
@@ -42,6 +42,16 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 01-template-contract — done (18bc766)
+- Has: templates/README.md (template contract); tools/test_templates.py (built(),
+  has_levels(), contract checks, headless BASE_GATES + LEVEL_GATES per template);
+  kit 0.9.7 bridge/levels_dump.gd (generator summary() or scalars); levels.columns()
+- Next step uses: the contract table and rules functions; test_templates picks up
+  templates/block automatically once it has project/
+- Run: python3 -m unittest discover -s tools -q (test_templates)
+- Decision: D-046. Fixed: sort template HINT_TEXT used "→" (not in the kit font)
+- Open/issue: tide-pools stays on kit 0.9.6 (bridge-only change; sync with its next step)
 
 ### 08-phase-5-plan — done (d4e5c96)
 - Has: docs/steps/phase-5/01..10 (template contract; block rules/generator/scenes; merge
@@ -60,15 +70,6 @@ user (external/paid services) and runs when the user decides.
 - Run: python3 tools/verify.py tide-pools (14/14)
 - Decision: 06-external-providers waits on the user (external/paid service choice)
 - Open/issue: android nightly cron still unconfirmed; GDScript-set colors not style-checked
-
-### 05-licensed-font — done (51ae313)
-- Has: kit 0.9.5 kit/ui/fonts (nunito.ttf: Nunito 700 subset 30 KB, OFL.txt, fonts.json,
-  .import); UI.load_font() → theme default + ThemeDB.fallback_font; tools/font.py (build,
-  cmap, missing, check_project); gate_i18n fails on glyphs the kit font lacks
-- Next step uses: font.cmap(path), font.missing(texts, points), kit/ui/fonts/fonts.json
-- Run: python3 tools/font.py check [<id>] | build <source.ttf> (fonttools 4.55.3, dev only)
-- Decision: D-045. tide-pools hint text lost "→" (not in Nunito); web download +20 KB
-- Open/issue: source fetched from google/fonts main (sha256 pinned in fonts.json)
 
 ## Tried and dropped
 
