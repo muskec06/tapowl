@@ -46,7 +46,7 @@ msgid "HINT"
 msgstr "İpucu"
 
 msgid "HINT_TEXT"
-msgstr "%d → %d taşı"
+msgstr "%d. tüpten %d. tüpe taşı"
 
 msgid "UNDO_N"
 msgstr "Geri al (%d)"

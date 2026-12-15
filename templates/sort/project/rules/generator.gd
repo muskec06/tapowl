@@ -34,6 +34,14 @@ static func params(level: int) -> Dictionary:
 	return {"colors": row[1], "empties": row[2], "capacity": row[3]}
 
 
+## Row for tools/levels.py (kit bridge levels_dump.gd).
+static func summary(level: int, gen: Dictionary) -> Dictionary:
+	return {"colors": params(level).colors, "tubes": gen.containers.size(),
+			"capacity": gen.capacity, "steps": gen.steps,
+			"branching": snappedf(gen.branching, 0.1), "nodes": gen.nodes,
+			"attempts": gen.attempts}
+
+
 static func band_start(level: int) -> int:
 	return mini(BAND_FIRST + int(floor(BAND_SLOPE * (level - 1))), BAND_CAP)
 

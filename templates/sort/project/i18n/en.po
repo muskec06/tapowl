@@ -46,7 +46,7 @@ msgid "HINT"
 msgstr "Hint"
 
 msgid "HINT_TEXT"
-msgstr "Move %d → %d"
+msgstr "Move tube %d to tube %d"
 
 msgid "UNDO_N"
 msgstr "Undo (%d)"

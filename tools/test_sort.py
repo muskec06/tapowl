@@ -1,5 +1,8 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Sort template: scaffold a sort game, run its rules tests, bots and gates headless."""
+"""Sort template specifics: fixtures, web plan, touch play, levels table, bots.
+
+The gates every template passes run in tools/test_templates.py.
+"""
 import json
 import os
 import re
@@ -14,7 +17,6 @@ import godot
 import levels
 import newgame
 import playtest
-import verify
 import web_play
 
 REQUIRED = os.environ.get("TAPOWL_REQUIRE_GODOT") == "1"
@@ -78,14 +80,6 @@ class HeadlessTest(unittest.TestCase):
     @classmethod
     def tearDownClass(cls):
         cls.tmp.cleanup()
-
-    def test_gates_on_30_levels(self):
-        out = []
-        results = verify.verify("sort-game",
-                                ["launch", "rules", "solvable", "difficulty", "size",
-                                 "input", "onboarding", "readability"],
-                           root=self.root, out=_Lines(out))
-        self.assertEqual(set(results.values()), {"pass"}, "".join(out))
 
     def test_web_plan_solves_level_1(self):
         plan = web_play.make_plan("sort-game", root=self.root)

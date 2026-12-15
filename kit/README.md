@@ -88,6 +88,6 @@ never mutate their input and never touch nodes, time or global randomness.
 - `bridge/onboarding.gd`: presses only `level.onboarding_target()` on level 1 until the screen asks
   for the result; prints `ONBOARDING {finished, won, presses, reason}` (onboarding gate).
   Level screens implement `onboarding_target() -> Control` (null when no hint is shown).
-- `bridge/levels_dump.gd`: prints `LEVEL {json}` per level from a game's `res://rules/generator.gd`
-  (`generate(level)`, `params(level)`); read by `tools/levels.py <id> --dump N`.
 - Driven by `python3 tools/playtest.py <id> --bot <name> [--episodes N]`.
+- `bridge/levels_dump.gd`: `LEVEL {json}` per generated level for `tools/levels.py <id> --dump N`; the row
+  is the generator's `summary(level, generated)` or else its scalar params and generated values.
