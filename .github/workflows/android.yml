@@ -27,6 +27,7 @@ jobs:
     env:
       TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
       TAPOWL_REQUIRE_ANDROID: "1"
+      TAPOWL_REQUIRE_SLIM: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -44,7 +45,7 @@ jobs:
             ~/.local/share/godot/export_templates
           key: godot-android-${{ hashFiles('tools/godot-version.json') }}
       - name: Setup Godot and Android templates
-        run: tools/setup_godot.sh --android
+        run: tools/setup_godot.sh --android --slim
       - name: Pinned build-tools and platform (SDK from the runner image)
         run: |
           pin() { python3 -c "import json,sys; print(json.load(open('tools/godot-version.json'))['android'][sys.argv[1]])" "$1"; }

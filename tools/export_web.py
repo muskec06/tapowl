@@ -1,12 +1,13 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Export games for the web (single-threaded, Compatibility renderer).
 
-Usage: python3 tools/export_web.py <id> [--out DIR]
-       python3 tools/export_web.py --site DIR [--fixture]
+Usage: python3 tools/export_web.py <id> [--out DIR] [--stock]
+       python3 tools/export_web.py --site DIR [--fixture] [--stock]
 <id>: export one game to DIR (default $TAPOWL_CACHE/web/<id>, outside the repo).
 --site: export every game at stage "demo" or later into DIR/<id>/ and write
 DIR/index.html from the registry; --fixture adds a scaffolded blank game.
-Needs the web template: tools/setup_godot.sh --web
+Uses the slim release template when downloaded (tools/setup_godot.sh --slim, D-038),
+else, or with --stock, the stock one (tools/setup_godot.sh --web).
 """
 
 import argparse
@@ -43,11 +44,16 @@ def default_out(game_id):
     return cache / "web" / game_id
 
 
-def export(game_id, out=None, root=ROOT, log=None):
-    """Export games/<id>/project to out/index.html; return a size report dict."""
+def export(game_id, out=None, root=ROOT, log=None, stock=False):
+    """Export games/<id>/project to out/index.html; return a size report dict.
+    stock: use the stock template even when the slim one is downloaded."""
     if not godot.binary_path().exists():
         raise ExportError("Godot not installed (tools/setup_godot.sh)")
-    if not template_path().exists():
+    try:
+        env, kind = godot.template_env(stock)
+    except FileNotFoundError as exc:
+        raise ExportError(str(exc)) from None
+    if kind == "stock" and not template_path().exists():
         raise ExportError(f"web template missing at {template_path()} (setup_godot.sh --web)")
     game_dir = Path(root) / "games" / game_id
     manifest.load(game_dir / "game.json")
@@ -58,7 +64,7 @@ def export(game_id, out=None, root=ROOT, log=None):
     project = game_dir / "project"
     texts = []
     for args in (["--import"], ["--export-release", "Web", str(out / "index.html")]):
-        code, text = godot.run(args, project=project, timeout=600)
+        code, text = godot.run(args, project=project, timeout=600, env=env)
         texts.append(text)
         errors = godot.error_lines(text)
         if code != 0 or errors:
@@ -71,7 +77,8 @@ def export(game_id, out=None, root=ROOT, log=None):
         raise ExportError("export produced no index.html/index.pck")
     files = {p.name: p.stat().st_size for p in out.iterdir() if p.is_file()}
     return {"id": game_id, "out": str(out), "bytes": sum(files.values()),
-            "wasm": files.get("index.wasm", 0), "pck": files.get("index.pck", 0)}
+            "wasm": files.get("index.wasm", 0), "pck": files.get("index.pck", 0),
+            "templates": kind}
 
 
 def index_page(entries):
@@ -102,20 +109,20 @@ small {{ color: #666; }}
 """
 
 
-def build_site(site, root=ROOT, fixture=False):
+def build_site(site, root=ROOT, fixture=False, stock=False):
     site = Path(site)
     site.mkdir(parents=True, exist_ok=True)
     demo = manifest.STAGES.index("demo")
     games = [g for g in registry.load_games(root) if manifest.STAGES.index(g["stage"]) >= demo]
     entries, reports = [], []
     for g in games:
-        reports.append(export(g["id"], site / g["id"], root))
+        reports.append(export(g["id"], site / g["id"], root, stock=stock))
         entries.append(g)
     if fixture:
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "games").mkdir()
             newgame.create(FIXTURE_ID, "Pipeline fixture", "blank", root=tmp)
-            reports.append(export(FIXTURE_ID, site / FIXTURE_ID, tmp))
+            reports.append(export(FIXTURE_ID, site / FIXTURE_ID, tmp, stock=stock))
         entries.append({"id": FIXTURE_ID, "title": "Pipeline fixture (blank)",
                         "template": "blank", "stage": "fixture"})
     (site / "index.html").write_text(index_page(entries))
@@ -133,6 +140,7 @@ def main(argv=None):
     parser.add_argument("--out")
     parser.add_argument("--site")
     parser.add_argument("--fixture", action="store_true")
+    parser.add_argument("--stock", action="store_true", help="stock template, not the slim one")
     parser.add_argument("--log", default=str(ROOT / "build" / "logs" / "export-web.log"))
     opts = parser.parse_args(argv)
     if bool(opts.id) == bool(opts.site):
@@ -140,14 +148,15 @@ def main(argv=None):
     Path(opts.log).parent.mkdir(parents=True, exist_ok=True)
     try:
         if opts.site:
-            reports = build_site(opts.site, fixture=opts.fixture)
+            reports = build_site(opts.site, fixture=opts.fixture, stock=opts.stock)
         else:
-            reports = [export(opts.id, opts.out, log=opts.log)]
+            reports = [export(opts.id, opts.out, log=opts.log, stock=opts.stock)]
     except (ExportError, manifest.ManifestError) as exc:
         print(f"export_web: {exc}", file=sys.stderr)
         return 1
     for r in reports:
-        print(f"{r['id']}: {_mb(r['bytes'])} (wasm {_mb(r['wasm'])}, pck {r['pck'] // 1024} KB)"
+        print(f"{r['id']}: {_mb(r['bytes'])} (wasm {_mb(r['wasm'])}, pck {r['pck'] // 1024} KB,"
+              f" {r['templates']} template)"
               f" -> {r['out']}")
     return 0
 

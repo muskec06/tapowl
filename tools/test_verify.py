@@ -121,6 +121,20 @@ class PlainGatesTest(Base):
         self.assertEqual(results["size"], "fail")
         self.assertIn("> 5 MB", out)
 
+    def test_size_budget_enforced_from_verified(self):
+        data = json.loads((self.game / "game.json").read_text())
+        data["size"] = {"measured": "2026-12-15", "web_download": 9 * 1024 * 1024}
+        (self.game / "game.json").write_text(json.dumps(data))
+        results, out = self.run_gates("size")
+        if manifest.STAGES.index(data["stage"]) < manifest.STAGES.index("verified"):
+            self.assertEqual(results["size"], "pass")
+            self.assertIn("warning: web download 9.0 MB > 8 MB", out)
+        data["stage"] = "verified"
+        (self.game / "game.json").write_text(json.dumps(data))
+        results, out = self.run_gates("size")
+        self.assertEqual(results["size"], "fail")
+        self.assertIn("over budget: web download 9.0 MB > 8 MB", out)
+
     def test_monetization_fails_on_direct_provider_call(self):
         self.edit("project/scenes/level.gd", "\tstate = rules.new_game(level, level)\n",
                   "\tstate = rules.new_game(level, level)\n\tAds.provider.show(\"rewarded\", \"hint\", get_tree())\n")

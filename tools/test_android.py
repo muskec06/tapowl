@@ -28,6 +28,10 @@ class PresetTest(unittest.TestCase):
         emulator = export_android.preset_text(DATA, ["x86_64"])
         self.assertIn("architectures/x86_64=true", emulator)
         self.assertIn("architectures/arm64-v8a=false", emulator)
+        self.assertIn('keystore/release=""', text)
+        signed = export_android.preset_text(DATA, keystore="/k/debug.keystore")
+        self.assertIn('keystore/release="/k/debug.keystore"', signed)
+        self.assertIn(f'keystore/release_user="{export_android.KEY_ALIAS}"', signed)
 
     def test_aab_preset_and_sizes(self):
         text = export_android.preset_text(DATA, aab=True)

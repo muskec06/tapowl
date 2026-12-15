@@ -252,14 +252,17 @@ def _skipped(path, base):
 
 
 def gate_size(ctx):
-    """Committed files of the game stay under the D-014 budget."""
+    """Committed files stay under the D-014 budget; from stage verified the recorded export
+    sizes (game.json "size") must also be within size.BUDGETS (D-038)."""
     total = sum(p.stat().st_size for p in ctx.dir.rglob("*")
                 if p.is_file() and not _skipped(p, ctx.dir))
     mb = total / 1024 / 1024
     if total > SIZE_LIMIT:
         return False, f"{mb:.2f} MB > {SIZE_LIMIT / 1024 / 1024:.0f} MB"
-    warnings = size.budget_warnings(ctx.data.get("size", {}))  # enforced from phase-3/06
-    return True, f"{mb:.2f} MB" + "".join(f"; warning: {w}" for w in warnings)
+    over = size.budget_warnings(ctx.data.get("size", {}))
+    if over and manifest.STAGES.index(ctx.data["stage"]) >= manifest.STAGES.index("verified"):
+        return False, f"{mb:.2f} MB; over budget: " + "; ".join(over)  # D-038
+    return True, f"{mb:.2f} MB" + "".join(f"; warning: {w}" for w in over)
 
 
 def _scan_money_calls(project):

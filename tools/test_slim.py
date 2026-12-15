@@ -1,12 +1,18 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Tests for the slim export template profile (tools/slim)."""
 import json
+import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent / "slim"))
 import scons_args  # noqa: E402
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import godot  # noqa: E402
 
 PIN = Path(__file__).resolve().parent / "godot-version.json"
 
@@ -52,6 +58,29 @@ class SlimProfileTest(unittest.TestCase):
                          ["android_release.apk", "android_source.zip", "web_nothreads_release.zip"])
         for value in pin["files"].values():
             self.assertRegex(value, r"^[0-9a-f]{128}$")
+
+
+class TemplateEnvTest(unittest.TestCase):
+    def test_stock_fallback_and_slim_links(self):
+        if godot.slim_dir() is None:
+            self.skipTest("slim templates not pinned yet")
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(os.environ, {"TAPOWL_CACHE": tmp, "TAPOWL_REQUIRE_SLIM": ""}):
+            self.assertEqual(godot.template_env(), ({}, "stock"))
+            self.assertEqual(godot.template_env(stock=True), ({}, "stock"))
+            with mock.patch.dict(os.environ, {"TAPOWL_REQUIRE_SLIM": "1"}):
+                with self.assertRaises(FileNotFoundError):
+                    godot.template_env()
+            folder = godot.slim_dir()
+            folder.mkdir(parents=True)
+            for name in godot.pinned()["slim_templates"]["files"]:
+                (folder / name).write_text(name)
+            env, kind = godot.template_env()
+            self.assertEqual(kind, "slim")
+            version = godot.pinned()["version"].replace("-", ".")
+            target = Path(env["XDG_DATA_HOME"]) / "godot" / "export_templates" / version
+            self.assertEqual((target / "android_release.apk").read_text(), "android_release.apk")
+            self.assertEqual(godot.template_env()[1], "slim")  # idempotent
 
 
 if __name__ == "__main__":

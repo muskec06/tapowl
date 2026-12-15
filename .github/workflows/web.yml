@@ -18,6 +18,7 @@ jobs:
     timeout-minutes: 30
     env:
       TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
+      TAPOWL_REQUIRE_SLIM: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -31,7 +32,7 @@ jobs:
             ~/.local/share/godot/export_templates
           key: godot-web-${{ hashFiles('tools/godot-version.json') }}
       - name: Setup Godot and web template
-        run: tools/setup_godot.sh --web
+        run: tools/setup_godot.sh --web --slim
       - name: Export demos and the fixture game
         run: python3 tools/export_web.py --site site --fixture
       - name: Sizes and budgets (job summary)

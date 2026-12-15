@@ -1,13 +1,16 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Export games as Android APKs (non-gradle, debug-signed).
 
-Usage: python3 tools/export_android.py <id> [--out DIR] [--abi ABI ...] [--release] [--aab]
-       python3 tools/export_android.py --all --out DIR [--abi ABI ...] [--aab]
+Usage: python3 tools/export_android.py <id> [--out DIR] [--abi ABI ...] [--release] [--aab] [--stock]
+       python3 tools/export_android.py --all --out DIR [--abi ABI ...] [--aab] [--stock]
 <id>: export one game to DIR/<id>.apk (default $TAPOWL_CACHE/android).
 --all: every game at stage "verified" or later.
 --abi: arm64-v8a, armeabi-v7a, x86_64 (emulator), x86; default arm64-v8a armeabi-v7a.
 --release: release template, still signed with the debug key (no release key before
 Phase 7, D-006).
+Templates: the slim release templates when downloaded (setup_godot.sh --slim, D-038);
+they hold only release builds, so slim exports are always release exports signed with
+the debug key. --stock: the stock templates (debug unless --release).
 --aab: Android App Bundle through Godot's gradle build (android_source.zip installed into
 the temporary copy; Gradle and its libraries download from the network), then the pinned
 bundletool builds the device APK set from it and reports download sizes per ABI.
@@ -75,13 +78,14 @@ def java_home():
     return Path(java).resolve().parent.parent if java else None
 
 
-def missing(release=False, aab=False):
-    """What is missing to export, as a list of short reasons (empty when ready)."""
+def missing(release=False, aab=False, slim=False):
+    """What is missing to export, as a list of short reasons (empty when ready).
+    slim: the slim templates are used (checked by godot.template_env)."""
     out = []
     if not godot.binary_path().exists():
         out.append("Godot not installed (tools/setup_godot.sh)")
     template = template_path(release, "android_source.zip" if aab else None)
-    if not template.exists():
+    if not slim and not template.exists():
         out.append(f"Android template missing at {template} (setup_godot.sh --android)")
     sdk = sdk_path()
     if sdk is None:
@@ -111,9 +115,10 @@ def version_code(version):
     return major * 10000 + minor * 100 + patch
 
 
-def preset_text(data, abis=DEFAULT_ABIS, aab=False):
+def preset_text(data, abis=DEFAULT_ABIS, aab=False, keystore=None):
     """export_presets.cfg with one Android preset for the game manifest `data`.
-    aab: gradle build with the App Bundle format (export_format 1)."""
+    aab: gradle build with the App Bundle format (export_format 1).
+    keystore: release keystore path (the debug key until Phase 7)."""
     unknown = set(abis) - set(ABIS)
     if unknown or not abis:
         raise ExportError(f"unknown or no ABI: {sorted(unknown)}; one of {', '.join(ABIS)}")
@@ -133,6 +138,9 @@ def preset_text(data, abis=DEFAULT_ABIS, aab=False):
         f'package/unique_name="{package_name(data["id"])}"',
         f'package/name="{title}"',
         "package/signed=true",
+        f'keystore/release="{keystore}"' if keystore else 'keystore/release=""',
+        f'keystore/release_user="{KEY_ALIAS if keystore else ""}"',
+        f'keystore/release_password="{KEY_PASS if keystore else ""}"',
         "screen/immersive_mode=true",
         "screen/support_small=true", "screen/support_normal=true",
         "screen/support_large=true", "screen/support_xlarge=true",
@@ -216,9 +224,15 @@ def bundle_sizes(aab):
 
 
 def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=None,
-           aab=False):
+           aab=False, stock=False):
     """Export games/<id> to out/<id>.apk (or .aab); return a size report dict."""
-    problems = missing(release, aab)
+    try:
+        template_env, kind = godot.template_env(stock)
+    except FileNotFoundError as exc:
+        raise ExportError(str(exc)) from None
+    if kind == "slim":
+        release = True
+    problems = missing(release, aab, slim=kind == "slim")
     if problems:
         raise ExportError("; ".join(problems))
     game_dir = Path(root) / "games" / game_id
@@ -231,9 +245,10 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
         project = Path(tmp) / "project"
         shutil.copytree(game_dir / "project", project,
                         ignore=shutil.ignore_patterns("build", "export_presets.cfg"))
-        (project / "export_presets.cfg").write_text(preset_text(data, abis, aab))
+        keystore = str(debug_keystore()) if release else None
+        (project / "export_presets.cfg").write_text(preset_text(data, abis, aab, keystore))
         editor_settings(Path(tmp) / "config")
-        env = {"XDG_CONFIG_HOME": str(Path(tmp) / "config")}
+        env = {"XDG_CONFIG_HOME": str(Path(tmp) / "config"), **template_env}
         mode = "--export-release" if release else "--export-debug"
         export_args = [mode, "Android", str(apk)]
         if aab:
@@ -258,7 +273,8 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
     if not apk.exists():
         raise ExportError(f"export produced no {apk.suffix[1:].upper()}")
     report = {"id": game_id, "apk": str(apk), "bytes": apk.stat().st_size,
-              "abis": list(abis), "release": release, "format": apk.suffix[1:]}
+              "abis": list(abis), "release": release, "format": apk.suffix[1:],
+              "templates": kind}
     if aab:
         report["download"] = bundle_sizes(apk)
     return report
@@ -279,6 +295,7 @@ def main(argv=None):
     parser.add_argument("--abi", nargs="+", default=list(DEFAULT_ABIS), choices=ABIS)
     parser.add_argument("--release", action="store_true")
     parser.add_argument("--aab", action="store_true", help="App Bundle via the gradle build")
+    parser.add_argument("--stock", action="store_true", help="stock templates, not the slim ones")
     args = parser.parse_args(argv)
     if bool(args.id) == args.all:
         parser.error("give a game id or --all")
@@ -288,11 +305,12 @@ def main(argv=None):
         for game_id in ids:
             log = ROOT / "games" / game_id / "build" / "logs" / "android.log"
             report = export(game_id, args.out, abis=args.abi, release=args.release, log=log,
-                            aab=args.aab)
+                            aab=args.aab, stock=args.stock)
             reports.append(report)
             extra = "".join(f", {abi} download {n / 1048576:.1f} MB"
                             for abi, n in report.get("download", {}).items())
-            print(f"{game_id}: {report['bytes'] / 1048576:.1f} MB {report['apk']}{extra}")
+            print(f"{game_id}: {report['bytes'] / 1048576:.1f} MB {report['apk']}{extra}"
+                  f" ({report['templates']} templates)")
     except (ExportError, manifest.ManifestError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1

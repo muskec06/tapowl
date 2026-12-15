@@ -32,6 +32,7 @@ jobs:
     env:
       TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
       TAPOWL_REQUIRE_GODOT: "1"
+      TAPOWL_REQUIRE_SLIM: "1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -45,7 +46,7 @@ jobs:
             ~/.local/share/godot/export_templates
           key: godot-web-${{ hashFiles('tools/godot-version.json') }}
       - name: Setup Godot and web template
-        run: tools/setup_godot.sh --web
+        run: tools/setup_godot.sh --web --slim
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
@@ -62,6 +63,7 @@ jobs:
     timeout-minutes: 30
     env:
       TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
+      TAPOWL_REQUIRE_SLIM: "1"
     steps:
       - uses: actions/checkout@v4
         with:
@@ -89,7 +91,7 @@ jobs:
           key: godot-${{ hashFiles('tools/godot-version.json') }}
       - name: Setup Godot
         if: steps.changed.outputs.ids != ''
-        run: tools/setup_godot.sh
+        run: tools/setup_godot.sh --slim
       - name: Verify changed games (stage gates)
         if: steps.changed.outputs.ids != ''
         run: |

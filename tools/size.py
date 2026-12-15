@@ -9,7 +9,7 @@ Usage: python3 tools/size.py <id> [--web DIR] [--android FILE ...] [--record] [-
 --record: write the numbers to games/<id>/game.json "size" (CI cannot push, so sessions
 record them from the job artifacts; D-036).
 --markdown: print a table for $GITHUB_STEP_SUMMARY instead of the plain report.
-Budgets (BUDGETS) are warnings in the size gate until phase-3/06 enforces them.
+Budgets (BUDGETS): warnings in the size gate before stage verified, failures from it (D-038).
 """
 
 import argparse

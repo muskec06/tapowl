@@ -35,6 +35,55 @@ def binary_path():
     return cache / "godot" / pin["version"] / pin["editor"]["binary"]
 
 
+def slim_dir():
+    """Folder of the pinned slim release templates (setup_godot.sh --slim), or None if
+    none are pinned. It may not exist yet."""
+    pin = pinned()
+    slim = pin.get("slim_templates")
+    if not slim:
+        return None
+    cache = Path(os.environ.get("TAPOWL_CACHE", Path.home() / ".cache" / "tapowl"))
+    return cache / "godot" / pin["version"] / "slim" / slim["tag"]
+
+
+def slim_missing():
+    """Names of pinned slim template files not downloaded yet (all when none are pinned)."""
+    folder = slim_dir()
+    if folder is None:
+        return ["slim_templates (not pinned)"]
+    return [n for n in pinned()["slim_templates"]["files"] if not (folder / n).exists()]
+
+
+def template_env(stock=False):
+    """Extra environment for an export run that uses the slim templates (D-038).
+
+    Godot reads templates from $XDG_DATA_HOME/godot/export_templates/<version>/; this
+    links the slim files into a data folder of their own, so the stock templates stay
+    untouched. Returns ({}, "stock") when stock is asked or the slim files are missing,
+    else (env, "slim"). TAPOWL_REQUIRE_SLIM=1 turns missing slim files into an error.
+    """
+    if stock:
+        return {}, "stock"
+    missing = slim_missing()
+    if missing:
+        if os.environ.get("TAPOWL_REQUIRE_SLIM") == "1":
+            raise FileNotFoundError(f"slim templates missing: {missing} "
+                                    "(tools/setup_godot.sh --slim)")
+        return {}, "stock"
+    folder = slim_dir()
+    version = pinned()["version"].replace("-", ".")
+    data = folder.parent / (folder.name + "-data")
+    target = data / "godot" / "export_templates" / version
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "version.txt").write_text(version + "\n")
+    for name in pinned()["slim_templates"]["files"]:
+        link = target / name
+        if not link.is_symlink():
+            link.unlink(missing_ok=True)
+            link.symlink_to(folder / name)
+    return {"XDG_DATA_HOME": str(data)}, "slim"
+
+
 def error_lines(text):
     return [line for line in text.splitlines() if any(m in line for m in ERROR_MARKERS)]
 
