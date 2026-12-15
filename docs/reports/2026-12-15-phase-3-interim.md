@@ -11,7 +11,7 @@ Godot templates are over the new download budgets.
 | 01-android-apk | export_android.py, android.yml, pinned Android templates, app icons | b810ea9 |
 | 02-emulator-smoke | android_smoke.py on an API 30 emulator: level 1 won | 14130e0 |
 | 03-aab-build | gradle AAB, bundletool per-ABI download sizes | 2c1757a |
-| 04-size-budget | size.py, game.json size block, budget warnings, job summaries | HASH |
+| 04-size-budget | size.py, game.json size block, budget warnings, job summaries | eddcddc |
 
 ## Numbers
 - Steps: 4/8
