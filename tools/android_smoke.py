@@ -26,7 +26,7 @@ ROOT = Path(__file__).resolve().parent.parent
 BANNER = "Godot Engine v"
 WON = "TAPOWL won level"
 START_TIMEOUT = 90  # seconds until the Godot banner
-SETTLE = 4.0  # seconds after the banner before the first tap (boot fade, menu)
+SETTLE = 15.0  # seconds after the banner before the first tap (splash, boot, menu; slow emulator)
 IDLE = 30  # seconds to let a freshly booted emulator settle (input devices, app installs)
 LAUNCHES = 3  # a fresh emulator can relaunch the activity once; Godot then quits itself
 # Errors the emulator's software GPU (SwiftShader, few uniforms) causes in Godot's 3D scene

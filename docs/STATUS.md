@@ -47,7 +47,8 @@ only in GitHub Actions (D-005).
 - Fixes found: Godot editor stops adb on exit (reconnect after make_plan); fresh emulator
   relaunches the activity and Godot quits (30 s idle, relaunch); SwiftShader shader errors
 - Run: python3 tools/android_smoke.py <id> --apk FILE (needs a running emulator)
-- Decision: D-034. Open/issue: back button and safe areas not checked yet (step 07)
+- Decision: D-034. Open/issue: taps start 15 s after the banner (no menu log line in
+  export builds; add one at the next kit change); back button/safe areas: step 07
 
 ### 01-android-apk — done (b810ea9)
 - Has: tools/export_android.py (export, preset_text, missing, package_name, version_code,
