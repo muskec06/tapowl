@@ -61,3 +61,13 @@ Game steps (02, 03, 04, 06, 08, 09) run as CLAUDE.md "Game step" on the game tha
   in the session scratchpad only, not in the repo)
 - Run: python3 tools/web_play.py tide-pools --url https://muskec06.github.io/tapowl/tide-pools/
 - Next step uses: phase-2/10 writes docs/steps/phase-3/ from PROJECT.md (Android)
+
+### fix-touch-tap — done (a965378)
+- Bug (user report): on phones a pool tap did nothing useful; Godot sends a touch and an
+  emulated mouse click, the tube handled both and deselected itself. Fix: level.gd is_tap()
+  ignores DEVICE_ID_EMULATION clicks (templates/sort and tide-pools)
+- web_play taps are touches now; level.gd prints "TAPOWL won level N"; web_play.problems()
+  fails a run whose plan has moves but no win (used by web_play, store and feel shots)
+- Test: test_sort touch_play_wins_level_1; tide-pools feel re-reviewed 12/13. Decision: D-032
+- CI: godot job installs Playwright; kit 0.9.2 runner prints "trace" (state hash) so the
+  rules gate no longer passes a randomized game by chance (CI flake). tide-pools keeps kit 0.9.1

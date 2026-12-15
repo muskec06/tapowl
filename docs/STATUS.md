@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-3/02-emulator-smoke
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-3/03-aab-build
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-14-phase-2-final.md
 **Completed phases:** 0, 1, 2 (tables in docs/history/phase-0.md, phase-1.md, phase-2.md)
 
@@ -30,7 +30,7 @@ only in GitHub Actions (D-005).
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-android-apk](steps/phase-3/01-android-apk.md) | done | b810ea9 |
-| [02-emulator-smoke](steps/phase-3/02-emulator-smoke.md) | pending | |
+| [02-emulator-smoke](steps/phase-3/02-emulator-smoke.md) | done | 14130e0 |
 | [03-aab-build](steps/phase-3/03-aab-build.md) | pending | |
 | [04-size-budget](steps/phase-3/04-size-budget.md) | pending | |
 | [05-slim-template-build](steps/phase-3/05-slim-template-build.md) | pending | |
@@ -39,6 +39,15 @@ only in GitHub Actions (D-005).
 | [08-phase-4-plan](steps/phase-3/08-phase-4-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 02-emulator-smoke — done (14130e0..9c17b0b)
+- Has: tools/android_smoke.py (run, screen, phone_dp, to_px, problems, godot_errors);
+  android.yml builds x86_64 APKs and runs it on an API 34 pixel_6 emulator (artifact
+  emulator-smoke: shots + logcat); tide-pools: started, level 1 won in 7 moves
+- Fixes found: Godot editor stops adb on exit (reconnect after make_plan); fresh emulator
+  relaunches the activity and Godot quits (30 s idle, relaunch); SwiftShader shader errors
+- Run: python3 tools/android_smoke.py <id> --apk FILE (needs a running emulator)
+- Decision: D-034. Open/issue: back button and safe areas not checked yet (step 07)
 
 ### 01-android-apk — done (b810ea9)
 - Has: tools/export_android.py (export, preset_text, missing, package_name, version_code,
@@ -55,16 +64,6 @@ only in GitHub Actions (D-005).
 - Report: docs/reports/2026-12-14-phase-2-final.md
 - Next step uses: tools/godot-version.json pins (range fetch as web, D-022); android.yml
 - Open/issue: release signing needs GitHub Secrets from the user (Phase 7)
-
-### fix-touch-tap — done (a965378)
-- Bug (user report): on phones a pool tap did nothing useful; Godot sends a touch and an
-  emulated mouse click, the tube handled both and deselected itself. Fix: level.gd is_tap()
-  ignores DEVICE_ID_EMULATION clicks (templates/sort and tide-pools)
-- web_play taps are touches now; level.gd prints "TAPOWL won level N"; web_play.problems()
-  fails a run whose plan has moves but no win (used by web_play, store and feel shots)
-- Test: test_sort touch_play_wins_level_1; tide-pools feel re-reviewed 12/13. Decision: D-032
-- CI: godot job installs Playwright; kit 0.9.2 runner prints "trace" (state hash) so the
-  rules gate no longer passes a randomized game by chance (CI flake). tide-pools keeps kit 0.9.1
 
 ## Tried and dropped
 
