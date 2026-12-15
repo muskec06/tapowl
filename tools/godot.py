@@ -72,7 +72,7 @@ def template_env(stock=False):
         return {}, "stock"
     folder = slim_dir()
     version = pinned()["version"].replace("-", ".")
-    data = folder.parent / (folder.name + "-data")
+    data = (folder.parent / (folder.name + "-data")).resolve()  # Godot mishandles ".." here
     target = data / "godot" / "export_templates" / version
     target.mkdir(parents=True, exist_ok=True)
     (target / "version.txt").write_text(version + "\n")
