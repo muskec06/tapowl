@@ -61,5 +61,13 @@
     "readability": "pass",
     "feel": "pass",
     "store": "pass"
+  },
+  "size": {
+    "measured": "2026-12-15",
+    "web_total": 32473342,
+    "web_download": 9786560,
+    "apk": 55779352,
+    "aab": 55703218,
+    "android_download": 30545275
   }
 }

@@ -34,6 +34,8 @@ jobs:
         run: tools/setup_godot.sh --web
       - name: Export demos and the fixture game
         run: python3 tools/export_web.py --site site --fixture
+      - name: Sizes and budgets (job summary)
+        run: python3 tools/size.py --all --web-site site --markdown >> "$GITHUB_STEP_SUMMARY"
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:

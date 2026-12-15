@@ -53,12 +53,6 @@ jobs:
         run: python3 -m unittest discover -s tools -p "test_android.py" -v
       - name: Debug APKs of verified+ games
         run: python3 tools/export_android.py --all --out apk
-      - name: Sizes
-        run: |
-          python3 -c "import json
-          for r in json.load(open('apk/sizes.json')):
-              print(f\"| {r['id']} | {r['bytes'] / 1048576:.1f} MB | {', '.join(r['abis'])} |\")" > rows.md
-          { echo "| Game | APK | ABIs |"; echo "| --- | --- | --- |"; cat rows.md; } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: apk-debug
@@ -73,13 +67,8 @@ jobs:
           path: games/*/build/logs/android.log
           retention-days: 7
           if-no-files-found: ignore
-      - name: AAB sizes
-        run: |
-          python3 -c "import json
-          for r in json.load(open('aab/sizes.json')):
-              d = ', '.join(f'{a} {n / 1048576:.1f} MB' for a, n in r['download'].items())
-              print(f\"| {r['id']} | {r['bytes'] / 1048576:.1f} MB | {d} |\")" > aab-rows.md
-          { echo "| Game | AAB | Download per ABI |"; echo "| --- | --- | --- |"; cat aab-rows.md; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Sizes and budgets (job summary)
+        run: python3 tools/size.py --all --android apk/sizes.json aab/sizes.json --markdown >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         with:
           name: aab-debug

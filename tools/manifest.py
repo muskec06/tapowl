@@ -42,6 +42,7 @@ REWARDED = ("hint", "undo", "extra_move", "continue", "extra_container", "double
 PRODUCT_TYPES = ("consumable", "non_consumable")
 REQUIRED_LOCALES = ("en", "tr")
 DIFFICULTY_KEYS = ("random_max_win", "greedy_min_win")
+SIZE_KEYS = ("web_total", "web_download", "apk", "aab", "android_download")  # bytes
 
 SLUG = re.compile(r"^[a-z][a-z0-9-]{1,31}$")
 SNAKE = re.compile(r"^[a-z][a-z0-9_]{1,39}$")
@@ -176,9 +177,19 @@ def validate(data, path="game.json", folder_id=None):
             else:
                 c.choice(gates, name, GATE_RESULTS, f"gates.{name}")
 
+    size = c.get(data, "size", dict, "size", optional=True)
+    if size is not None:
+        for key, value in size.items():
+            if key == "measured":
+                c.match(size, key, DATE, "size.measured", "YYYY-MM-DD")
+            elif key not in SIZE_KEYS:
+                c.err(f"size.{key}", "unknown field")
+            elif isinstance(value, bool) or not isinstance(value, int) or value < 0:
+                c.err(f"size.{key}", "must be a byte count")
+
     known = {"schema", "id", "title", "template", "theme", "stage", "state", "created",
              "updated", "version", "kit_version", "locales", "viewport", "playtest",
-             "monetization", "gates"}
+             "monetization", "gates", "size"}
     for key in data:
         if key not in known:
             c.err(key, "unknown field")

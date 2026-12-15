@@ -20,6 +20,7 @@ import kit_sync
 import manifest
 import playtest
 import review
+import size
 import store
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -257,7 +258,8 @@ def gate_size(ctx):
     mb = total / 1024 / 1024
     if total > SIZE_LIMIT:
         return False, f"{mb:.2f} MB > {SIZE_LIMIT / 1024 / 1024:.0f} MB"
-    return True, f"{mb:.2f} MB"
+    warnings = size.budget_warnings(ctx.data.get("size", {}))  # enforced from phase-3/06
+    return True, f"{mb:.2f} MB" + "".join(f"; warning: {w}" for w in warnings)
 
 
 def _scan_money_calls(project):
