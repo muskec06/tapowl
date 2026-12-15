@@ -15,6 +15,7 @@ import shutil
 import sys
 from pathlib import Path
 
+import assets as asset_check
 import kit_sync
 import manifest
 import registry
@@ -129,6 +130,7 @@ def create(game_id, title, template, theme=None, root=ROOT, today=None):
             assets = json.loads(assets_path.read_text())
             assets["assets"].extend(template_info["assets"])
             assets_path.write_text(json.dumps(assets, indent=2, ensure_ascii=False) + "\n")
+        asset_check.fix_checksums(game_dir)
         kit_sync.sync(game_dir)
         manifest.load(game_dir / "game.json")
     except Exception:

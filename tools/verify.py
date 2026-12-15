@@ -14,6 +14,7 @@ import re
 import sys
 from pathlib import Path
 
+import assets
 import feel
 import godot
 import kit_sync
@@ -55,7 +56,7 @@ DEFAULT_DIFFICULTY = {"random_max_win": 0.3, "greedy_min_win": 0.9}
 # Gates required to leave each stage (cumulative from greybox on). Brief needs the
 # reviewed brief (tools/review.py); polish and later add the UI gates.
 _GREYBOX = ["launch", "rules", "solvable", "size"]
-_CONTENT = _GREYBOX + ["difficulty", "i18n", "monetization"]
+_CONTENT = _GREYBOX + ["difficulty", "i18n", "monetization", "assets"]
 _POLISH = _CONTENT + ["input", "onboarding", "readability", "feel"]
 _VERIFIED = _POLISH + ["store"]
 STAGE_GATES = {
@@ -485,6 +486,11 @@ def gate_feel(ctx):
     return feel.check(ctx.dir)
 
 
+def gate_assets(ctx):
+    """assets.json lists every asset file with kind, source, allowed license, sha256 (D-009)."""
+    return assets.gate(ctx.dir)
+
+
 def gate_brief(ctx):
     """design/brief.md complete and scored above the rubric line by a reviewer."""
     return review.check(ctx.dir)
@@ -504,6 +510,7 @@ GATES = {
     "readability": gate_readability,
     "feel": gate_feel,
     "store": gate_store,
+    "assets": gate_assets,
 }
 
 

@@ -58,7 +58,7 @@ class PlainGatesTest(Base):
             self.assertTrue(set(gates) <= set(verify.GATES))
             self.assertIn("size", gates)
         self.assertEqual(verify.STAGE_GATES["content"],
-                         verify.STAGE_GATES["greybox"] + ["difficulty", "i18n", "monetization"])
+                         verify.STAGE_GATES["greybox"] + ["difficulty", "i18n", "monetization", "assets"])
         self.assertEqual(verify.STAGE_GATES["polish"], verify.STAGE_GATES["content"]
                          + ["input", "onboarding", "readability", "feel"])
 

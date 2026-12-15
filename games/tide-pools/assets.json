@@ -29,97 +29,113 @@
       "path": "project/art/item.svg",
       "kind": "image",
       "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "57b1f0dfb87499ba051098ac9b59e3146d16a06f49eb4810a90d21fface92577"
     },
     {
       "path": "project/art/star.svg",
       "kind": "image",
       "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "26389b32ae785775a39894c993ba580a042ade64a1b7406c552773f2ad588e6a"
     },
     {
       "path": "project/art/shape_0.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "239da97dda2b657778639b6f36c967844cb10a88e00805d7ed000070e4ca1915"
     },
     {
       "path": "project/art/shape_1.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "88ff89f1d28fb4b808d5ca9b61cf541b0adcdb2381a02458246782db4fc8a046"
     },
     {
       "path": "project/art/shape_2.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "35908cbe9b951c24c46cf998caac52b7d14341aadae232f7a5e73f3b012654cf"
     },
     {
       "path": "project/art/shape_3.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "408c74f3a020d74c457b2771edf046d0e1c9f3ab3b059888fcea511de2d38204"
     },
     {
       "path": "project/art/shape_4.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "371a818b6f44f62a43a83533d1df4bd0d8c3c6632edc3809b354b11a159ef439"
     },
     {
       "path": "project/art/shape_5.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "cf1e2be9644f47e420e41eaab94227ed4588b54e9666c9b10c63a0451fdfd885"
     },
     {
       "path": "project/art/shape_6.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "c601639e745d914a24b1558037c745b031848ba3938a3729920f91d69c5c372f"
     },
     {
       "path": "project/art/shape_7.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG); creature symbols",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "03e0de50be88331178ce39d1ec9b69027e9ab612731d2411ae2a1bc4746a1b5b"
     },
     {
       "path": "project/art/pointer.svg",
       "kind": "image",
       "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "818cbdca9777ef9be86f275105357f38b26502478350e78c1e559634ef404d9e"
     },
     {
       "path": "project/art/pool.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "a1ce2b4a6518593b4d9ab4a8a452b3e94d512579b4830a81656f438027c68dfb"
     },
     {
       "path": "project/art/gate.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "5fe9ae49cd205e200e68e9daeed4c6373fbb75748513fe7f2f848d78f17b7b3b"
     },
     {
       "path": "project/art/sand.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "102e74c6d9aecea9bb8b8f870ed238d04a88232610cc30837426a1ddee84342d"
     },
     {
       "path": "project/art/waves.svg",
       "kind": "image",
       "source": "authored for Tide Pools (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "cae0ef06ad14b2c522685fa326183df86f95c832b92e12a8d4b957fe671eaab2"
     },
     {
       "path": "project/icon.svg",
       "kind": "image",
       "source": "drawn by hand as SVG for tapowl (scallop from art/shape_0.svg)",
-      "license": "AGPL-3.0-or-later"
+      "license": "AGPL-3.0-or-later",
+      "sha256": "c878e44ca859edba83931fb32c3a0bea900ebcde0f73cce806bbdc7ad2cf5196"
     }
   ]
 }
