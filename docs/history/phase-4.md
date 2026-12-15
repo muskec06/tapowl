@@ -28,3 +28,12 @@
 - Run: python3 tools/audio.py convert SRC DST.ogg [--kind music] | check FILE.ogg
 - Decision: D-042. Open/issue: tide-pools still on kit 0.9.3 (syncs in 07); ffmpeg from the
   runner's apt (version printed in CI, not pinned further)
+
+### 04a-art-rules-export-filter — done (b8f3100)
+- Has: assets.py image_problems (image_size, import_problems; MAX_RASTER_BYTES/SIDE);
+  kit_sync.EXPORT_EXCLUDE + ensure_export_filter (also in export_android preset_text);
+  step 04 split into 04a/04b; report docs/reports/2026-12-15-phase-4-interim.md
+- tide-pools: kit 0.9.4, presets exclude bridges/tests; pack 168 → 126 KB; web download
+  4.6 MB; feel re-reviewed 12/13; 14/14 gates
+- Next step uses: authored_svg.check_svg, kit ui palette.json, verify.contrast(fg, bg)
+- Decision: D-043

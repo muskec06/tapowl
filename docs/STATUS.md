@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-4/07-game-assets (06 waits on the user: external/paid providers)
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-4/08-phase-5-plan (06 waits on the user: external/paid providers)
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-4-interim.md
 **Completed phases:** 0, 1, 2, 3 (tables in docs/history/phase-0.md … phase-3.md)
 
@@ -36,10 +36,18 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | [04b-style-sheet](steps/phase-4/04b-style-sheet.md) | done | eee76d5 |
 | [05-licensed-font](steps/phase-4/05-licensed-font.md) | done | 51ae313 |
 | [06-external-providers](steps/phase-4/06-external-providers.md) | waiting on user | |
-| [07-game-assets](steps/phase-4/07-game-assets.md) | pending | |
+| [07-game-assets](steps/phase-4/07-game-assets.md) | done | 4f58380 |
 | [08-phase-5-plan](steps/phase-4/08-phase-5-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 07-game-assets — done (4f58380)
+- Has: kit 0.9.6 Feel.drift(node, offset, time) / Feel.breathe(node, amount, time) (looping
+  idle tweens, null under reduce motion); tide-pools OGG sfx + audio/sounds.json, idle life
+- Next step uses: games/tide-pools/STATUS.md (sizes, feel 13/13), docs/history/phase-4.md
+- Run: python3 tools/verify.py tide-pools (14/14)
+- Decision: 06-external-providers waits on the user (external/paid service choice)
+- Open/issue: android nightly cron still unconfirmed; GDScript-set colors not style-checked
 
 ### 05-licensed-font — done (51ae313)
 - Has: kit 0.9.5 kit/ui/fonts (nunito.ttf: Nunito 700 subset 30 KB, OFL.txt, fonts.json,
@@ -58,15 +66,6 @@ Step 06 needs the user's decision (external services, cost, license); without it
 - Run: python3 tools/style.py <id>
 - Decision: D-044. Open/issue: colors set in GDScript (BEACH_TINTS, modulate) are not
   checked, only SVG files
-
-### 04a-art-rules-export-filter — done (b8f3100)
-- Has: assets.py image_problems (image_size, import_problems; MAX_RASTER_BYTES/SIDE);
-  kit_sync.EXPORT_EXCLUDE + ensure_export_filter (also in export_android preset_text);
-  step 04 split into 04a/04b; report docs/reports/2026-12-15-phase-4-interim.md
-- tide-pools: kit 0.9.4, presets exclude bridges/tests; pack 168 → 126 KB; web download
-  4.6 MB; feel re-reviewed 12/13; 14/14 gates
-- Next step uses: authored_svg.check_svg, kit ui palette.json, verify.contrast(fg, bg)
-- Decision: D-043
 
 ## Tried and dropped
 

@@ -14,6 +14,15 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
+### assets — phase-4/07 (4f58380)
+- Sounds: tap/pop/success/fail as OGG (synth renders via tools/asset_add.py, 18.5 KB total),
+  project/audio/sounds.json; font: kit Nunito (kit 0.9.6); assets gate 20 assets, 20 files
+- Idle life: waves and tutorial arrow drift via Feel.drift (off under reduce motion)
+- Feel re-reviewed 13/13 (idle_life true); 14/14 gates
+- Sizes: web 15.3 MB, download 4.6 MB, pck 175 KB; APK/AAB 23.0 MB, Play 11.9/13.1 MB
+- CI run 49566199137: emulator smoke pass (level 1 won); Pages demo updated
+- Open/issue: invalid move has shake + haptic but no sound of its own
+
 ### android — done (b1e7ae2)
 - android run 49502550483 (push): slim APK 23.0 MB, AAB 23.0 MB, Play download 11.9/13.1 MB;
   emulator (1080x2400, 420 dpi): starts, level 1 won by taps, back: result -> menu -> quit
@@ -27,13 +36,6 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
   (was 53.2); AAB 23.0 MB; Play download arm64-v8a 11.9 MB, armeabi-v7a 13.1 MB (was 29.1)
 - Budgets (web 8 MB, Android 20 MB) now enforced by the size gate: pass
 - Pages demo serves the slim wasm; web_play --url wins level 1; emulator smoke pass (slim x86_64)
-- Run: python3 tools/size.py tide-pools [--android apk/sizes.json aab/sizes.json] --record
-
-### size — measured (eddcddc)
-- game.json size (2026-12-15, stock templates): web 31.0 MB, download 9.3 MB gzip; APK 53.2 MB;
-  AAB 53.1 MB; Play download arm64-v8a 26.3 MB, armeabi-v7a 29.1 MB
-- Budgets (warnings until phase-3/06): web 8 MB, Android 20 MB, both over now
-- Pack: 160 KB; test bridges (addons/tapowl_kit/bridge/*) ship in exports (exclude in 05/06)
 - Run: python3 tools/size.py tide-pools [--android apk/sizes.json aab/sizes.json] --record
 
 ## Tried and dropped
