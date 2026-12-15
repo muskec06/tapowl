@@ -40,7 +40,7 @@ only in GitHub Actions (D-005).
 
 ## Latest handoff notes
 
-### 07-game-android — done (b1e7ae2..HASH)
+### 07-game-android — done (b1e7ae2..f72787f)
 - Has: kit 0.9.3 flow.gd (back_action, go_back; quit_on_go_back off), android_smoke presses
   back twice (back_problems, smoke/result.txt), tide-pools on kit 0.9.3
 - tide-pools Android green in run 49502550483 (push run of the same workflow; the nightly
