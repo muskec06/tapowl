@@ -1,0 +1,166 @@
+name: templates
+
+# Slim release export templates (tools/slim/profile.json), built from the pinned
+# Godot tag and published as release "slim-<profile hash>" of this repo (D-037).
+# A release that already exists is not rebuilt.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/slim/**"
+      - "tools/godot-version.json"
+      - ".github/workflows/templates.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: templates
+  cancel-in-progress: false
+
+env:
+  EM_VERSION: "6.0.12"  # Emscripten of the Godot 4.8 web CI
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      tag: ${{ steps.p.outputs.tag }}
+      build: ${{ steps.p.outputs.build }}
+      godot: ${{ steps.p.outputs.godot }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="slim-$(python3 tools/slim/scons_args.py --hash)"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "godot=$(python3 -c "import json; print(json.load(open('tools/godot-version.json'))['version'])")" >> "$GITHUB_OUTPUT"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "build=no" >> "$GITHUB_OUTPUT"
+            echo "Release $tag exists; nothing to build." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "build=yes" >> "$GITHUB_OUTPUT"
+          fi
+
+  web:
+    needs: plan
+    if: needs.plan.outputs.build == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot source
+        run: git clone --quiet --depth 1 --branch "${{ needs.plan.outputs.godot }}" https://github.com/godotengine/godot.git ../godot
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet scons
+      - uses: emscripten-core/setup-emsdk@v16
+        with:
+          version: ${{ env.EM_VERSION }}
+          no-cache: true
+      - name: Build web template
+        run: |
+          args="$(python3 tools/slim/scons_args.py web)"
+          cd ../godot && scons -j"$(nproc)" $args > ../scons-web.log 2>&1 || { tail -n 60 ../scons-web.log; exit 1; }
+          tail -n 3 ../scons-web.log
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp bin/godot.web.template_release.wasm32.nothreads.zip "$GITHUB_WORKSPACE/out/web_nothreads_release.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slim-web
+          path: out/
+
+  android-lib:
+    needs: plan
+    if: needs.plan.outputs.build == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      matrix:
+        arch: [arm64, arm32, x86_64]  # x86_64 only for the emulator smoke
+    steps:
+      - uses: actions/checkout@v4
+      - name: Godot source
+        run: git clone --quiet --depth 1 --branch "${{ needs.plan.outputs.godot }}" https://github.com/godotengine/godot.git ../godot
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: pip install --quiet scons
+      - name: Build Android library (NDK installed by SCons through sdkmanager)
+        run: |
+          args="$(python3 tools/slim/scons_args.py android --arch ${{ matrix.arch }})"
+          cd ../godot && scons -j"$(nproc)" $args > ../scons-android.log 2>&1 || { tail -n 60 ../scons-android.log; exit 1; }
+          tail -n 3 ../scons-android.log
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp -r platform/android/java/lib/libs/release "$GITHUB_WORKSPACE/out/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slim-android-lib-${{ matrix.arch }}
+          path: out/
+
+  android:
+    needs: [plan, android-lib]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Godot source
+        run: git clone --quiet --depth 1 --branch "${{ needs.plan.outputs.godot }}" https://github.com/godotengine/godot.git godot
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: slim-android-lib-*
+          path: godot/platform/android/java/lib/libs
+          merge-multiple: true
+      - name: Assemble Android templates
+        run: |
+          find godot/platform/android/java/lib/libs -name '*.so' | sort
+          cd godot/platform/android/java
+          ./gradlew --quiet generateGodotTemplates > ../../../../gradle.log 2>&1 || { tail -n 60 ../../../../gradle.log; exit 1; }
+          cd "$GITHUB_WORKSPACE" && mkdir -p out
+          cp godot/bin/android_release.apk godot/bin/android_source.zip out/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slim-android
+          path: out/
+
+  publish:
+    needs: [plan, web, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: slim-{web,android}
+          path: out
+          merge-multiple: true
+      - name: Release ${{ needs.plan.outputs.tag }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd out && sha512sum * > SHA512SUMS
+          {
+            echo "### Slim templates ${{ needs.plan.outputs.tag }}"
+            echo '| file | MB | sha512 |'
+            echo '|---|---|---|'
+            for f in web_nothreads_release.zip android_release.apk android_source.zip; do
+              echo "| $f | $(python3 -c "import os,sys; print(round(os.path.getsize(sys.argv[1])/1e6, 1))" "$f") | \`$(sha512sum "$f" | cut -c1-16)…\` |"
+            done
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat SHA512SUMS
+          gh release create "${{ needs.plan.outputs.tag }}" * --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --latest=false --prerelease \
+            --title "Slim export templates ${{ needs.plan.outputs.tag }}" \
+            --notes "Godot ${{ needs.plan.outputs.godot }} release templates built from tools/slim/profile.json at $GITHUB_SHA. Pinned in tools/godot-version.json (slim_templates)."

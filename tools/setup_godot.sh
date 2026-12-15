@@ -3,10 +3,11 @@
 # Download the pinned Godot editor (and optionally export templates) into a cache
 # directory outside the repo. Idempotent and quiet; prints the binary path.
 #
-# Usage: tools/setup_godot.sh [--web] [--android] [--templates]
+# Usage: tools/setup_godot.sh [--web] [--android] [--slim] [--templates]
 #   --web        only the web export template (~10 MB, by range request)
 #   --android    only the Android APK templates (~225 MB, by range request)
 #   --templates  the full export template archive (1.3 GB)
+#   --slim       the slim release templates (tools/slim, D-037) into <cache>/slim/<tag>/
 # Cache: $TAPOWL_CACHE (default ~/.cache/tapowl)/godot/<version>/
 set -euo pipefail
 
@@ -15,11 +16,13 @@ PIN="$ROOT/tools/godot-version.json"
 WITH_TEMPLATES=0
 WITH_WEB=0
 WITH_ANDROID=0
+WITH_SLIM=0
 for arg in "$@"; do
   case "$arg" in
     --templates) WITH_TEMPLATES=1 ;;
     --web) WITH_WEB=1 ;;
     --android) WITH_ANDROID=1 ;;
+    --slim) WITH_SLIM=1 ;;
     *) echo "unknown argument: $arg" >&2; exit 2 ;;
   esac
 done
@@ -86,6 +89,29 @@ fi
 
 if [ "$WITH_ANDROID" = 1 ]; then
   range_fetch android_templates
+fi
+
+# Slim templates are kept apart from the stock ones; exports name them as custom templates.
+if [ "$WITH_SLIM" = 1 ]; then
+  SLIM_TAG="$(pin slim_templates.tag)"
+  SLIM_URL="$(pin slim_templates.base_url)"
+  SLIM_DIR="$CACHE/slim/$SLIM_TAG"
+  mkdir -p "$SLIM_DIR"
+  python3 -c 'import json,sys
+for name, sum in json.load(open(sys.argv[1]))["slim_templates"]["files"].items():
+    print(name, sum)' "$PIN" | while read -r name sum; do
+    dest="$SLIM_DIR/$name"
+    if [ -f "$dest" ] && echo "$sum  $dest" | sha512sum -c --status; then
+      continue
+    fi
+    curl -fsSL --retry 4 --retry-delay 2 -o "$dest.part" "$SLIM_URL/$name"
+    if ! echo "$sum  $dest.part" | sha512sum -c --status; then
+      rm -f "$dest.part"
+      echo "checksum mismatch for slim $name" >&2
+      exit 1
+    fi
+    mv "$dest.part" "$dest"
+  done
 fi
 
 if [ "$WITH_TEMPLATES" = 1 ]; then
