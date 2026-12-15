@@ -27,6 +27,11 @@ BANNER = "Godot Engine v"
 WON = "TAPOWL won level"
 START_TIMEOUT = 90  # seconds until the Godot banner
 SETTLE = 4.0  # seconds after the banner before the first tap (boot fade, menu)
+IDLE = 30  # seconds to let a freshly booted emulator settle (input devices, app installs)
+LAUNCHES = 3  # a fresh emulator can relaunch the activity once; Godot then quits itself
+# Errors the emulator's software GPU (SwiftShader, few uniforms) causes in Godot's 3D scene
+# shader; 2D canvas rendering is not affected. Matched against the error's "at:" line.
+EMULATOR_ONLY = ("drivers/gles3/shader_gles3",)
 
 
 class SmokeError(Exception):
@@ -78,12 +83,28 @@ def problems(log, package, expect_win=True):
                                     if re.search(r"FATAL EXCEPTION|Fatal signal", l)).strip())
     if f"ANR in {package}" in log:
         out.append(f"ANR in {package}")
-    godot_errors = [l.strip() for l in log.splitlines()
-                    if re.search(r"/godot\s*\(", l) and any(m in l for m in godot.ERROR_MARKERS)]
-    out += [f"godot: {l}" for l in godot_errors[:3]]
+    out += [f"godot: {e}" for e in godot_errors(log)[:3]]
     if expect_win and WON not in log:
         out.append("level 1 was not won by the scripted taps")
     return out
+
+
+def godot_errors(log):
+    """Godot error/warning lines from logcat, minus the known emulator-only ones."""
+    lines = [l for l in log.splitlines() if re.search(r"/godot\s*\(", l)]
+    errors = []
+    for i, line in enumerate(lines):
+        if not any(m in line for m in godot.ERROR_MARKERS):
+            continue
+        at = next((l for l in lines[i + 1:i + 5] if "at: " in l), "")
+        if any(known in at for known in EMULATOR_ONLY):
+            continue
+        errors.append(line.split("):", 1)[-1].strip())
+    return errors
+
+
+def _alive(package):
+    return bool(adb("shell", "pidof", package, check=False).strip())
 
 
 def _logcat():
@@ -106,11 +127,15 @@ def run(game_id, apk, out=None, play=True, root=ROOT):
     adb("wait-for-device", timeout=120)
     adb("install", "-r", "-t", str(apk), timeout=300)
     adb("logcat", "-c")
-    adb("shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1")
-    deadline = time.time() + START_TIMEOUT
-    while BANNER not in _logcat() and time.time() < deadline:
-        time.sleep(2)
-    time.sleep(SETTLE)
+    time.sleep(IDLE)
+    for _ in range(LAUNCHES):
+        adb("shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1")
+        deadline = time.time() + START_TIMEOUT
+        while BANNER not in _logcat() and time.time() < deadline:
+            time.sleep(2)
+        time.sleep(SETTLE)
+        if _alive(package):
+            break
     shots = []
 
     def shot(name):
@@ -131,8 +156,12 @@ def run(game_id, apk, out=None, play=True, root=ROOT):
         shot("menu")
     log = _logcat()
     (out / "logcat.txt").write_text(log)
+    alive = _alive(package)
     adb("shell", "am", "force-stop", package, check=False)
-    return {"problems": problems(log, package, expect_win=bool(plan and plan.get("moves"))),
+    found = problems(log, package, expect_win=bool(plan and plan.get("moves")))
+    if not alive:
+        found.append("app is not running at the end of the run")
+    return {"problems": found,
             "shots": shots, "screen": [w, h, density]}
 
 

@@ -34,8 +34,15 @@ class SmokeTest(unittest.TestCase):
         self.assertTrue(smoke.problems(crash, PKG)[0].startswith("crash:"))
         anr = GOOD + f"E/ActivityManager(  500): ANR in {PKG}\n"
         self.assertEqual(smoke.problems(anr, PKG), [f"ANR in {PKG}"])
-        err = GOOD + "E/godot   ( 4242): SCRIPT ERROR: Invalid call\n"
-        self.assertTrue(smoke.problems(err, PKG)[0].startswith("godot:"))
+        err = GOOD + ("E/godot   ( 4242): SCRIPT ERROR: Invalid call\n"
+                      "E/godot   ( 4242):    at: _on_tap (res://scenes/level.gd:12)\n")
+        self.assertEqual(smoke.problems(err, PKG), ["godot: SCRIPT ERROR: Invalid call"])
+        gpu = GOOD + ("E/godot   ( 4242): ERROR: SceneShaderGLES3: Program linking failed:\n"
+                      "E/godot   ( 4242): Fragment shader active uniforms exceed limit\n"
+                      "E/godot   ( 4242):    at: _display_error_with_code (drivers/gles3/shader_gles3.cpp:275)\n"
+                      "E/godot   ( 4242): ERROR: Method/function failed.\n"
+                      "E/godot   ( 4242):    at: _compile_specialization (drivers/gles3/shader_gles3.cpp:477)\n")
+        self.assertEqual(smoke.problems(gpu, PKG), [])
         self.assertIn("did not start", smoke.problems("", PKG, expect_win=False)[0])
 
 
