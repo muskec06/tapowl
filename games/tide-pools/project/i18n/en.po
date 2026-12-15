@@ -46,7 +46,7 @@ msgid "HINT"
 msgstr "Hint"
 
 msgid "HINT_TEXT"
-msgstr "Pool %d → pool %d"
+msgstr "Pool %d to pool %d"
 
 msgid "UNDO_N"
 msgstr "Undo (%d)"

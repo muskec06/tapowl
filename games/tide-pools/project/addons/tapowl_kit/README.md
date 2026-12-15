@@ -27,6 +27,9 @@ inside a scaffolded game (tools/test_kit.py).
   CSS px on a 390-wide phone; `font_size(small|body|large|title)` (body = 16 css px minimum),
   `min_touch` = 48 dp. Helpers: `screen_root(control)` (SafeArea + centered VBox),
   `label()`, `button(text, callable)` (press feedback), `popup()`, `toast()`.
+  Font: `ui/fonts/nunito.ttf` (Nunito 700, OFL-1.1, subset to EN/TR glyphs; record in
+  `ui/fonts/fonts.json`, rebuild with `tools/font.py build`) is the theme default and
+  `ThemeDB.fallback_font`; the i18n gate fails when a translation uses a glyph it lacks.
 - `feel/feel.gd` (autoload `Feel`): `pop/squash/slide_in/shake/bounce(node)` → Tween or
   null under reduce motion; `hit_stop(s)`, `screen_shake(trauma)`; `particles(sparkle|burst|
   confetti, parent, at)` (CPUParticles2D, palette colors, self-freeing); `haptic(light|medium|

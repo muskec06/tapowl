@@ -46,7 +46,7 @@ msgid "HINT"
 msgstr "İpucu"
 
 msgid "HINT_TEXT"
-msgstr "Havuz %d → havuz %d"
+msgstr "%d. havuzdan %d. havuza"
 
 msgid "UNDO_N"
 msgstr "Geri al (%d)"

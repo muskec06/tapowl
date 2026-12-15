@@ -27,6 +27,11 @@ func _run() -> void:
 	check(ui.min_touch >= 48 * ui.px, "touch size below 48 dp")
 	check(root.theme == ui.theme, "theme applied to root")
 	check(ui.theme.get_font_size("font_size", "Label") == ui.font_size("body"), "label font size")
+	check(ui.font != null and ui.theme.default_font == ui.font, "kit font is the theme default")
+	check(ThemeDB.fallback_font == ui.font, "kit font is the fallback font")
+	if ui.font:
+		check(ui.font.has_char(0x011F) and ui.font.has_char(0x0131), "font has Turkish glyphs")
+		check(ui.font.get_font_name().begins_with("Nunito"), "font family %s" % ui.font.get_font_name())
 	check(ui.color("primary") is Color and ui.color("nope") == Color.MAGENTA, "palette lookup")
 	if FileAccess.file_exists(ui.GAME_PALETTE):
 		var game: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(ui.GAME_PALETTE))

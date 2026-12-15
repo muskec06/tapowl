@@ -16,6 +16,7 @@ from pathlib import Path
 
 import assets
 import feel
+import font
 import godot
 import kit_sync
 import manifest
@@ -199,7 +200,8 @@ def placeholders(text):
 
 
 def gate_i18n(ctx):
-    """Keys present and placeholders equal in every locale; no text overflows a phone."""
+    """Keys present and placeholders equal in every locale; the kit font has every glyph;
+    no text overflows a phone."""
     folder = ctx.project / "i18n"
     kit_folder = ctx.project / "addons" / "tapowl_kit" / "i18n"
     tables = {}
@@ -226,6 +228,13 @@ def gate_i18n(ctx):
             got = placeholders(tables[locale][key])
             if got != want:
                 return False, f"{key}: placeholders {first} {want} != {locale} {got}"
+    kit_fonts = ctx.project / "addons" / "tapowl_kit" / "ui" / "fonts"
+    if (kit_fonts / "fonts.json").exists():
+        points = font.cmap(font.font_path(folder=kit_fonts))
+        for locale, table in tables.items():
+            gaps = font.missing(table.values(), points)
+            if gaps:
+                return False, f"{locale}: font lacks {''.join(gaps)}"
     ok, reason = _measure_layout(ctx)
     if not ok:
         return False, reason

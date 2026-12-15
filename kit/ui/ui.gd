@@ -11,6 +11,8 @@ const PALETTE_KEYS := ["background", "surface", "primary", "on_primary", "text",
 		"text_muted", "accent", "danger"]
 const KIT_PALETTE := "res://addons/tapowl_kit/ui/palette.json"
 const GAME_PALETTE := "res://ui/palette.json"
+# Bundled OFL-1.1 font (kit/ui/fonts/fonts.json, built by tools/font.py; D-045).
+const KIT_FONT := "res://addons/tapowl_kit/ui/fonts/nunito.ttf"
 const SafeArea := preload("res://addons/tapowl_kit/ui/safe_area.gd")
 const TapButton := preload("res://addons/tapowl_kit/ui/tap_button.gd")
 
@@ -19,6 +21,7 @@ var min_touch := 48
 var space := 16
 var palette := {}
 var theme: Theme
+var font: Font
 
 
 func _ready() -> void:
@@ -27,6 +30,9 @@ func _ready() -> void:
 	min_touch = ceili(MIN_TOUCH_DP * px)
 	space = roundi(12 * px)
 	palette = load_palette()
+	font = load_font()
+	if font:
+		ThemeDB.fallback_font = font
 	theme = build_theme()
 	get_tree().root.theme = theme
 	RenderingServer.set_default_clear_color(color("background"))
@@ -56,8 +62,23 @@ func load_palette() -> Dictionary:
 	return result
 
 
+func load_font() -> Font:
+	# Source runs (headless tools, editor) read the TTF itself, so no import step is needed;
+	# an exported pack holds only the imported font, which load() returns.
+	if FileAccess.file_exists(KIT_FONT):
+		var file := FontFile.new()
+		if file.load_dynamic_font(KIT_FONT) == OK:
+			return file
+	if ResourceLoader.exists(KIT_FONT):
+		return load(KIT_FONT) as Font
+	push_warning("UI: kit font missing, using the engine default")
+	return null
+
+
 func build_theme() -> Theme:
 	var t := Theme.new()
+	if font:
+		t.default_font = font
 	t.default_font_size = font_size("body")
 	t.set_color("font_color", "Label", color("text"))
 	t.set_font_size("font_size", "Label", font_size("body"))
