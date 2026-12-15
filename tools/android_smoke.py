@@ -36,7 +36,8 @@ class SmokeError(Exception):
 def adb(*args, timeout=120, check=True):
     proc = subprocess.run(["adb", *args], capture_output=True, timeout=timeout)
     if check and proc.returncode != 0:
-        raise SmokeError(f"adb {' '.join(args)}: {proc.stderr.decode(errors='replace')[-300:]}")
+        text = (proc.stdout + proc.stderr).decode(errors="replace").strip()
+        raise SmokeError(f"adb {' '.join(args)}: {text[-400:]}")
     return proc.stdout
 
 
@@ -100,6 +101,9 @@ def run(game_id, apk, out=None, play=True, root=ROOT):
     if play:
         plan = to_px(web_play.make_plan(game_id, root=root, phone=phone_dp(w, h, density)),
                      density)
+    # Godot (make_plan) stops the adb server on exit (shutdown_adb_on_exit): reconnect.
+    adb("start-server")
+    adb("wait-for-device", timeout=120)
     adb("install", "-r", "-t", str(apk), timeout=300)
     adb("logcat", "-c")
     adb("shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1")
