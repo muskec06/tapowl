@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-4/04b-style-sheet
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-4/05-licensed-font
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-4-interim.md
 **Completed phases:** 0, 1, 2, 3 (tables in docs/history/phase-0.md … phase-3.md)
 
@@ -33,13 +33,22 @@ Step 06 needs the user's decision (external services, cost, license); without it
 | [02-provider-interface](steps/phase-4/02-provider-interface.md) | done | 1eb2009 |
 | [03-audio-pipeline](steps/phase-4/03-audio-pipeline.md) | done | 1b43a40 |
 | [04a-art-rules-export-filter](steps/phase-4/04a-art-rules-export-filter.md) | done | b8f3100 |
-| [04b-style-sheet](steps/phase-4/04b-style-sheet.md) | pending | |
+| [04b-style-sheet](steps/phase-4/04b-style-sheet.md) | done | eee76d5 |
 | [05-licensed-font](steps/phase-4/05-licensed-font.md) | pending | |
 | [06-external-providers](steps/phase-4/06-external-providers.md) | pending | |
 | [07-game-assets](steps/phase-4/07-game-assets.md) | pending | |
 | [08-phase-5-plan](steps/phase-4/08-phase-5-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 04b-style-sheet — done (eee76d5)
+- Has: tools/style.py (load, check, off_palette, resolve, contrast, luminance; verify uses
+  them); assets.check runs style checks (required from polish); asset_add rejects
+  off-palette SVGs; scaffold design/style.json; templates/sort template.json "style"
+- tide-pools: design/style.json (11 art colors, 3 contrast pairs), 16 SVGs pass
+- Run: python3 tools/style.py <id>
+- Decision: D-044. Open/issue: colors set in GDScript (BEACH_TINTS, modulate) are not
+  checked, only SVG files
 
 ### 04a-art-rules-export-filter — done (b8f3100)
 - Has: assets.py image_problems (image_size, import_problems; MAX_RASTER_BYTES/SIDE);
@@ -58,15 +67,6 @@ Step 06 needs the user's decision (external services, cost, license); without it
 - Run: python3 tools/audio.py convert SRC DST.ogg [--kind music] | check FILE.ogg
 - Decision: D-042. Open/issue: tide-pools still on kit 0.9.3 (syncs in 07); ffmpeg from the
   runner's apt (version printed in CI, not pinned further)
-
-### 02-provider-interface — done (1eb2009)
-- Has: tools/providers/ (Provider, Result, ProviderError, registry, get; authored_svg.py
-  check_svg; synth.py presets, headless WAV render; fake.py with TAPOWL_FAKE_PROVIDER_KEY);
-  tools/asset_add.py (add → assets.json entry with sha256); tools/test_providers.py
-- Next step uses: synth provider output (WAV, 22050 Hz mono) as the input to OGG conversion;
-  asset_add.FOLDERS (audio → project/audio/)
-- Run: python3 tools/asset_add.py <id> <provider> <request> [--name N] | --list
-- Decision: D-041
 
 ## Tried and dropped
 
