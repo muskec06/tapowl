@@ -11,7 +11,7 @@ back button; web and Android sizes are measured and now within the enforced budg
 | 05-slim-template-build | tools/slim profile, templates.yml, release slim-<hash>, sha512 pinned | 9abe843 |
 | 06-slim-template-use | exports on slim templates, budgets enforced from verified | ab884ba |
 | 07-game-android | kit 0.9.3 back button, emulator back check, tide-pools green | b1e7ae2 |
-| 08-phase-4-plan | docs/steps/phase-4/01..08, Phase 3 history | this push |
+| 08-phase-4-plan | docs/steps/phase-4/01..08, Phase 3 history | 9905fd7 |
 
 ## Numbers
 - Steps: 8/8

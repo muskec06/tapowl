@@ -40,7 +40,7 @@ Step 06 needs the user's decision (external services, cost, license); without it
 
 ## Latest handoff notes
 
-### 08-phase-4-plan — done (HASH)
+### 08-phase-4-plan — done (9905fd7)
 - Has: docs/steps/phase-4/01..08 (manifest gate, provider interface, audio, art + export
   filter, licensed font, external providers (user decision), tide-pools assets, phase 5
   plan); Phase 3 table in docs/history/phase-3.md; report docs/reports/2026-12-15-phase-3-final.md

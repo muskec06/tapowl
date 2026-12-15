@@ -14,7 +14,7 @@ only in GitHub Actions (D-005).
 | [05-slim-template-build](../steps/phase-3/05-slim-template-build.md) | done | 9abe843 |
 | [06-slim-template-use](../steps/phase-3/06-slim-template-use.md) | done | ab884ba |
 | [07-game-android](../steps/phase-3/07-game-android.md) | done | b1e7ae2 |
-| [08-phase-4-plan](../steps/phase-3/08-phase-4-plan.md) | done | HASH |
+| [08-phase-4-plan](../steps/phase-3/08-phase-4-plan.md) | done | 9905fd7 |
 
 ## Older handoff notes
 
