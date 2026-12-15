@@ -3,10 +3,10 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-3/08-phase-4-plan
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-15-phase-3-interim.md
-**Completed phases:** 0, 1, 2 (tables in docs/history/phase-0.md, phase-1.md, phase-2.md)
+**Next step:** phase-4/01-asset-manifest-gate
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-15-phase-3-final.md
+**Completed phases:** 0, 1, 2, 3 (tables in docs/history/phase-0.md … phase-3.md)
 
 ## Phases
 
@@ -15,30 +15,37 @@ Rules: CLAUDE.md → "Session order".
 | 0 | Foundation (toolchain, manifest, scaffold, bots, gates v0, web demo) | done |
 | 1 | Kit and first template (sort puzzle) | done |
 | 2 | First game end to end | done |
-| 3 | Android (build, emulator, size) | active |
-| 4 | Asset pipeline (audio, generated art) | pending |
+| 3 | Android (build, emulator, size) | done |
+| 4 | Asset pipeline (audio, generated art) | active |
 | 5 | More templates (block, merge) | pending |
 | 6 | Automation (idea queue, scheduled tasks) | pending |
 | 7 | Release (ads, billing, consent, closed test) | pending |
 | 8 | Scale (further templates, tuning, iOS) | pending |
 
-## Phase 3 — Android
+## Phase 4 — Asset pipeline
 
-Step 07 runs as CLAUDE.md "Game step" on tide-pools. Emulator and Android builds run
-only in GitHub Actions (D-005).
+Step 06 needs the user's decision (external services, cost, license); without it, mark it
+"waiting on user" and continue with 07 on the offline providers. Step 07 is a game step.
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-android-apk](steps/phase-3/01-android-apk.md) | done | b810ea9 |
-| [02-emulator-smoke](steps/phase-3/02-emulator-smoke.md) | done | 14130e0 |
-| [03-aab-build](steps/phase-3/03-aab-build.md) | done | 2c1757a |
-| [04-size-budget](steps/phase-3/04-size-budget.md) | done | eddcddc |
-| [05-slim-template-build](steps/phase-3/05-slim-template-build.md) | done | 9abe843 |
-| [06-slim-template-use](steps/phase-3/06-slim-template-use.md) | done | ab884ba |
-| [07-game-android](steps/phase-3/07-game-android.md) | done | b1e7ae2 |
-| [08-phase-4-plan](steps/phase-3/08-phase-4-plan.md) | pending | |
+| [01-asset-manifest-gate](steps/phase-4/01-asset-manifest-gate.md) | pending | |
+| [02-provider-interface](steps/phase-4/02-provider-interface.md) | pending | |
+| [03-audio-pipeline](steps/phase-4/03-audio-pipeline.md) | pending | |
+| [04-art-pipeline](steps/phase-4/04-art-pipeline.md) | pending | |
+| [05-licensed-font](steps/phase-4/05-licensed-font.md) | pending | |
+| [06-external-providers](steps/phase-4/06-external-providers.md) | pending | |
+| [07-game-assets](steps/phase-4/07-game-assets.md) | pending | |
+| [08-phase-5-plan](steps/phase-4/08-phase-5-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08-phase-4-plan — done (HASH)
+- Has: docs/steps/phase-4/01..08 (manifest gate, provider interface, audio, art + export
+  filter, licensed font, external providers (user decision), tide-pools assets, phase 5
+  plan); Phase 3 table in docs/history/phase-3.md; report docs/reports/2026-12-15-phase-3-final.md
+- Next step uses: games/<id>/assets.json (schema 1: path, kind, source, license)
+- Open/issue: android nightly cron has not fired yet (only push runs so far)
 
 ### 07-game-android — done (b1e7ae2..f72787f)
 - Has: kit 0.9.3 flow.gd (back_action, go_back; quit_on_go_back off), android_smoke presses
@@ -56,15 +63,6 @@ only in GitHub Actions (D-005).
 - tide-pools: web download 9.3 → 4.6 MB; APK 53.2 → 23.0 MB; Play download 29.1 → 13.1 MB
 - Decision: D-038. Open/issue: kit bridges still ship in exports; the CI emulator often
   hangs on shutdown after a passing test (step limit 10 min, judged by smoke/result.txt)
-
-### 05-slim-template-build — done (9abe843..59c1e44)
-- Has: tools/slim/profile.json (flags/modules with reasons), tools/slim/scons_args.py (args,
-  profile_hash); .github/workflows/templates.yml (web + android arm64/arm32/x86_64, release
-  "slim-<hash>"); setup_godot.sh --slim → <cache>/godot/4.8-stable/slim/<tag>/; test_slim.py
-- Pinned: godot-version.json slim_templates (tag slim-138e4e691c). Web wasm gzip 4.6 MB (stock 9.1)
-- Next step uses: custom_template paths from setup_godot.sh --slim; android_source.zip for AAB
-- Decision: D-037. Open/issue: Android needs vulkan=yes to compile in 4.8; text_server_fb
-  has no RTL/complex scripts
 
 ## Tried and dropped
 

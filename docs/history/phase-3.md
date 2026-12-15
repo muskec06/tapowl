@@ -1,5 +1,21 @@
 # Phase 3 — history
 
+## Phase 3 table
+
+Step 07 runs as CLAUDE.md "Game step" on tide-pools. Emulator and Android builds run
+only in GitHub Actions (D-005).
+
+| Step | Status | Commit |
+| --- | --- | --- |
+| [01-android-apk](../steps/phase-3/01-android-apk.md) | done | b810ea9 |
+| [02-emulator-smoke](../steps/phase-3/02-emulator-smoke.md) | done | 14130e0 |
+| [03-aab-build](../steps/phase-3/03-aab-build.md) | done | 2c1757a |
+| [04-size-budget](../steps/phase-3/04-size-budget.md) | done | eddcddc |
+| [05-slim-template-build](../steps/phase-3/05-slim-template-build.md) | done | 9abe843 |
+| [06-slim-template-use](../steps/phase-3/06-slim-template-use.md) | done | ab884ba |
+| [07-game-android](../steps/phase-3/07-game-android.md) | done | b1e7ae2 |
+| [08-phase-4-plan](../steps/phase-3/08-phase-4-plan.md) | done | HASH |
+
 ## Older handoff notes
 
 ### 01-android-apk — done (b810ea9)
@@ -36,3 +52,12 @@
 - tide-pools: web download 9.3 MB, Play download 29.1 MB (max ABI); budgets 8 / 20 MB
 - Next step uses: size.py numbers before/after the slim templates; BUDGETS in size.py
 - Decision: D-036. Open/issue: kit bridges (ui_dump, runner...) ship in exports: exclude them
+
+### 05-slim-template-build — done (9abe843..59c1e44)
+- Has: tools/slim/profile.json (flags/modules with reasons), tools/slim/scons_args.py (args,
+  profile_hash); .github/workflows/templates.yml (web + android arm64/arm32/x86_64, release
+  "slim-<hash>"); setup_godot.sh --slim → <cache>/godot/4.8-stable/slim/<tag>/; test_slim.py
+- Pinned: godot-version.json slim_templates (tag slim-138e4e691c). Web wasm gzip 4.6 MB (stock 9.1)
+- Next step uses: custom_template paths from setup_godot.sh --slim; android_source.zip for AAB
+- Decision: D-037. Open/issue: Android needs vulkan=yes to compile in 4.8; text_server_fb
+  has no RTL/complex scripts
