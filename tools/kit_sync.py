@@ -14,6 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 KIT = ROOT / "kit"
 ADDON = Path("project") / "addons" / "tapowl_kit"
 KIT_PREFIX = "res://addons/tapowl_kit/"
+# Kit files only gates and tests use: kept out of exported games (export presets).
+EXPORT_EXCLUDE = ("addons/tapowl_kit/bridge/*", "addons/tapowl_kit/tests/*")
 SECTION = re.compile(r"^\[([^\]]+)\]\s*$")
 
 
@@ -67,6 +69,22 @@ def ensure_autoloads(project_file, autoloads):
     return [f"autoload {name}" for name, _ in autoloads if f'{name}="*' not in "\n".join(existing)]
 
 
+def ensure_export_filter(presets_file, patterns=EXPORT_EXCLUDE):
+    """Add the kit patterns to every preset's exclude_filter; keep the game's own patterns.
+    Returns ["export filter"] when the file changed."""
+    text = Path(presets_file).read_text()
+
+    def merge(match):
+        own = [p.strip() for p in match.group(1).split(",") if p.strip()]
+        return 'exclude_filter="' + ", ".join(own + [p for p in patterns if p not in own]) + '"'
+
+    new = re.sub(r'^exclude_filter="([^"]*)"', merge, text, flags=re.M)
+    if new == text:
+        return []
+    Path(presets_file).write_text(new)
+    return ["export filter"]
+
+
 def monetization_text(money):
     return json.dumps(money, indent=2, sort_keys=True) + "\n"
 
@@ -101,6 +119,9 @@ def sync(game_dir, kit=KIT):
     if project_file.exists():
         changes = ensure_autoloads(project_file, kit_autoloads(kit))
         report += changes or []
+    presets_file = game_dir / "project" / "export_presets.cfg"
+    if presets_file.exists():
+        report += ensure_export_filter(presets_file)
     manifest_path = game_dir / "game.json"
     if manifest_path.exists():
         data = json.loads(manifest_path.read_text())

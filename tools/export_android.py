@@ -32,6 +32,7 @@ import urllib.request
 from pathlib import Path
 
 import godot
+import kit_sync
 import manifest
 import registry
 
@@ -126,7 +127,8 @@ def preset_text(data, abis=DEFAULT_ABIS, aab=False, keystore=None):
     lines = [
         "[preset.0]", "",
         'name="Android"', 'platform="Android"', "runnable=true",
-        'export_filter="all_resources"', 'include_filter=""', 'exclude_filter=""',
+        'export_filter="all_resources"', 'include_filter=""',
+        f'exclude_filter="{", ".join(kit_sync.EXPORT_EXCLUDE)}"',
         'export_path=""', "", "[preset.0.options]", "",
         f"gradle_build/use_gradle_build={'true' if aab else 'false'}",
         f"gradle_build/export_format={1 if aab else 0}",

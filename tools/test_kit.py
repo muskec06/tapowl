@@ -71,6 +71,18 @@ class AutoloadTest(unittest.TestCase):
                 '[autoload]\n\nFlow="*res://addons/tapowl_kit/flow/flow.gd"\n'))
 
 
+class ExportFilterTest(unittest.TestCase):
+    def test_export_filter_merges(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            presets = Path(tmp) / "export_presets.cfg"
+            presets.write_text('[preset.0]\nexclude_filter=""\n[preset.1]\nexclude_filter="*.txt"\n')
+            self.assertEqual(kit_sync.ensure_export_filter(presets), ["export filter"])
+            kit = ", ".join(kit_sync.EXPORT_EXCLUDE)
+            self.assertEqual(presets.read_text(), f'[preset.0]\nexclude_filter="{kit}"\n'
+                             f'[preset.1]\nexclude_filter="*.txt, {kit}"\n')
+            self.assertEqual(kit_sync.ensure_export_filter(presets), [])
+
+
 class KitHeadlessTest(unittest.TestCase):
     def test_kit_tests_in_scaffolded_game(self):
         if not godot.binary_path().exists():

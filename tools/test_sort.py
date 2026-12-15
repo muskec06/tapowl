@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 import export_web
+import size
 import godot
 import levels
 import newgame
@@ -103,6 +104,9 @@ class HeadlessTest(unittest.TestCase):
             self.skipTest("web template or playwright missing")
         plan = web_play.make_plan("sort-game", root=self.root)
         out = export_web.export("sort-game", root=self.root)["out"]
+        packed = [name for name, _ in size.pck_files(Path(out) / "index.pck")]
+        self.assertFalse([n for n in packed if "tapowl_kit/bridge/" in n or "tapowl_kit/tests/" in n])
+        self.assertTrue(any("tapowl_kit/flow/" in n for n in packed))
         result = web_play.play(out, plan, self.root / "play")
         self.assertEqual(web_play.problems(result, plan), [])
         self.assertIn("TAPOWL won level 1", result["marks"])

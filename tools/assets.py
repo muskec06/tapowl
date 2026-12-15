@@ -7,7 +7,9 @@ Every entry needs a path (a file under the game folder, or "synth:<preset>" for 
 the kit makes in code), a kind, a source text, a license from LICENSES and, for files,
 the sha256 of the file. Asset files under project/ (by extension, outside addons/ and
 .godot/) that are not listed fail, and so do listed files that are gone.
-Sounds (sfx, music) must be OGG files that pass tools/audio.py check (needs ffprobe;
+Images: SVGs pass the authored-svg check (self-contained, viewBox, <= 64 KB); rasters are
+at most MAX_RASTER_BYTES and MAX_RASTER_SIDE px; Godot import settings stay lossless
+without mipmaps. Sounds (sfx, music) must be OGG files that pass tools/audio.py check (needs ffprobe;
 TAPOWL_REQUIRE_FFMPEG=1 makes its absence an error).
 --fix-checksums writes missing or stale checksums (after a deliberate change of a file).
 """
@@ -17,10 +19,12 @@ import hashlib
 import json
 import os
 import re
+import struct
 import sys
 from pathlib import Path
 
 import audio
+from providers import authored_svg
 
 ROOT = Path(__file__).resolve().parent.parent
 SCHEMA = 1
@@ -35,6 +39,8 @@ EXTENSIONS = sorted({ext for exts in KINDS.values() for ext in exts} | {".mp3", 
 LICENSES = ("AGPL-3.0-or-later", "CC0-1.0", "CC-BY-4.0", "OFL-1.1", "MIT", "Apache-2.0",
             "BSD-2-Clause", "BSD-3-Clause", "Zlib")
 SKIP_DIRS = ("addons", ".godot")  # the kit tracks its own files; .godot is the import cache
+MAX_RASTER_BYTES = 512 * 1024
+MAX_RASTER_SIDE = 2048
 SYNTH = re.compile(r"^synth:[a-z][a-z0-9_]*$")
 FIELDS = ("path", "kind", "source", "license", "sha256")
 
@@ -103,6 +109,8 @@ def check(game_dir):
             problems.append(f"{where}: {file.suffix} is not a {kind} file")
         if entry.get("sha256") != sha256(file):
             problems.append(f"{where}: sha256 missing or stale (assets.py --fix-checksums)")
+        if kind == "image":
+            problems += [f"{where}: {p}" for p in image_problems(file)]
         if kind in ("sfx", "music") and file.suffix.lower() == ".ogg":
             if audio.tools_ready():
                 problems += [f"{where}: {p}" for p in audio.check(file, kind)]
@@ -112,6 +120,64 @@ def check(game_dir):
         if path not in seen:
             problems.append(f"{path}: not listed in assets.json")
     return problems
+
+
+def image_size(path):
+    """(width, height) of a PNG, WebP or JPEG file from its header, or None."""
+    data = Path(path).read_bytes()[:64 * 1024]
+    if data[:8] == b"\x89PNG\r\n\x1a\n":
+        return struct.unpack(">II", data[16:24])
+    if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X":
+            return (int.from_bytes(data[24:27], "little") + 1,
+                    int.from_bytes(data[27:30], "little") + 1)
+        if chunk == b"VP8L":
+            bits = int.from_bytes(data[21:25], "little")
+            return (bits & 0x3FFF) + 1, ((bits >> 14) & 0x3FFF) + 1
+        if chunk == b"VP8 ":
+            w, h = struct.unpack("<HH", data[26:30])
+            return w & 0x3FFF, h & 0x3FFF
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        while i + 9 < len(data) and data[i] == 0xFF:
+            marker, length = data[i + 1], struct.unpack(">H", data[i + 2:i + 4])[0]
+            if 0xC0 <= marker <= 0xCF and marker not in (0xC4, 0xC8, 0xCC):
+                h, w = struct.unpack(">HH", data[i + 5:i + 9])
+                return w, h
+            i += 2 + length
+    return None
+
+
+def import_problems(path):
+    """Import settings that make a texture lossy or add mipmaps (the .import file, when
+    Godot has written one)."""
+    imp = Path(str(path) + ".import")
+    if not imp.exists():
+        return []
+    params = dict(re.findall(r"^([\w/]+)=(.*)$", imp.read_text(), re.M))
+    out = []
+    if params.get("compress/mode", "0") != "0":
+        out.append("import compress/mode must be 0 (lossless)")
+    if params.get("mipmaps/generate", "false") != "false":
+        out.append("import mipmaps/generate must be false (2D UI art)")
+    return out
+
+
+def image_problems(path):
+    """Art rules of the assets gate (D-043)."""
+    path = Path(path)
+    out = import_problems(path)
+    if path.suffix.lower() == ".svg":
+        return authored_svg.check_svg(path.read_text(encoding="utf-8", errors="replace")) + out
+    if path.stat().st_size > MAX_RASTER_BYTES:
+        out.append(f"{path.stat().st_size // 1024} KB > {MAX_RASTER_BYTES // 1024} KB")
+    dims = image_size(path)
+    if dims is None:
+        out.append("unreadable image header")
+    elif max(dims) > MAX_RASTER_SIDE:
+        out.append(f"{dims[0]}x{dims[1]} px > {MAX_RASTER_SIDE} px")
+    return out
 
 
 def fix_checksums(game_dir):

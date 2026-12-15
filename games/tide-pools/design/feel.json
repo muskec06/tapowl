@@ -2,59 +2,59 @@
   "schema": 1,
   "date": "2026-12-15",
   "reviewer": "independent agent: checklist, screenshots and events.md only",
-  "project_sha256": "392ea8168d20183acb2b39a7fa8fcbc423794e9e6a274464816e8206a2856c75",
+  "project_sha256": "2a7959483ae7546b5698b390c358732da04291f52c2c1d231288c0bc92a5958b",
   "items": {
     "press_feedback": {
       "ok": true,
-      "note": "All 9 UI buttons use TapButton (light haptic, tap sound, scale tween) and pool taps play a tap sound with a light haptic."
+      "note": "All 9 UI buttons use TapButton (tap sound, light haptic, scale tween) and pool taps play a tap sound with a light haptic."
     },
     "move_motion": {
       "ok": true,
-      "note": "Moves animate items via Feel.pop on moved children and Feel.bounce on the target pool, and the mid-level shot shows the selected pool's top items lifted."
+      "note": "A move squashes the grid and bounces the target pool (Feel.squash, Feel.bounce), and Feel.pop animates the items it changes."
     },
     "completion_burst": {
       "ok": true,
-      "note": "A completed pool triggers Feel.particles(\"burst\") with a pop sound, child pops and a medium haptic."
+      "note": "A full pool plays a pop, pops its children, emits a 'burst' particle effect and fires a medium haptic."
     },
     "win_celebration": {
       "ok": true,
-      "note": "Win fires confetti particles, a success sound and heavy haptic, and the result screen clearly shows 'Pools sorted!', three stars, move count and Next/Menu."
+      "note": "A win fires confetti, a success sound and a heavy haptic; the result screen clearly shows 'Pools sorted!', 3 stars that pop in, the move count and Next/Menu."
     },
     "fail_feedback": {
       "ok": true,
-      "note": "A wrong tap gets Feel.shake on the pool plus a medium haptic, and a failed level gets a screen shake with a fail sound, so it is never silent."
+      "note": "A wrong tap shakes the pool through Feel.shake with a medium haptic, and failing the level plays a fail sound with a screen shake, so it is never silent."
     },
     "sound_events": {
       "ok": true,
-      "note": "Tap ('tap'), move ('tap'/'pop'), win ('success') and fail ('fail') each have an Audio.play call, though the move sound reuses generic tap/pop clips."
+      "note": "Tap ('tap'), move (the 'tap' sound in the move handler and 'pop'), win ('success') and fail ('fail') each have an Audio.play call."
     },
     "haptics": {
       "ok": true,
-      "note": "Light haptics on taps, medium on wrong moves and completions, heavy on win and fail."
+      "note": "Light, medium and heavy haptics fire on tap, invalid move/completion and win/fail."
     },
     "reduce_motion": {
       "ok": true,
-      "note": "Shakes, bounces, squash and screen shake all go through kit Feel calls, and level.gd checks Feel.reduce_motion() for its own motion."
+      "note": "Shakes, bounces, pops and squashes all go through kit Feel calls, and the custom motion at level.gd:105/251 is guarded by Feel.reduce_motion()."
     },
     "glanceable": {
       "ok": true,
-      "note": "Five large pools with four clear item slots, high-contrast items, a level label and an arrow make the state readable at a glance at 390x844."
+      "note": "Five clear pools with large, high-contrast items, an arrow and a one-line instruction make the state readable at a glance at 390x844."
     },
     "shape_coding": {
       "ok": true,
-      "note": "Each kind has its own icon (shell, spiral, star) as well as its own color (red, blue, green)."
+      "note": "The three kinds differ by icon (shell, spiral, star) as well as by color (red, blue, green)."
     },
     "palette": {
       "ok": true,
-      "note": "Menu, level and result share the same dark teal background, peach buttons and coral accents and read as one game."
+      "note": "Menu, level and result share the dark teal background, peach buttons and coral accents, so they look like one game, although menu and result are plainer than the level's wave backdrop."
     },
     "clear_next": {
       "ok": true,
-      "note": "The menu has a prominent Play button, the level has an arrow plus an instruction line, and the result screen leads with Next."
+      "note": "Menu leads with Play, the level shows an arrow plus 'Tap the pool the arrow points at.' and a Hint button, and the result screen leads with Next."
     },
     "idle_life": {
       "ok": false,
-      "note": "No idle animation call appears in events and the waves and arrow look static, so nothing is shown to move while the player waits."
+      "note": "No idle animation call shows in events.md, the arrow sits in the same place in both level screenshots, and menu and result look static; at most, the reduce_motion-guarded code at level.gd:105/251 might hold an idle tween."
     }
   }
 }

@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Tests for tools/assets.py (asset manifest gate)."""
 import json
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -21,7 +22,7 @@ class AssetsTest(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.game = Path(self.tmp.name)
         (self.game / "project" / "art").mkdir(parents=True)
-        (self.game / "project" / "art" / "a.svg").write_text("<svg/>")
+        (self.game / "project" / "art" / "a.svg").write_text('<svg viewBox="0 0 1 1"/>')
         (self.game / "project" / "addons" / "kit").mkdir(parents=True)
         (self.game / "project" / "addons" / "kit" / "k.png").write_bytes(b"kit")
         (self.game / "project" / ".godot").mkdir()
@@ -40,7 +41,7 @@ class AssetsTest(unittest.TestCase):
         self.assertEqual(assets.fix_checksums(self.game), ["project/art/a.svg"])
         self.assertEqual(assets.check(self.game), [])
         self.assertEqual(assets.gate(self.game), (True, "2 assets (1 files), licenses ok"))
-        (self.game / "project" / "art" / "a.svg").write_text("<svg></svg>")
+        (self.game / "project" / "art" / "a.svg").write_text('<svg viewBox="0 0 2 2"/>')
         self.assertIn("stale", assets.check(self.game)[0])
 
     def test_unlisted_and_missing_files(self):
@@ -65,6 +66,32 @@ class AssetsTest(unittest.TestCase):
                      "project/y.png: unknown field extra", "kind must be one of",
                      "source missing", "assets[7] is not an object"):
             self.assertIn(part, text)
+
+    def test_image_rules(self):
+        art = self.game / "project" / "art"
+        png = b"\x89PNG\r\n\x1a\n" + b"\0\0\0\rIHDR" + struct.pack(">II", 4096, 16) + b"\0" * 8
+        (art / "big.png").write_bytes(png)
+        webp = b"RIFF\0\0\0\0WEBPVP8X" + b"\0" * 8 + (99).to_bytes(3, "little") + (9).to_bytes(3, "little")
+        (art / "w.webp").write_bytes(webp)
+        jpg = b"\xff\xd8\xff\xe0\0\x04ab\xff\xc0\0\x11\x08" + struct.pack(">HH", 30, 40) + b"\0" * 8
+        (art / "j.jpg").write_bytes(jpg)
+        (art / "a.svg").write_text('<svg viewBox="0 0 1 1"><script>x</script></svg>')
+        (art / "a.svg.import").write_text("[params]\ncompress/mode=2\nmipmaps/generate=true\n")
+        self.assertEqual(assets.image_size(art / "big.png"), (4096, 16))
+        self.assertEqual(assets.image_size(art / "w.webp"), (100, 10))
+        self.assertEqual(assets.image_size(art / "j.jpg"), (40, 30))
+        self.write([entry("project/art/a.svg"), entry("project/art/big.png"),
+                    entry("project/art/w.webp"), entry("project/art/j.jpg")])
+        assets.fix_checksums(self.game)
+        text = "\n".join(assets.check(self.game))
+        self.assertIn("big.png: 4096x16 px > 2048 px", text)
+        self.assertIn("a.svg: external reference or script", text)
+        self.assertIn("a.svg: import compress/mode must be 0", text)
+        self.assertIn("a.svg: import mipmaps/generate must be false", text)
+        self.assertNotIn("w.webp", text)
+        self.assertNotIn("j.jpg", text)
+        (art / "w.webp").write_bytes(b"RIFFxxxxWEBPVP8Z")
+        self.assertIn("w.webp: unreadable image header", "\n".join(assets.check(self.game)))
 
     def test_schema(self):
         (self.game / "assets.json").write_text('{"schema": 2, "assets": []}')

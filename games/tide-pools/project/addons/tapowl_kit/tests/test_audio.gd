@@ -3,6 +3,7 @@
 extends SceneTree
 
 const Synth := preload("res://addons/tapowl_kit/audio/synth.gd")
+const OGG := "res://audio/kit_test.ogg"
 
 var failures: Array[String] = []
 
@@ -42,6 +43,18 @@ func _run() -> void:
 	check(audio.warned.has("sfx:nope"), "unknown sound warned")
 	audio.table.sfx["gone"] = "res://audio/missing.ogg"
 	check(audio.play("gone") == null and audio.warned.has("sfx:gone"), "missing file is null")
+	audio.table.sfx["tap"] = "res://audio/missing.ogg"
+	audio._cache.clear()
+	var fallback: AudioStream = audio.stream_for("sfx", "tap")
+	check(fallback is AudioStreamWAV and audio.warned.has("sfx:tap"), "missing game file uses the kit synth")
+	if ResourceLoader.exists(OGG):  # put there by tools/test_kit.py when ffmpeg exists
+		audio.table.sfx["ogg"] = OGG
+		audio.table.music["ogg"] = OGG
+		var player: AudioStreamPlayer = audio.play("ogg")
+		check(player != null and player.stream is AudioStreamOggVorbis, "OGG sound plays")
+		var music: AudioStreamOggVorbis = audio.stream_for("music", "ogg", true) as AudioStreamOggVorbis
+		check(music != null and music.loop and not player.stream.loop, "OGG music loops")
+		print("KIT AUDIO OGG checked")
 
 	audio.set_sound_enabled(false)
 	check(audio.play("tap") == null, "muted sound plays nothing")
