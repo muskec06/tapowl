@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/02-block-rules-solver
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/03-block-generator
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-4-final.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -31,7 +31,7 @@ user (external/paid services) and runs when the user decides.
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-template-contract](steps/phase-5/01-template-contract.md) | done | 18bc766 |
-| [02-block-rules-solver](steps/phase-5/02-block-rules-solver.md) | pending | |
+| [02-block-rules-solver](steps/phase-5/02-block-rules-solver.md) | done | 785e95c |
 | [03-block-generator](steps/phase-5/03-block-generator.md) | pending | |
 | [04-block-scenes](steps/phase-5/04-block-scenes.md) | pending | |
 | [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | pending | |
@@ -42,6 +42,15 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 02-block-rules-solver — done (785e95c)
+- Has: templates/block/project/rules/ rules.gd (from_spec, legal_actions, apply, is_legal,
+  fits, hint, undo, piece_cells, placement_key), shapes.gd (parse, rotated, orientations),
+  solver.gd (solve(state, budget) -> {solved, moves, nodes, backtracks}), levels.gd (6)
+- Next step uses: Shapes.*, Solver.solve nodes/backtracks for difficulty; new_game() still
+  cycles levels.gd until generator.gd exists; spec {board: [rows], pieces, rotate}
+- Run: python3 -m unittest tools.test_block (from tools/: test_block)
+- Decision: D-047 (fill-the-board variant; user asked Claude to decide)
 
 ### 01-template-contract — done (18bc766)
 - Has: templates/README.md (template contract); tools/test_templates.py (built(),
@@ -62,14 +71,6 @@ user (external/paid services) and runs when the user decides.
 - Decision: block = fill the board with polyominoes; merge = equal tiles merge, seeded
   visible queue (reasonable reading of D-016; the user may change them before 02/05)
 - Open/issue: phase-4/06 waits on the user
-
-### 07-game-assets — done (4f58380)
-- Has: kit 0.9.6 Feel.drift(node, offset, time) / Feel.breathe(node, amount, time) (looping
-  idle tweens, null under reduce motion); tide-pools OGG sfx + audio/sounds.json, idle life
-- Next step uses: games/tide-pools/STATUS.md (sizes, feel 13/13), docs/history/phase-4.md
-- Run: python3 tools/verify.py tide-pools (14/14)
-- Decision: 06-external-providers waits on the user (external/paid service choice)
-- Open/issue: android nightly cron still unconfirmed; GDScript-set colors not style-checked
 
 ## Tried and dropped
 

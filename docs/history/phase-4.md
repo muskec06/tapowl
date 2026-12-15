@@ -1,10 +1,9 @@
 
 
-### 05-licensed-font — done (51ae313)
-- Has: kit 0.9.5 kit/ui/fonts (nunito.ttf: Nunito 700 subset 30 KB, OFL.txt, fonts.json,
-  .import); UI.load_font() → theme default + ThemeDB.fallback_font; tools/font.py (build,
-  cmap, missing, check_project); gate_i18n fails on glyphs the kit font lacks
-- Next step uses: font.cmap(path), font.missing(texts, points), kit/ui/fonts/fonts.json
-- Run: python3 tools/font.py check [<id>] | build <source.ttf> (fonttools 4.55.3, dev only)
-- Decision: D-045. tide-pools hint text lost "→" (not in Nunito); web download +20 KB
-- Open/issue: source fetched from google/fonts main (sha256 pinned in fonts.json)
+### 07-game-assets — done (4f58380)
+- Has: kit 0.9.6 Feel.drift(node, offset, time) / Feel.breathe(node, amount, time) (looping
+  idle tweens, null under reduce motion); tide-pools OGG sfx + audio/sounds.json, idle life
+- Next step uses: games/tide-pools/STATUS.md (sizes, feel 13/13), docs/history/phase-4.md
+- Run: python3 tools/verify.py tide-pools (14/14)
+- Decision: 06-external-providers waits on the user (external/paid service choice)
+- Open/issue: android nightly cron still unconfirmed; GDScript-set colors not style-checked
