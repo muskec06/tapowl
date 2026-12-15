@@ -124,6 +124,10 @@ jobs:
           pattern: slim-android-lib-*
           path: godot/platform/android/java/lib/libs
           merge-multiple: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install --quiet scons zstandard  # gradle checks that scons exists
       - name: Assemble Android templates
         run: |
           find godot/platform/android/java/lib/libs -name '*.so' | sort
