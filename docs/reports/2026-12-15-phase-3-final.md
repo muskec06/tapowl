@@ -29,14 +29,12 @@ back button; web and Android sizes are measured and now within the enforced budg
 - The android nightly schedule has not fired yet; only push runs prove the pipeline.
 - The CI emulator often hangs on shutdown after a passing test; the step is cut at
   10 minutes and judged by smoke/result.txt.
-- Godot 4.8 Android needs vulkan=yes to compile; text_server_fb has no RTL/complex
-  scripts (fine for EN/TR, revisit before such locales).
+- Android needs vulkan=yes to compile; text_server_fb lacks RTL scripts (fine for EN/TR).
 - Kit test bridges still ship in exports (planned in phase-4/04); idle life is the one
   open feel item (phase-4/07).
 
 ## Needs the user
-- Phase 4 step 06: whether to use any external (possibly paid) asset service; until then
-  the pipeline uses offline providers only. Release signing keys stay a Phase 7 item.
+- Phase 4/06: whether to use an external (maybe paid) asset service; offline until then.
 
 ## Next
 - Phase 4 — asset pipeline, starting with 01-asset-manifest-gate.
