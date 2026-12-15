@@ -17,6 +17,8 @@ inside a scaffolded game (tools/test_kit.py).
 - `flow/flow.gd` (autoload `Flow`): `await goto(screen, params)` with fade; screens are
   `res://scenes/<name>.tscn` (menu, level, result; pause optional) and read `Flow.params`
   in `_ready`; `back()`, `pause(on)`. Prints `FLOW <screen>` in editor builds (launch gate).
+  Android back button: `go_back()` per `back_action()` (menu quits, paused resumes,
+  level/result go to menu, other screens go back); prints `TAPOWL back <action>`.
   `dry_run = true` records `requests` ({screen, params}; back = "<back>") instead of moving.
 - `flow/boot.tscn`: every game's main scene; goes to `menu`.
 - `ui/ui.gd` (autoload `UI`): theme from `ui/palette.json` (kit default, overridden by the

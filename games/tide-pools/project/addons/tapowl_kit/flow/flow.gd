@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Flow (autoload): screen changes with a fade, history for back, pause overlay.
+# Flow (autoload): screen changes with a fade, history for back, pause overlay, and the
+# Android back button (menu: quit; paused: resume; level/result: menu; others: back).
 # Screens are scenes the template provides at res://scenes/<name>.tscn:
 # menu, level, result (required) and pause (optional). The kit supplies defaults in
 # res://addons/tapowl_kit/flow/screens/ (settings) when the template has none.
@@ -30,6 +31,39 @@ func _ready() -> void:
 	_curtain.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_curtain.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_curtain)
+	get_tree().quit_on_go_back = false  # Android back goes through go_back()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		go_back()
+
+
+## What the Android back button does now: "quit", "resume", "menu", "back" or "" (busy).
+func back_action() -> String:
+	if busy:
+		return ""
+	if is_paused():
+		return "resume"
+	if current == "" or current == "menu":
+		return "quit"
+	if current == "level" or current == "result" or history.size() < 2:
+		return "menu"
+	return "back"
+
+
+func go_back() -> void:
+	var action := back_action()
+	print("TAPOWL back %s" % action)  # read by the emulator smoke test
+	match action:
+		"quit":
+			get_tree().quit()
+		"resume":
+			pause(false)
+		"menu":
+			goto("menu")
+		"back":
+			back()
 
 
 func screen_path(screen: String) -> String:

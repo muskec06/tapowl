@@ -25,13 +25,24 @@ func _run() -> void:
 	check(await flow.goto("level", {"level": 2}), "goto level")
 	check(current_scene.name == "Level" and flow.params.level == 2, "level shown with params")
 	check(not flow.has_screen("nope"), "missing screen reported")
+	check(flow.back_action() == "menu", "back button in level: %s" % flow.back_action())
+	check(not quit_on_go_back, "back button does not quit by itself")
 	flow.pause(true)
+	check(flow.back_action() == "resume", "back button while paused")
 	check(paused and flow.is_paused(), "pause on")
 	flow.pause(false)
 	check(not paused, "pause off")
 	check(await flow.back(), "back works")
 	check(flow.current == "menu" and current_scene.name == "Menu", "back to menu")
 	check(flow.history == ["menu"], "history after back: %s" % [flow.history])
+	check(flow.back_action() == "quit", "back button in menu quits")
+	if flow.has_screen("settings"):
+		check(await flow.goto("settings"), "goto settings")
+		check(flow.back_action() == "back", "back button in settings goes back")
+		flow.go_back()
+		while flow.busy or flow.current != "menu":
+			await process_frame
+		check(current_scene.name == "Menu", "back button returns to menu")
 	flow.dry_run = true
 	check(not await flow.goto("level", {"level": 4}) and not await flow.back(), "dry run moves")
 	check(flow.current == "menu" and flow.requests == [{"screen": "level", "params": {"level": 4}},

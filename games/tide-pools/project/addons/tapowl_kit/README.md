@@ -17,6 +17,8 @@ inside a scaffolded game (tools/test_kit.py).
 - `flow/flow.gd` (autoload `Flow`): `await goto(screen, params)` with fade; screens are
   `res://scenes/<name>.tscn` (menu, level, result; pause optional) and read `Flow.params`
   in `_ready`; `back()`, `pause(on)`. Prints `FLOW <screen>` in editor builds (launch gate).
+  Android back button: `go_back()` per `back_action()` (menu quits, paused resumes,
+  level/result go to menu, other screens go back); prints `TAPOWL back <action>`.
   `dry_run = true` records `requests` ({screen, params}; back = "<back>") instead of moving.
 - `flow/boot.tscn`: every game's main scene; goes to `menu`.
 - `ui/ui.gd` (autoload `UI`): theme from `ui/palette.json` (kit default, overridden by the
@@ -70,8 +72,9 @@ never mutate their input and never touch nodes, time or global randomness.
 ## Bridge (headless hooks)
 
 - `bridge/runner.gd`: plays N episodes with a bot and prints
-  `PLAYTEST {"bot","episodes","wins","avg_steps","timeouts"}`. Episode i uses seed
-  `seed + i`; an episode that hits max steps is a timeout and counts as no win.
+  `PLAYTEST {"bot","episodes","wins","avg_steps","timeouts","trace"}`. Episode i uses seed
+  `seed + i`; an episode that hits max steps is a timeout and counts as no win. `trace` hashes
+  every state seen (JSON), so the rules gate can tell two runs apart even when the totals match.
 - `bridge/bots.gd`: `random`, `idle` (never acts), `greedy` (uses `hint`, else the first action).
 - `bridge/ui_dump.gd`: per screen and locale at 390x844 prints `UI {json}` (visible controls: rect in
   css px, text, font px, fg/bg colors, interactive) and, pressing each button with `Flow.dry_run`,

@@ -49,6 +49,12 @@ class SmokeTest(unittest.TestCase):
         self.assertIn("did not start", smoke.problems("", PKG, expect_win=False)[0])
 
 
+    def test_back_problems(self):
+        log = "I/godot ( 1): TAPOWL back menu\nI/godot ( 1): TAPOWL back quit\n"
+        self.assertEqual(smoke.back_problems(log, True), [])
+        self.assertEqual(len(smoke.back_problems(log, False)), 1)
+        self.assertEqual(len(smoke.back_problems("", False)), 2)
+
     def test_result_file(self):
         with tempfile.TemporaryDirectory() as tmp, \
                 mock.patch.object(smoke, "run", return_value={"problems": [], "screen": [1, 2, 3]}):

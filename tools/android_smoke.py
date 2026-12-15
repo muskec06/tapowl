@@ -5,8 +5,9 @@ Usage: python3 tools/android_smoke.py <id> --apk FILE [--out DIR] [--no-play]
        python3 tools/android_smoke.py --all --apk-dir DIR [--out DIR] [--no-play]
 Installs the APK, starts it, waits for the Godot banner in logcat, then plays the game's
 tests/web_plan.gd taps (made for the emulator screen in dp) with `adb shell input tap`
-and expects the game's "TAPOWL won level 1" line (D-032). Fails on a crash, an ANR or a
-Godot error line. Screenshots (adb screencap) and logcat go to DIR (default
+and expects the game's "TAPOWL won level 1" line (D-032); then presses the Android back
+button twice: the result screen must go to the menu, the menu must quit (kit Flow.go_back).
+Fails on a crash, an ANR or a Godot error line. Screenshots (adb screencap) and logcat go to DIR (default
 games/<id>/build/logs/android_smoke). Runs only where an emulator exists: GitHub Actions
 (D-005).
 """
@@ -25,6 +26,8 @@ import web_play
 ROOT = Path(__file__).resolve().parent.parent
 BANNER = "Godot Engine v"
 WON = "TAPOWL won level"
+BACK = "TAPOWL back "  # kit Flow.go_back()
+BACK_WAIT = 4.0
 START_TIMEOUT = 90  # seconds until the Godot banner
 SETTLE = 15.0  # seconds after the banner before the first tap (splash, boot, menu; slow emulator)
 IDLE = 30  # seconds to let a freshly booted emulator settle (input devices, app installs)
@@ -103,6 +106,16 @@ def godot_errors(log):
     return errors
 
 
+def back_problems(log, quit_ok):
+    """Problems of the back button run: result -> menu, then menu -> quit."""
+    out = []
+    if BACK + "menu" not in log:
+        out.append("back button on the result screen did not go to the menu")
+    if BACK + "quit" not in log or not quit_ok:
+        out.append("back button on the menu did not quit")
+    return out
+
+
 def _alive(package):
     return bool(adb("shell", "pidof", package, check=False).strip())
 
@@ -156,15 +169,25 @@ def run(game_id, apk, out=None, play=True, root=ROOT):
             if "shot" in step:
                 shot(step["shot"])
         time.sleep(2)
+        # Android back button (kit Flow.go_back): result -> menu, then menu -> quit.
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(BACK_WAIT)
+        shot("back-to-menu")
+        alive = _alive(package)
+        adb("shell", "input", "keyevent", "KEYCODE_BACK")
+        time.sleep(BACK_WAIT)
+        quit_ok = not _alive(package)
     else:
         shot("menu")
+        alive = _alive(package)
     log = _logcat()
     (out / "logcat.txt").write_text(log)
-    alive = _alive(package)
     adb("shell", "am", "force-stop", package, check=False)
     found = problems(log, package, expect_win=bool(plan and plan.get("moves")))
     if not alive:
         found.append("app is not running at the end of the run")
+    if plan:
+        found += back_problems(log, quit_ok)
     return {"problems": found,
             "shots": shots, "screen": [w, h, density]}
 
