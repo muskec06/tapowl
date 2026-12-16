@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/06-merge-generator
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/07-merge-scenes
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-16-phase-5-interim.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -35,13 +35,20 @@ user (external/paid services) and runs when the user decides.
 | [03-block-generator](steps/phase-5/03-block-generator.md) | done | e4d586c |
 | [04-block-scenes](steps/phase-5/04-block-scenes.md) | done | c58717e |
 | [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | done | b7d0275 |
-| [06-merge-generator](steps/phase-5/06-merge-generator.md) | pending | |
+| [06-merge-generator](steps/phase-5/06-merge-generator.md) | done | a54762d |
 | [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | pending | |
 | [08-block-game](steps/phase-5/08-block-game.md) | pending | |
 | [09-merge-game](steps/phase-5/09-merge-game.md) | pending | |
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### phase-5/06-merge-generator — done (a54762d)
+- Has: templates/merge/project/rules/generator.gd (CURVE, band_start, generate, deal, playout_goal, summary); rules.new_game uses it
+- Next step uses: Generator.generate(level) -> {board, queue, goal, moves, steps}; Rules hint/undo/result
+- Run: `cd tools && python3 -m unittest test_merge`
+- Decision: steps band = 1 + floor((level-1)*0.22), cap 7; playout goal 2 steps past the band; moves = steps + slack; 30 levels in ~14 s
+- Open/issue: CI godot job timeout raised to 20 min (merge gates add ~4 min); full local run ~8.5 min
 
 ### 05-merge-rules-solver — done (b7d0275)
 - Has: templates/merge/project/rules/ rules.gd (from_spec, legal_actions, is_legal,
@@ -62,15 +69,6 @@ user (external/paid services) and runs when the user decides.
 - Run: python3 -m unittest discover -s tools -q (test_block, test_templates)
 - Open/issue: ui_dump gates lay out level 1 only (Turn button checked by screenshot);
   interim report docs/reports/2026-12-16-phase-5-interim.md
-
-### 03-block-generator — done (e4d586c)
-- Has: templates/block/project/rules/generator.gd (CURVE, params, row_index, generate,
-  cut_board, trivial, start_state, rows_of, summary); rules.new_game uses it
-- 30 levels: boards 3x2..6x5, pieces 2..8 (never drop), rotation from 11, holes from 14;
-  effort (backtracks) rises within each curve row; generation ~6 s for 30 levels
-- Next step uses: rules.piece_cells, state width/height/cells/pieces/placed, hint()
-- Run: python3 tools/levels.py <id> --dump 30
-- Open/issue: random bot wins the tiny early boards (random_max_win 1.0, as in sort)
 
 ## Tried and dropped
 
