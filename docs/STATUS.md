@@ -43,7 +43,7 @@ user (external/paid services) and runs when the user decides.
 
 ## Latest handoff notes
 
-### phase-5/06-merge-generator — done (a54762d)
+### 06-merge-generator — done (a54762d)
 - Has: templates/merge/project/rules/generator.gd (CURVE, band_start, generate, deal, playout_goal, summary); rules.new_game uses it
 - Next step uses: Generator.generate(level) -> {board, queue, goal, moves, steps}; Rules hint/undo/result
 - Run: `cd tools && python3 -m unittest test_merge`
