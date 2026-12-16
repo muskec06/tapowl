@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "date": "2026-12-16",
+  "reviewer": "independent agent: checklist, screenshots and events.md only",
+  "project_sha256": "ab2a471c255c468345210443ae0df7c68453ee7cf9b19b943f731d62f5f2d606",
+  "items": {
+    "press_feedback": {
+      "ok": true,
+      "note": "All 10 UI buttons use TapButton (tap sound, light haptic, scale tween) and piece/cell taps in level.gd play tap audio with a haptic."
+    },
+    "move_motion": {
+      "ok": true,
+      "note": "Placing a piece pops the covered cells (Feel.pop at level.gd:399), squashes the selected piece and bounces cells on undo/hint."
+    },
+    "completion_burst": {
+      "ok": true,
+      "note": "Feel.particles(\"burst\") fires at the board center (level.gd:401) right after the placement pop and pop sound."
+    },
+    "win_celebration": {
+      "ok": true,
+      "note": "A win fires confetti, heavy haptic and the success sound, and result.png shows a clear 'Square sewn!' screen with three popping stars and the move count."
+    },
+    "fail_feedback": {
+      "ok": true,
+      "note": "Wrong taps shake the tray or the target cell with a tap sound and medium haptic, and a failed level gets a screen shake plus the fail sound."
+    },
+    "sound_events": {
+      "ok": true,
+      "note": "Tap plays 'tap', a placement plays 'pop', a win plays 'success' and a failure plays 'fail'."
+    },
+    "haptics": {
+      "ok": true,
+      "note": "Light haptics on taps and placements, medium on wrong actions and heavy on win and fail."
+    },
+    "reduce_motion": {
+      "ok": true,
+      "note": "All shakes, bounces, pops, squashes, drift and breathe go through kit Feel calls; the only raw tween is TapButton's own press scale inside the kit."
+    },
+    "glanceable": {
+      "ok": true,
+      "note": "The 2x3 quilt frame with empty stitched slots, the filled patches and the tray of remaining pieces read clearly at 390x844."
+    },
+    "shape_coding": {
+      "ok": true,
+      "note": "Pieces differ in footprint (1x2 vs 2x2) and in fabric pattern (dots vs diagonal stitches) as well as in color."
+    },
+    "palette": {
+      "ok": true,
+      "note": "Menu, level and result share the same linen background, terracotta buttons, brown text and ochre accents."
+    },
+    "clear_next": {
+      "ok": true,
+      "note": "The menu has a prominent Play button, the level shows an arrow with 'Tap what the arrow points at.', and the result offers Next and Menu."
+    },
+    "idle_life": {
+      "ok": true,
+      "note": "The hint arrow drifts (Feel.drift) and the selectable piece breathes (Feel.breathe) while the player waits."
+    }
+  }
+}

@@ -9,6 +9,7 @@ func _ready() -> void:
 	var won: bool = Flow.params.get("won", false)
 	var stars := int(Flow.params.get("stars", 0))
 	var level := int(Flow.params.get("level", 1)) + (1 if won else 0)
+	load("res://scenes/level.gd").add_linen(self)
 	var box := UI.screen_root(self)
 	box.add_child(UI.label(tr("WON" if won else "LOST"), "title"))
 	var row := HBoxContainer.new()
@@ -20,7 +21,7 @@ func _ready() -> void:
 		star.texture = STAR
 		star.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		star.custom_minimum_size = Vector2.ONE * 56.0 * UI.px
-		star.modulate = UI.color("accent") if i < stars else UI.color("surface")
+		star.modulate = UI.color("accent") if i < stars else Color(UI.color("text_muted"), 0.35)
 		row.add_child(star)
 		star_nodes.append(star)
 	box.add_child(UI.label(tr("STARS") % stars, "body", true))

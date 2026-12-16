@@ -7,21 +7,45 @@
     "icon_sky": "#5cc8ff",
     "icon_cloud": "#e8eef5",
     "icon_sun": "#ffb454",
-    "ink": "#14202f"
+    "ink": "#14202f",
+    "cream": "#fff4e0",
+    "chalk": "#a08c74",
+    "linen_line": "#e4d8c4",
+    "wood": "#9a6b3f",
+    "wood_dark": "#6e4a2a",
+    "brass": "#c9a227",
+    "brass_dark": "#7a5f12"
   },
-  "notes": "Write the game's art style here: shapes, strokes, corner radius, mood. Every SVG color must be listed in colors (or come from project/ui/palette.json and items.json).",
+  "notes": "Cozy sewing table seen from above. Light linen background with a faint weave; the quilt square sits in a wooden hoop (nine-patch). Fabric patches are rounded squares (radius 8 of 64) in the item colors with a cream print (dots, stripes, checks, star, waves, leaves, heart, diamonds) and a dashed cream stitch line; empty spots are surface-colored with a dashed chalk line. Buttons are brass with four holes. Flat shapes, no gradients, strokes 3-4 px at 64-96 px.",
   "contrast": [
     {
-      "fg": "ink",
+      "fg": "cream",
       "bg": "items",
       "min": 3.0,
-      "why": "item symbols on item colors (WCAG non-text 3:1)"
+      "why": "fabric prints on fabric colors (WCAG non-text 3:1)"
     },
     {
       "fg": "items",
       "bg": "background",
       "min": 3.0,
-      "why": "items on the screen background"
+      "why": "patches on the linen background"
+    },
+    {
+      "fg": "accent",
+      "bg": "background",
+      "min": 3.0,
+      "why": "tutorial arrow, selection and stars on linen"
+    },
+    {
+      "fg": "wood_dark",
+      "bg": "background",
+      "min": 3.0,
+      "why": "hoop edge against the linen"
     }
-  ]
+  ],
+  "stroke": [
+    3,
+    4
+  ],
+  "radius": 8
 }

@@ -19,6 +19,7 @@ var quilt_squares: Array = []  # one Control per square of the shown quilt
 
 
 func _ready() -> void:
+	load("res://scenes/level.gd").add_linen(self)
 	var box := UI.screen_root(self)
 	box.add_child(UI.label(tr("TITLE"), "title"))
 	var level := int(Save.data.progress.last_level)

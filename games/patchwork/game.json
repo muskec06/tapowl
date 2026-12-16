@@ -4,7 +4,7 @@
   "title": "Patchwork",
   "template": "block",
   "theme": "a cozy sewing table: fabric patches stitched into a quilt",
-  "stage": "polish",
+  "stage": "verified",
   "state": "active",
   "created": "2026-12-16",
   "updated": "2026-12-16",
@@ -55,6 +55,10 @@
     "difficulty": "pass",
     "i18n": "pass",
     "monetization": "pass",
-    "assets": "pass"
+    "assets": "pass",
+    "input": "pass",
+    "onboarding": "pass",
+    "readability": "pass",
+    "feel": "pass"
   }
 }

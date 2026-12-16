@@ -11,6 +11,10 @@ const Generator := preload("res://rules/generator.gd")
 const CELL := preload("res://art/cell.svg")
 const BLOCK := preload("res://art/block.svg")
 const POINTER := preload("res://art/pointer.svg")
+const LINEN := preload("res://art/linen.svg")
+const HOOP := preload("res://art/hoop.svg")
+const BUTTON := preload("res://art/button.svg")
+const HOOP_EDGE := 22  # texture px of hoop.svg kept unstretched at each side
 const SHAPES := [preload("res://art/shape_0.svg"), preload("res://art/shape_1.svg"),
 		preload("res://art/shape_2.svg"), preload("res://art/shape_3.svg"),
 		preload("res://art/shape_4.svg"), preload("res://art/shape_5.svg"),
@@ -46,6 +50,7 @@ func _ready() -> void:
 	state = rules.new_game(level, level)
 	_load_colors()
 	Analytics.level_start(level)
+	add_linen(self)
 	var box := UI.screen_root(self)
 	var top := HBoxContainer.new()
 	top.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -116,6 +121,17 @@ static func intro_key(at: int) -> String:
 	return "GOAL"
 
 
+## The linen table under a screen: a tiled weave behind everything else.
+static func add_linen(screen: Control) -> void:
+	var linen := TextureRect.new()
+	linen.texture = LINEN
+	linen.stretch_mode = TextureRect.STRETCH_TILE
+	linen.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	linen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	linen.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(linen)
+
+
 func _load_colors() -> void:
 	var json := JSON.new()
 	if FileAccess.file_exists(ITEMS_JSON) and json.parse(FileAccess.get_file_as_string(ITEMS_JSON)) == OK:
@@ -129,8 +145,24 @@ func _build_board() -> void:
 	var usable: float = (UI.REFERENCE_WIDTH - 32.0) / state.width
 	cell_size = maxf(minf(MAX_CELL, minf(usable, 330.0 / state.height)), 48.0) * UI.px
 	board.custom_minimum_size = Vector2(state.width, state.height) * cell_size
+	var hoop := NinePatchRect.new()
+	hoop.texture = HOOP
+	hoop.patch_margin_left = HOOP_EDGE
+	hoop.patch_margin_top = HOOP_EDGE
+	hoop.patch_margin_right = HOOP_EDGE
+	hoop.patch_margin_bottom = HOOP_EDGE
+	var rim := 14.0 * UI.px
+	hoop.position = -Vector2.ONE * rim
+	hoop.size = board.custom_minimum_size + Vector2.ONE * 2.0 * rim
+	hoop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board.add_child(hoop)
 	for i in state.cells.size():
-		if state.cells[i] == Rules.HOLE:
+		if state.cells[i] == Rules.HOLE:  # a sewn-on button: stays uncovered
+			var button := _layer(BUTTON, Color.WHITE)
+			button.set_anchors_preset(Control.PRESET_TOP_LEFT)
+			button.position = Vector2(i % state.width, i / state.width) * cell_size
+			button.size = Vector2.ONE * cell_size
+			board.add_child(button)
 			cell_nodes.append(null)
 			continue
 		var cell := Control.new()
@@ -315,11 +347,13 @@ func tap_cell(index: int) -> void:
 			_select(owner)
 		else:
 			Feel.shake(tray, 6.0)
+			Audio.play("tap")
 			Feel.haptic("medium")
 		return
 	var action: Variant = placement_at(selected, index)
 	if action == null:
 		Feel.shake(cell_nodes[index].root, 8.0)
+		Audio.play("tap")
 		Feel.haptic("medium")
 		return
 	_select(-1)
