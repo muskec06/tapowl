@@ -10,11 +10,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import export_web
 import godot
 import levels
 import newgame
 import playtest
 import verify
+import web_play
+from test_sort import has_playwright
 
 REQUIRED = os.environ.get("TAPOWL_REQUIRE_GODOT") == "1"
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,6 +72,20 @@ class HeadlessTest(unittest.TestCase):
         self.assertEqual(pieces, sorted(pieces))
         self.assertEqual([r["steps"] for r in rows], pieces)
         self.assertIn("| level | board | holes | pieces |", levels.table(rows))
+
+    def test_web_plan_and_touch_play_win_level_1(self):
+        plan = web_play.make_plan("block-game", root=self.root)
+        taps = [s["tap"] for s in plan["steps"] if "tap" in s]
+        self.assertEqual(len(taps), 1 + 2 * plan["moves"])
+        self.assertTrue(all(0 < x < 390 and 0 < y < 844 for x, y in taps), taps)
+        if not export_web.template_path().exists() or not has_playwright():
+            if REQUIRED:
+                raise AssertionError("web template or playwright missing")
+            self.skipTest("web template or playwright missing")
+        out = export_web.export("block-game", root=self.root)["out"]
+        result = web_play.play(out, plan, self.root / "play")
+        self.assertEqual(web_play.problems(result, plan), [])
+        self.assertIn("TAPOWL won level 1", result["marks"])
 
     def test_greedy_wins_early_levels(self):
         for level in range(1, 7):

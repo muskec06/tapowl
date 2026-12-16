@@ -10,5 +10,122 @@
       },
       "levels": 30
     }
+  },
+  "assets": [
+    {
+      "path": "synth:tap",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:pop",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:success",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:fail",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/cell.svg",
+      "kind": "image",
+      "source": "authored for the tapowl block template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/block.svg",
+      "kind": "image",
+      "source": "authored for the tapowl block template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/star.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/pointer.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/shape_0.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/shape_1.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/shape_2.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/shape_3.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/shape_4.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/shape_5.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/shape_6.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/shape_7.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later"
+    }
+  ],
+  "style": {
+    "colors": {
+      "ink": "#14202f"
+    },
+    "contrast": [
+      {
+        "fg": "ink",
+        "bg": "items",
+        "min": 3.0,
+        "why": "item symbols on item colors (WCAG non-text 3:1)"
+      },
+      {
+        "fg": "items",
+        "bg": "background",
+        "min": 3.0,
+        "why": "items on the screen background"
+      }
+    ]
   }
 }

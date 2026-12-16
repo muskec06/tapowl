@@ -6,5 +6,56 @@ msgstr ""
 msgid "TITLE"
 msgstr "{{TITLE}}"
 
-msgid "GOAL_TEXT"
-msgstr "Her hücreyi doldur"
+msgid "WON"
+msgstr "Tahta doldu!"
+
+msgid "LOST"
+msgstr "Henüz değil"
+
+msgid "PLAY"
+msgstr "Oyna"
+
+msgid "NEXT"
+msgstr "Sonraki"
+
+msgid "RETRY"
+msgstr "Tekrar"
+
+msgid "MENU"
+msgstr "Menü"
+
+msgid "GOAL"
+msgstr "Parçalarla her hücreyi kapat."
+
+msgid "HELP"
+msgstr "Nasıl oynanır"
+
+msgid "HOW"
+msgstr "Bir parçaya, sonra tahtada bir hücreye dokun. Yerleşen parçaya dokunursan geri alırsın. Kazanmak için her hücreyi doldur."
+
+msgid "LEVEL_N"
+msgstr "Seviye %d"
+
+msgid "STEPS_ONE"
+msgstr "{n} hamle"
+
+msgid "STEPS_OTHER"
+msgstr "{n} hamle"
+
+msgid "HINT"
+msgstr "İpucu"
+
+msgid "UNDO_N"
+msgstr "Geri al (%d)"
+
+msgid "RESTART"
+msgstr "Baştan"
+
+msgid "ROTATE"
+msgstr "Çevir"
+
+msgid "STARS"
+msgstr "Yıldız: %d / 3"
+
+msgid "TUTORIAL"
+msgstr "Okun gösterdiği yere dokun."
