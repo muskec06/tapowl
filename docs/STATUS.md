@@ -4,8 +4,8 @@ Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
 **Next step:** phase-5/08b-block-greybox
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-16-phase-5-interim.md
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-16-phase-5-interim-2.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
 ## Phases
@@ -37,7 +37,7 @@ user (external/paid services) and runs when the user decides.
 | [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | done | b7d0275 |
 | [06-merge-generator](steps/phase-5/06-merge-generator.md) | done | a54762d |
 | [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | done | f1a1c32 |
-| [08a-block-brief](steps/phase-5/08a-block-brief.md) | done | COMMIT |
+| [08a-block-brief](steps/phase-5/08a-block-brief.md) | done | e43909c |
 | [08b-block-greybox](steps/phase-5/08b-block-greybox.md) | pending |  |
 | [08c-block-content](steps/phase-5/08c-block-content.md) | pending |  |
 | [08d-block-polish](steps/phase-5/08d-block-polish.md) | pending |  |
@@ -47,6 +47,13 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08a-block-brief — done (e43909c)
+- Has: games/patchwork (block, kit 0.9.7), design/brief.md + review.json (24/30), stage greybox
+- Next step uses: games/patchwork/STATUS.md review notes; `python3 tools/stage.py patchwork advance`
+- Run: `python3 tools/verify.py patchwork`
+- Decision: theme Patchwork Quilt (user); step 08 split into 08a..08f, one per stage
+- Open/issue: brief review notes (star moves definition, undo cap, no rule after 14)
 
 ### 07-merge-scenes — done (f1a1c32)
 - Has: templates/merge/project/scenes/level.gd (tap_cell, onboarding_target, _tile, _act goal-made feel), menu/result, art (cell, star, pointer, shape_0-7), ui palette/items (9 tile colors), EN/TR po, tests/web_plan.gd
@@ -61,16 +68,6 @@ user (external/paid services) and runs when the user decides.
 - Run: `cd tools && python3 -m unittest test_merge`
 - Decision: steps band = 1 + floor((level-1)*0.22), cap 7; playout goal 2 steps past the band; moves = steps + slack; 30 levels in ~14 s
 - Open/issue: CI godot job timeout raised to 20 min (merge gates add ~4 min); full local run ~8.5 min
-
-### 05-merge-rules-solver — done (b7d0275)
-- Has: templates/merge/project/rules/ rules.gd (from_spec, legal_actions, is_legal,
-  neighbors, apply, next_tile, moves_left, hint, undo; BLOCKED -1, EMPTY 0), solver.gd
-  (key, solve(state, budget) -> {solved, moves, nodes, reason}), levels.gd (6)
-- Next step uses: spec {board: [rows "1-9.#"], queue, goal: [[level, count]], moves};
-  new_game() still cycles levels.gd; Solver nodes and solution length for difficulty
-- Run: python3 -m unittest discover -s tools -q (test_merge)
-- Decision: D-048 (merge variant; user asked Claude to decide)
-- Open/issue: random bot wins the small fixtures; full local test run ~7.5 min
 
 ## Tried and dropped
 

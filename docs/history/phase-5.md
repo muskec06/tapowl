@@ -27,3 +27,13 @@
 - Run: python3 -m unittest discover -s tools -q (test_block, test_templates)
 - Open/issue: ui_dump gates lay out level 1 only (Turn button checked by screenshot);
   interim report docs/reports/2026-12-16-phase-5-interim.md
+
+### 05-merge-rules-solver — done (b7d0275)
+- Has: templates/merge/project/rules/ rules.gd (from_spec, legal_actions, is_legal,
+  neighbors, apply, next_tile, moves_left, hint, undo; BLOCKED -1, EMPTY 0), solver.gd
+  (key, solve(state, budget) -> {solved, moves, nodes, reason}), levels.gd (6)
+- Next step uses: spec {board: [rows "1-9.#"], queue, goal: [[level, count]], moves};
+  new_game() still cycles levels.gd; Solver nodes and solution length for difficulty
+- Run: python3 -m unittest discover -s tools -q (test_merge)
+- Decision: D-048 (merge variant; user asked Claude to decide)
+- Open/issue: random bot wins the small fixtures; full local test run ~7.5 min

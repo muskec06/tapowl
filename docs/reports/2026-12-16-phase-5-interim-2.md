@@ -12,7 +12,7 @@ chosen by the user), has a reviewed brief and is at greybox.
 | 05-merge-rules-solver | merge rules, IDDFS solver, 6 fixtures | b7d0275 |
 | 06-merge-generator | 30 generated levels, solution length 1..7, never drops | a54762d |
 | 07-merge-scenes | board, goal tiles, next-tile queue, moves left, EN/TR, web plan | f1a1c32 |
-| 08a-block-brief | games/patchwork brief, review 24/30, stage greybox | see STATUS |
+| 08a-block-brief | games/patchwork brief, review 24/30, stage greybox | e43909c |
 
 ## Numbers
 - Steps: 8/15 (step 08 split into 08a..08f, one per game stage)
