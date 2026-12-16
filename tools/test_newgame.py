@@ -58,8 +58,7 @@ class ScaffoldTest(unittest.TestCase):
                       (self.root / "games" / "REGISTRY.md").read_text())
 
     def test_refusals(self):
-        for gid, template in (("Bad_Id", "blank"), ("test-game", "blank"), ("other", "merge"),
-                              ("other", "nope")):
+        for gid, template in (("Bad_Id", "blank"), ("test-game", "blank"), ("other", "nope")):
             with self.assertRaises(newgame.ScaffoldError, msg=(gid, template)):
                 newgame.create(gid, "X", template, root=self.root)
         self.assertFalse((self.root / "games" / "other").exists())

@@ -4,7 +4,7 @@ Genre templates. A template carries the rules, scenes and gates setup for one ki
 game; theme and art are chosen separately per game (D-016).
 
 Built: `blank` (pipeline tests only), `sort` (Phase 1), `block` (Phase 5, fill the board
-with polyominoes; D-047). Planned: `merge` (Phase 5), later match-3, word and
+with polyominoes; D-047). In progress: `merge` (rules and solver; D-048). Later match-3, word and
 trend-driven ones (Phase 8). Order and limits: D-016. `tools/test_templates.py` checks the
 contract below for every built template (scenes present) and the rules part for templates
 in progress.

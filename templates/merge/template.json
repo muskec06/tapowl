@@ -1,0 +1,13 @@
+{
+  "description": "Merge puzzle: merge equal neighbor tiles to make the goal tiles within the move limit.",
+  "manifest": {
+    "playtest": {
+      "episodes": 10,
+      "max_steps": 60,
+      "difficulty": {
+        "random_max_win": 1.0,
+        "greedy_min_win": 1.0
+      }
+    }
+  }
+}
