@@ -1,0 +1,17 @@
+{
+  "interstitial": {
+    "every_levels": 3,
+    "first_level": 5
+  },
+  "products": [
+    {
+      "id": "remove_ads",
+      "price_usd": 2.99,
+      "type": "non_consumable"
+    }
+  ],
+  "rewarded": [
+    "hint",
+    "undo"
+  ]
+}

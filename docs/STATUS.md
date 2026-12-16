@@ -3,7 +3,7 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/08-block-game
+**Next step:** phase-5/08b-block-greybox
 **Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-16-phase-5-interim.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
@@ -37,7 +37,12 @@ user (external/paid services) and runs when the user decides.
 | [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | done | b7d0275 |
 | [06-merge-generator](steps/phase-5/06-merge-generator.md) | done | a54762d |
 | [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | done | f1a1c32 |
-| [08-block-game](steps/phase-5/08-block-game.md) | pending | |
+| [08a-block-brief](steps/phase-5/08a-block-brief.md) | done | COMMIT |
+| [08b-block-greybox](steps/phase-5/08b-block-greybox.md) | pending |  |
+| [08c-block-content](steps/phase-5/08c-block-content.md) | pending |  |
+| [08d-block-polish](steps/phase-5/08d-block-polish.md) | pending |  |
+| [08e-block-verified](steps/phase-5/08e-block-verified.md) | pending |  |
+| [08f-block-demo](steps/phase-5/08f-block-demo.md) | pending |  |
 | [09-merge-game](steps/phase-5/09-merge-game.md) | pending | |
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 

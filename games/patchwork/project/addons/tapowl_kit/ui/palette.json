@@ -1,0 +1,10 @@
+{
+  "background": "#1d2333",
+  "surface": "#2b3349",
+  "primary": "#ffb547",
+  "on_primary": "#1d2333",
+  "text": "#f4f1ea",
+  "text_muted": "#a9b0c3",
+  "accent": "#5fd3bc",
+  "danger": "#ff6b6b"
+}

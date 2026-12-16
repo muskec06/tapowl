@@ -1,0 +1,45 @@
+{
+  "note": "Autoloads the kit needs, in load order. tools/kit_sync.py writes them into project.godot.",
+  "autoloads": [
+    {
+      "name": "Save",
+      "path": "res://addons/tapowl_kit/save/save.gd"
+    },
+    {
+      "name": "I18n",
+      "path": "res://addons/tapowl_kit/i18n/i18n.gd"
+    },
+    {
+      "name": "UI",
+      "path": "res://addons/tapowl_kit/ui/ui.gd"
+    },
+    {
+      "name": "Feel",
+      "path": "res://addons/tapowl_kit/feel/feel.gd"
+    },
+    {
+      "name": "Audio",
+      "path": "res://addons/tapowl_kit/audio/audio.gd"
+    },
+    {
+      "name": "Consent",
+      "path": "res://addons/tapowl_kit/money/consent.gd"
+    },
+    {
+      "name": "Analytics",
+      "path": "res://addons/tapowl_kit/money/analytics.gd"
+    },
+    {
+      "name": "Iap",
+      "path": "res://addons/tapowl_kit/money/iap.gd"
+    },
+    {
+      "name": "Ads",
+      "path": "res://addons/tapowl_kit/money/ads.gd"
+    },
+    {
+      "name": "Flow",
+      "path": "res://addons/tapowl_kit/flow/flow.gd"
+    }
+  ]
+}
