@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/03-block-generator
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/04-block-scenes
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-15-phase-4-final.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -32,7 +32,7 @@ user (external/paid services) and runs when the user decides.
 | --- | --- | --- |
 | [01-template-contract](steps/phase-5/01-template-contract.md) | done | 18bc766 |
 | [02-block-rules-solver](steps/phase-5/02-block-rules-solver.md) | done | 785e95c |
-| [03-block-generator](steps/phase-5/03-block-generator.md) | pending | |
+| [03-block-generator](steps/phase-5/03-block-generator.md) | done | e4d586c |
 | [04-block-scenes](steps/phase-5/04-block-scenes.md) | pending | |
 | [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | pending | |
 | [06-merge-generator](steps/phase-5/06-merge-generator.md) | pending | |
@@ -42,6 +42,15 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 03-block-generator — done (e4d586c)
+- Has: templates/block/project/rules/generator.gd (CURVE, params, row_index, generate,
+  cut_board, trivial, start_state, rows_of, summary); rules.new_game uses it
+- 30 levels: boards 3x2..6x5, pieces 2..8 (never drop), rotation from 11, holes from 14;
+  effort (backtracks) rises within each curve row; generation ~6 s for 30 levels
+- Next step uses: rules.piece_cells, state width/height/cells/pieces/placed, hint()
+- Run: python3 tools/levels.py <id> --dump 30
+- Open/issue: random bot wins the tiny early boards (random_max_win 1.0, as in sort)
 
 ### 02-block-rules-solver — done (785e95c)
 - Has: templates/block/project/rules/ rules.gd (from_spec, legal_actions, apply, is_legal,
@@ -61,16 +70,6 @@ user (external/paid services) and runs when the user decides.
 - Run: python3 -m unittest discover -s tools -q (test_templates)
 - Decision: D-046. Fixed: sort template HINT_TEXT used "→" (not in the kit font)
 - Open/issue: tide-pools stays on kit 0.9.6 (bridge-only change; sync with its next step)
-
-### 08-phase-5-plan — done (d4e5c96)
-- Has: docs/steps/phase-5/01..10 (template contract; block rules/generator/scenes; merge
-  rules/generator/scenes; one block and one merge game; Phase 6 plan); Phase 4 table in
-  docs/history/phase-4.md; docs/reports/2026-12-15-phase-4-final.md
-- Next step uses: templates/sort (reference template), tools/newgame.py, verify STAGE_GATES
-- Run: python3 tools/progress.py
-- Decision: block = fill the board with polyominoes; merge = equal tiles merge, seeded
-  visible queue (reasonable reading of D-016; the user may change them before 02/05)
-- Open/issue: phase-4/06 waits on the user
 
 ## Tried and dropped
 
