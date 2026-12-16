@@ -9,7 +9,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | greybox | done |
 | content | done |
 | polish | done |
-| verified | pending |
+| verified | done |
 | demo | pending |
 
 ## Latest handoff notes

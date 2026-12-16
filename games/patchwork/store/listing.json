@@ -3,13 +3,13 @@
   "locales": {
     "en": {
       "title": "Patchwork",
-      "short": "TODO: one line, at most 80 characters",
-      "full": "TODO: what the player does, why it feels good, what is free; at most 4000 characters"
+      "short": "Cozy fill puzzles: sew fabric patches into every gap of a quilt square.",
+      "full": "An empty quilt square lies on the sewing table. Tap a fabric patch, then a spot on the square, and stitch the patches in until no gap is left.\n\nHOW TO PLAY\n- Tap a patch in the tray, then a spot on the quilt square to sew it there.\n- Tap a sewn patch to take it back.\n- Cover every gap to finish the square. Fewer moves earn more stars.\n\nWHY YOU WILL LIKE IT\n- 40 squares, each one checked to be solvable.\n- A quilt grows on the menu: every won square adds a patch, and ten squares finish a quilt.\n- New twists as you go: patches you can turn, and brass buttons sewn on that must stay uncovered.\n- Every fabric has its own print as well as its own color, so you can play by pattern.\n- Warm linen and wood look, gentle sounds, light haptics and a reduce-motion setting.\n\nFREE TO PLAY\nPatchwork is free. Restart any time and undo three moves per square. Optional videos show a hint or give more undos; every square can be solved without them. Short ads appear between squares from square 5, never inside one. A one-time purchase removes ads.\n\nAvailable in English and Turkish."
     },
     "tr": {
-      "title": "Patchwork",
-      "short": "TODO: tek satır, en fazla 80 karakter",
-      "full": "TODO: oyuncu ne yapar, neden keyifli, neler ücretsiz; en fazla 4000 karakter"
+      "title": "Yamalı Yorgan",
+      "short": "Sakin doldurma bulmacaları: kumaş yamaları yorgan karesine dik.",
+      "full": "Dikiş masasında boş bir yorgan karesi duruyor. Bir kumaş yamaya, sonra karede bir yere dokun ve hiç boşluk kalmayana kadar yamaları dik.\n\nNASIL OYNANIR\n- Tepsideki bir yamaya, sonra yorgan karesinde bir yere dokun; yama oraya dikilir.\n- Dikili bir yamaya dokunursan geri alırsın.\n- Kareyi bitirmek için her boşluğu kapat. Daha az hamle daha çok yıldız kazandırır.\n\nNEDEN SEVECEKSİN\n- 40 kare, her biri çözülebilir olduğu kontrol edilmiş.\n- Menüde bir yorgan büyür: kazandığın her kare bir yama ekler, on kare bir yorganı bitirir.\n- İlerledikçe yenilikler: çevirebildiğin yamalar ve boş kalması gereken dikili pirinç düğmeler.\n- Her kumaşın kendi rengi kadar kendi deseni de var; desene bakarak da oynayabilirsin.\n- Sıcak keten ve ahşap görünüm, yumuşak sesler, hafif titreşim ve hareketi azaltma ayarı.\n\nÜCRETSİZ\nYamalı Yorgan ücretsizdir. İstediğin an yeniden başla, her karede üç hamleyi geri al. İsteğe bağlı videolar ipucu gösterir ya da daha fazla geri alma hakkı verir; her kare bunlar olmadan da çözülebilir. 5. kareden sonra kareler arasında kısa reklamlar çıkar, kare içinde asla. Tek seferlik bir satın alma reklamları kaldırır.\n\nİngilizce ve Türkçe."
     }
   }
 }
