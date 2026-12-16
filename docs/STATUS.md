@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/08b-block-greybox
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/08c-block-content
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-16-phase-5-interim-2.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -38,7 +38,7 @@ user (external/paid services) and runs when the user decides.
 | [06-merge-generator](steps/phase-5/06-merge-generator.md) | done | a54762d |
 | [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | done | f1a1c32 |
 | [08a-block-brief](steps/phase-5/08a-block-brief.md) | done | e43909c |
-| [08b-block-greybox](steps/phase-5/08b-block-greybox.md) | pending |  |
+| [08b-block-greybox](steps/phase-5/08b-block-greybox.md) | done | cf89bd9 |
 | [08c-block-content](steps/phase-5/08c-block-content.md) | pending |  |
 | [08d-block-polish](steps/phase-5/08d-block-polish.md) | pending |  |
 | [08e-block-verified](steps/phase-5/08e-block-verified.md) | pending |  |
@@ -47,6 +47,13 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08b-block-greybox — done (cf89bd9)
+- Has: games/patchwork at stage content (40 levels); templates/block generator clamps the
+  row position past the last CURVE row (levels 31+ failed before); rules test checks level 45
+- Next step uses: games/patchwork/STATUS.md; tools/asset_add.py; design/style.json
+- Run: `python3 tools/stage.py patchwork advance`
+- Open/issue: levels 28-40 share one difficulty (brief caps at 8 patches)
 
 ### 08a-block-brief — done (e43909c)
 - Has: games/patchwork (block, kit 0.9.7), design/brief.md + review.json (24/30), stage greybox
@@ -61,13 +68,6 @@ user (external/paid services) and runs when the user decides.
 - Run: `cd tools && python3 -m unittest test_merge`
 - Decision: tap a tile, then an equal neighbor merges into the second; a tile shows its number plus a symbol (shape (n-1) % 8)
 - Open/issue: full local run ~10 min (CI godot job limit 20 min); merge is now in test_templates' built set
-
-### 06-merge-generator — done (a54762d)
-- Has: templates/merge/project/rules/generator.gd (CURVE, band_start, generate, deal, playout_goal, summary); rules.new_game uses it
-- Next step uses: Generator.generate(level) -> {board, queue, goal, moves, steps}; Rules hint/undo/result
-- Run: `cd tools && python3 -m unittest test_merge`
-- Decision: steps band = 1 + floor((level-1)*0.22), cap 7; playout goal 2 steps past the band; moves = steps + slack; 30 levels in ~14 s
-- Open/issue: CI godot job timeout raised to 20 min (merge gates add ~4 min); full local run ~8.5 min
 
 ## Tried and dropped
 

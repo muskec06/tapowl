@@ -37,3 +37,10 @@
 - Run: python3 -m unittest discover -s tools -q (test_merge)
 - Decision: D-048 (merge variant; user asked Claude to decide)
 - Open/issue: random bot wins the small fixtures; full local test run ~7.5 min
+
+### 06-merge-generator — done (a54762d)
+- Has: templates/merge/project/rules/generator.gd (CURVE, band_start, generate, deal, playout_goal, summary); rules.new_game uses it
+- Next step uses: Generator.generate(level) -> {board, queue, goal, moves, steps}; Rules hint/undo/result
+- Run: `cd tools && python3 -m unittest test_merge`
+- Decision: steps band = 1 + floor((level-1)*0.22), cap 7; playout goal 2 steps past the band; moves = steps + slack; 30 levels in ~14 s
+- Open/issue: CI godot job timeout raised to 20 min (merge gates add ~4 min); full local run ~8.5 min
