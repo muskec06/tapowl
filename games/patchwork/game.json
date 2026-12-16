@@ -4,7 +4,7 @@
   "title": "Patchwork",
   "template": "block",
   "theme": "a cozy sewing table: fabric patches stitched into a quilt",
-  "stage": "greybox",
+  "stage": "content",
   "state": "active",
   "created": "2026-12-16",
   "updated": "2026-12-16",
@@ -23,7 +23,7 @@
     "episodes": 10,
     "max_steps": 200,
     "seed": 1,
-    "levels": 30,
+    "levels": 40,
     "difficulty": {
       "random_max_win": 1.0,
       "greedy_min_win": 1.0
@@ -48,6 +48,9 @@
   },
   "gates": {
     "brief": "pass",
-    "size": "pass"
+    "size": "pass",
+    "launch": "pass",
+    "rules": "pass",
+    "solvable": "pass"
   }
 }

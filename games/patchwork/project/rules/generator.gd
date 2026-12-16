@@ -83,7 +83,8 @@ static func generate(level: int) -> Dictionary:
 		push_error("block generator: no level %d" % level)
 		return {}
 	found.sort_custom(_easier)
-	var t: float = float(level - p.row_start) / maxi(p.row_length - 1, 1)
+	# Past the last curve row every level takes that row's hardest candidate.
+	var t: float = clampf(float(level - p.row_start) / maxi(p.row_length - 1, 1), 0.0, 1.0)
 	var best: Dictionary = found[roundi(t * (found.size() - 1))]
 	best.attempts = attempts
 	_cache[level] = best

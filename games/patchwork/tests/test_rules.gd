@@ -117,6 +117,9 @@ func _init() -> void:
 					"hint play level %d seed %d" % [level, seed_value])
 	# Generator: deterministic, proven, piece count by the curve and never dropping.
 	check(Generator.generate(9) == Generator.generate(9), "generator is not deterministic")
+	var beyond := Generator.generate(45)  # past the last curve row
+	check(not beyond.is_empty() and beyond.pieces.size() == Generator.params(45).pieces,
+			"no level past the curve")
 	var last := 0
 	var effort := {}
 	for level in range(1, 31):
