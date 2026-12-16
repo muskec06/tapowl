@@ -58,3 +58,10 @@
 - Run: `python3 tools/verify.py patchwork`
 - Decision: theme Patchwork Quilt (user); step 08 split into 08a..08f, one per stage
 - Open/issue: brief review notes (star moves definition, undo cap, no rule after 14)
+
+### 08b-block-greybox — done (cf89bd9)
+- Has: games/patchwork at stage content (40 levels); templates/block generator clamps the
+  row position past the last CURVE row (levels 31+ failed before); rules test checks level 45
+- Next step uses: games/patchwork/STATUS.md; tools/asset_add.py; design/style.json
+- Run: `python3 tools/stage.py patchwork advance`
+- Open/issue: levels 28-40 share one difficulty (brief caps at 8 patches)

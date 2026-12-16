@@ -3,9 +3,9 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/08e-block-verified
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-16-phase-5-interim-2.md
+**Next step:** phase-5/08f-block-demo
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-16-phase-5-interim-3.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
 ## Phases
@@ -41,12 +41,18 @@ user (external/paid services) and runs when the user decides.
 | [08b-block-greybox](steps/phase-5/08b-block-greybox.md) | done | cf89bd9 |
 | [08c-block-content](steps/phase-5/08c-block-content.md) | done | 809980e |
 | [08d-block-polish](steps/phase-5/08d-block-polish.md) | done | 7fcd43c |
-| [08e-block-verified](steps/phase-5/08e-block-verified.md) | pending |  |
+| [08e-block-verified](steps/phase-5/08e-block-verified.md) | done | 2bd8949 |
 | [08f-block-demo](steps/phase-5/08f-block-demo.md) | pending |  |
 | [09-merge-game](steps/phase-5/09-merge-game.md) | pending | |
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08e-block-verified — done (2bd8949)
+- Has: games/patchwork store listing + screenshots; 14/14 gates; stage demo; interim report 3
+- Next step uses: web workflow (Pages publish of demo games), android workflow, web_play --url
+- Run: `python3 tools/store.py patchwork check`
+- Open/issue: screenshots 0.8 MB (linen texture compresses worse than tide-pools' 0.3 MB)
 
 ### 08d-block-polish — done (7fcd43c)
 - Has: games/patchwork art (prints, hoop, button, linen), palette/items/style.json, OGG
@@ -62,13 +68,6 @@ user (external/paid services) and runs when the user decides.
 - Run: `python3 tools/stage.py patchwork advance`
 - Decision: art moves from content to polish (as in tide-pools); step files 08c/08d updated
 - Fix: CI games job failed on polish (feel not reviewed yet); it now runs verify --passed (D-049)
-
-### 08b-block-greybox — done (cf89bd9)
-- Has: games/patchwork at stage content (40 levels); templates/block generator clamps the
-  row position past the last CURVE row (levels 31+ failed before); rules test checks level 45
-- Next step uses: games/patchwork/STATUS.md; tools/asset_add.py; design/style.json
-- Run: `python3 tools/stage.py patchwork advance`
-- Open/issue: levels 28-40 share one difficulty (brief caps at 8 patches)
 
 ## Tried and dropped
 

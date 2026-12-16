@@ -11,3 +11,11 @@
   free take-back/restart is weak; no new rule after 14; quilt view is extra UI work
 - Stage: greybox
 - Next step: greybox (step 08b)
+
+### greybox — phase-5/08b (cf89bd9)
+- Has: playtest levels 40 (game.json); levels 28-40 use the last curve row (6x5, 8
+  patches, 2 buttons), hardest candidate; steps 2..8, never drop
+- Stars: every placement and take-back is a step; undo removes one; par = patch count
+- Gates: launch, rules, solvable (400/400), size 0.20 MB; difficulty also passes; stage content
+- Next step: content (08c): fabric art, hoop/linen, style.json, EN/TR, quilt view on menu
+- Open/issue: no new rule after 14 (brief review); undo cap stays as briefed

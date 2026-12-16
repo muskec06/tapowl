@@ -14,6 +14,12 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
+### verified — phase-5/08e (2bd8949)
+- Has: store/listing.json EN/TR (terms match the game), store/screenshots 4x1080x1920 (0.8 MB)
+- Export: web 16.1 MB (wasm 15.6 MB slim, pck 0.18 MB)
+- Gates 14/14; stage demo
+- Next step: demo (08f): Pages demo plays, Android APK/AAB + emulator smoke in CI
+
 ### polish — phase-5/08d (7fcd43c)
 - Art (authored-svg): prints shape_0..7 (cream on fabric colors + stitch), block, cell,
   hoop (NinePatchRect, edge 22), button (hole cells), linen (tiled, level.gd add_linen)
@@ -30,13 +36,5 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Gates: content set pass (difficulty 40 levels, i18n 52 texts fit, monetization, assets);
   input/readability/onboarding also pass; stage polish
 - Next step: polish (08d): fabric prints, hoop/linen art, palette, style.json, OGG, feel
-
-### greybox — phase-5/08b (cf89bd9)
-- Has: playtest levels 40 (game.json); levels 28-40 use the last curve row (6x5, 8
-  patches, 2 buttons), hardest candidate; steps 2..8, never drop
-- Stars: every placement and take-back is a step; undo removes one; par = patch count
-- Gates: launch, rules, solvable (400/400), size 0.20 MB; difficulty also passes; stage content
-- Next step: content (08c): fabric art, hoop/linen, style.json, EN/TR, quilt view on menu
-- Open/issue: no new rule after 14 (brief review); undo cap stays as briefed
 
 ## Tried and dropped
