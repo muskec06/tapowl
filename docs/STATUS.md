@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/08c-block-content
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/08d-block-polish
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-16-phase-5-interim-2.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -39,7 +39,7 @@ user (external/paid services) and runs when the user decides.
 | [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | done | f1a1c32 |
 | [08a-block-brief](steps/phase-5/08a-block-brief.md) | done | e43909c |
 | [08b-block-greybox](steps/phase-5/08b-block-greybox.md) | done | cf89bd9 |
-| [08c-block-content](steps/phase-5/08c-block-content.md) | pending |  |
+| [08c-block-content](steps/phase-5/08c-block-content.md) | done | 809980e |
 | [08d-block-polish](steps/phase-5/08d-block-polish.md) | pending |  |
 | [08e-block-verified](steps/phase-5/08e-block-verified.md) | pending |  |
 | [08f-block-demo](steps/phase-5/08f-block-demo.md) | pending |  |
@@ -47,6 +47,13 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08c-block-content — done (809980e)
+- Has: games/patchwork themed EN/TR, level.gd intro_key(level), menu.gd quilt view
+  (current_quilt, sewn_squares, finished_quilts); stage polish
+- Next step uses: games/patchwork/STATUS.md; tools/asset_add.py (authored-svg, synth); tools/feel.py
+- Run: `python3 tools/stage.py patchwork advance`
+- Decision: art moves from content to polish (as in tide-pools); step files 08c/08d updated
 
 ### 08b-block-greybox — done (cf89bd9)
 - Has: games/patchwork at stage content (40 levels); templates/block generator clamps the
@@ -61,13 +68,6 @@ user (external/paid services) and runs when the user decides.
 - Run: `python3 tools/verify.py patchwork`
 - Decision: theme Patchwork Quilt (user); step 08 split into 08a..08f, one per stage
 - Open/issue: brief review notes (star moves definition, undo cap, no rule after 14)
-
-### 07-merge-scenes — done (f1a1c32)
-- Has: templates/merge/project/scenes/level.gd (tap_cell, onboarding_target, _tile, _act goal-made feel), menu/result, art (cell, star, pointer, shape_0-7), ui palette/items (9 tile colors), EN/TR po, tests/web_plan.gd
-- Next step uses: newgame.create(id, title, "merge"); level.cell_nodes[i].root; rules.hint -> Vector2i(from, to)
-- Run: `cd tools && python3 -m unittest test_merge`
-- Decision: tap a tile, then an equal neighbor merges into the second; a tile shows its number plus a symbol (shape (n-1) % 8)
-- Open/issue: full local run ~10 min (CI godot job limit 20 min); merge is now in test_templates' built set
 
 ## Tried and dropped
 

@@ -44,3 +44,10 @@
 - Run: `cd tools && python3 -m unittest test_merge`
 - Decision: steps band = 1 + floor((level-1)*0.22), cap 7; playout goal 2 steps past the band; moves = steps + slack; 30 levels in ~14 s
 - Open/issue: CI godot job timeout raised to 20 min (merge gates add ~4 min); full local run ~8.5 min
+
+### 07-merge-scenes — done (f1a1c32)
+- Has: templates/merge/project/scenes/level.gd (tap_cell, onboarding_target, _tile, _act goal-made feel), menu/result, art (cell, star, pointer, shape_0-7), ui palette/items (9 tile colors), EN/TR po, tests/web_plan.gd
+- Next step uses: newgame.create(id, title, "merge"); level.cell_nodes[i].root; rules.hint -> Vector2i(from, to)
+- Run: `cd tools && python3 -m unittest test_merge`
+- Decision: tap a tile, then an equal neighbor merges into the second; a tile shows its number plus a symbol (shape (n-1) % 8)
+- Open/issue: full local run ~10 min (CI godot job limit 20 min); merge is now in test_templates' built set
