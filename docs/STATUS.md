@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/05-merge-rules-solver
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/06-merge-generator
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-16-phase-5-interim.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -34,7 +34,7 @@ user (external/paid services) and runs when the user decides.
 | [02-block-rules-solver](steps/phase-5/02-block-rules-solver.md) | done | 785e95c |
 | [03-block-generator](steps/phase-5/03-block-generator.md) | done | e4d586c |
 | [04-block-scenes](steps/phase-5/04-block-scenes.md) | done | c58717e |
-| [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | pending | |
+| [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | done | b7d0275 |
 | [06-merge-generator](steps/phase-5/06-merge-generator.md) | pending | |
 | [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | pending | |
 | [08-block-game](steps/phase-5/08-block-game.md) | pending | |
@@ -42,6 +42,16 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 05-merge-rules-solver — done (b7d0275)
+- Has: templates/merge/project/rules/ rules.gd (from_spec, legal_actions, is_legal,
+  neighbors, apply, next_tile, moves_left, hint, undo; BLOCKED -1, EMPTY 0), solver.gd
+  (key, solve(state, budget) -> {solved, moves, nodes, reason}), levels.gd (6)
+- Next step uses: spec {board: [rows "1-9.#"], queue, goal: [[level, count]], moves};
+  new_game() still cycles levels.gd; Solver nodes and solution length for difficulty
+- Run: python3 -m unittest discover -s tools -q (test_merge)
+- Decision: D-048 (merge variant; user asked Claude to decide)
+- Open/issue: random bot wins the small fixtures; full local test run ~7.5 min
 
 ### 04-block-scenes — done (c58717e)
 - Has: templates/block/project/scenes/level.gd (tap_piece, tap_cell, placement_at,
@@ -61,15 +71,6 @@ user (external/paid services) and runs when the user decides.
 - Next step uses: rules.piece_cells, state width/height/cells/pieces/placed, hint()
 - Run: python3 tools/levels.py <id> --dump 30
 - Open/issue: random bot wins the tiny early boards (random_max_win 1.0, as in sort)
-
-### 02-block-rules-solver — done (785e95c)
-- Has: templates/block/project/rules/ rules.gd (from_spec, legal_actions, apply, is_legal,
-  fits, hint, undo, piece_cells, placement_key), shapes.gd (parse, rotated, orientations),
-  solver.gd (solve(state, budget) -> {solved, moves, nodes, backtracks}), levels.gd (6)
-- Next step uses: Shapes.*, Solver.solve nodes/backtracks for difficulty; new_game() still
-  cycles levels.gd until generator.gd exists; spec {board: [rows], pieces, rotate}
-- Run: python3 -m unittest tools.test_block (from tools/: test_block)
-- Decision: D-047 (fill-the-board variant; user asked Claude to decide)
 
 ## Tried and dropped
 
