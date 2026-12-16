@@ -6,5 +6,62 @@ msgstr ""
 msgid "TITLE"
 msgstr "{{TITLE}}"
 
-msgid "GOAL_TEXT"
-msgstr "Eşit karoları birleştir"
+msgid "WON"
+msgstr "Hedef tamam!"
+
+msgid "LOST"
+msgstr "Henüz değil"
+
+msgid "PLAY"
+msgstr "Oyna"
+
+msgid "NEXT"
+msgstr "Sonraki"
+
+msgid "RETRY"
+msgstr "Tekrar"
+
+msgid "MENU"
+msgstr "Menü"
+
+msgid "GOAL"
+msgstr "Bu karoları yap:"
+
+msgid "HELP"
+msgstr "Nasıl oynanır"
+
+msgid "HOW"
+msgstr "Bir karoya, sonra yanındaki eşit karoya dokun: bir sonraki sayıya birleşirler. Boşalan yere sıradan yeni bir karo düşer. Hamleler bitmeden hedef karoları yap."
+
+msgid "LEVEL_N"
+msgstr "Seviye %d"
+
+msgid "STEPS_ONE"
+msgstr "{n} hamle"
+
+msgid "STEPS_OTHER"
+msgstr "{n} hamle"
+
+msgid "HINT"
+msgstr "İpucu"
+
+msgid "UNDO_N"
+msgstr "Geri al (%d)"
+
+msgid "RESTART"
+msgstr "Baştan"
+
+msgid "MOVES_LEFT"
+msgstr "Kalan hamle: %d"
+
+msgid "COMING"
+msgstr "Sıradaki:"
+
+msgid "COMING_NONE"
+msgstr "Yeni karo yok"
+
+msgid "STARS"
+msgstr "Yıldız: %d / 3"
+
+msgid "TUTORIAL"
+msgstr "Okun gösterdiği yere dokun."

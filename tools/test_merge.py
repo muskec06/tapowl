@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Merge template specifics: scaffold, generator gates, level dump and bots.
+"""Merge template specifics: scaffold, generator gates, level dump, web play and bots.
 
 Template-wide checks (files, rules functions, gates) are in tools/test_templates.py.
 """
@@ -10,11 +10,14 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import export_web
 import godot
 import levels
 import newgame
 import playtest
 import verify
+import web_play
+from test_sort import has_playwright
 
 REQUIRED = os.environ.get("TAPOWL_REQUIRE_GODOT") == "1"
 ROOT = Path(__file__).resolve().parent.parent
@@ -68,6 +71,20 @@ class HeadlessTest(unittest.TestCase):
         self.assertEqual(steps, sorted(steps))
         self.assertGreater(steps[-1], steps[0])
         self.assertTrue(all(r["moves"] >= r["steps"] for r in rows), rows)
+
+    def test_web_plan_and_touch_play_win_level_1(self):
+        plan = web_play.make_plan("merge-game", root=self.root)
+        taps = [s["tap"] for s in plan["steps"] if "tap" in s]
+        self.assertEqual(len(taps), 1 + 2 * plan["moves"])
+        self.assertTrue(all(0 < x < 390 and 0 < y < 844 for x, y in taps), taps)
+        if not export_web.template_path().exists() or not has_playwright():
+            if REQUIRED:
+                raise AssertionError("web template or playwright missing")
+            self.skipTest("web template or playwright missing")
+        out = export_web.export("merge-game", root=self.root)["out"]
+        result = web_play.play(out, plan, self.root / "play")
+        self.assertEqual(web_play.problems(result, plan), [])
+        self.assertIn("TAPOWL won level 1", result["marks"])
 
     def test_greedy_wins_early_levels(self):
         for level in range(1, 7):
