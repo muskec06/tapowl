@@ -54,6 +54,9 @@ class Base(unittest.TestCase):
 class PlainGatesTest(Base):
     def test_stage_map(self):
         self.assertEqual(set(verify.STAGE_GATES), set(manifest.STAGES))
+        self.assertEqual(verify.passed_gates("brief"), ["size"])
+        self.assertEqual(verify.passed_gates("polish"), verify.STAGE_GATES["content"])
+        self.assertEqual(verify.passed_gates("demo"), verify.STAGE_GATES["verified"])
         for gates in verify.STAGE_GATES.values():
             self.assertTrue(set(gates) <= set(verify.GATES))
             self.assertIn("size", gates)

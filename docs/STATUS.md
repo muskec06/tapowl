@@ -54,6 +54,7 @@ user (external/paid services) and runs when the user decides.
 - Next step uses: games/patchwork/STATUS.md; tools/asset_add.py (authored-svg, synth); tools/feel.py
 - Run: `python3 tools/stage.py patchwork advance`
 - Decision: art moves from content to polish (as in tide-pools); step files 08c/08d updated
+- Fix: CI games job failed on polish (feel not reviewed yet); it now runs verify --passed (D-049)
 
 ### 08b-block-greybox — done (cf89bd9)
 - Has: games/patchwork at stage content (40 levels); templates/block generator clamps the

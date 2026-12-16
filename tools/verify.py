@@ -72,6 +72,13 @@ STAGE_GATES = {
 }
 
 
+def passed_gates(stage):
+    """Gates a game at this stage has already passed (those that let it leave the stage
+    before); CI keeps them green while the current stage is still being worked on."""
+    index = manifest.STAGES.index(stage)
+    return ["size"] if index == 0 else STAGE_GATES[manifest.STAGES[index - 1]]
+
+
 class Context:
     def __init__(self, game_id, root, log):
         self.id = game_id
@@ -548,6 +555,8 @@ def main(argv=None):
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--only", help="comma-separated gates")
     group.add_argument("--stage", action="store_true", help="gates required to leave the stage")
+    group.add_argument("--passed", action="store_true",
+                       help="gates already passed to reach the stage (CI regression check)")
     parser.add_argument("--record", action="store_true", help="store results in game.json")
     opts = parser.parse_args(argv)
     try:
@@ -556,6 +565,8 @@ def main(argv=None):
             gates = [g.strip() for g in opts.only.split(",") if g.strip()]
         elif opts.stage:
             gates = STAGE_GATES[data["stage"]]
+        elif opts.passed:
+            gates = passed_gates(data["stage"])
         else:
             gates = list(GATES)
         results = verify(opts.id, gates, record=opts.record)

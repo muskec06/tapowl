@@ -99,12 +99,12 @@ jobs:
       - name: ffmpeg (audio conversion and checks)
         if: steps.changed.outputs.ids != ''
         run: command -v ffmpeg > /dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null; }; ffmpeg -version | head -1
-      - name: Verify changed games (stage gates)
+      - name: Verify changed games (gates passed to reach their stage)
         if: steps.changed.outputs.ids != ''
         run: |
           status=0
           for id in ${{ steps.changed.outputs.ids }}; do
-            python3 tools/verify.py "$id" --stage || status=1
+            python3 tools/verify.py "$id" --passed || status=1
           done
           exit $status
       - name: Upload verify logs
