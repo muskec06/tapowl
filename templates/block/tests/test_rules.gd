@@ -7,6 +7,7 @@ const Rules := preload("res://rules/rules.gd")
 const Solver := preload("res://rules/solver.gd")
 const Levels := preload("res://rules/levels.gd")
 const Shapes := preload("res://rules/shapes.gd")
+const Generator := preload("res://rules/generator.gd")
 
 var rules := Rules.new()
 var failures: Array[String] = []
@@ -99,7 +100,7 @@ func _init() -> void:
 	check(not Solver.solve(spec(["###"], [["##"], ["##"]])).solved, "area mismatch")
 	check(not Solver.solve(spec(["##.", "#.#"], [["##"], ["#", "#"]])).solved,
 			"a cut-off cell is unsolvable")
-	var big := rules.new_game(1, Levels.LEVELS.size())
+	var big := rules.from_spec(Levels.LEVELS[-1], 1, 0)
 	check(not Solver.solve(big, 1).solved, "solver must respect the budget")
 	for level in range(1, Levels.LEVELS.size() + 1):
 		for seed_value in range(4):
@@ -114,6 +115,35 @@ func _init() -> void:
 			var end := play_hints(start)
 			check(rules.result(end).won and rules.result(end).stars == 3,
 					"hint play level %d seed %d" % [level, seed_value])
+	# Generator: deterministic, proven, piece count by the curve and never dropping.
+	check(Generator.generate(9) == Generator.generate(9), "generator is not deterministic")
+	var last := 0
+	var effort := {}
+	for level in range(1, 31):
+		var gen := Generator.generate(level)
+		var p := Generator.params(level)
+		check(not gen.is_empty(), "no level %d" % level)
+		if gen.is_empty():
+			continue
+		check(gen.pieces.size() == p.pieces and gen.steps == p.pieces, "pieces level %d" % level)
+		check(gen.board.size() == p.height and gen.board[0].length() == p.width,
+				"board size level %d" % level)
+		check("".join(gen.board).count(".") == p.holes, "holes level %d" % level)
+		check(not Generator.trivial(gen.pieces), "trivial level %d" % level)
+		check(gen.steps >= last, "steps drop at level %d" % level)
+		last = gen.steps
+		var row := Generator.row_index(level)
+		effort[row] = effort.get(row, []) + [gen.backtracks]
+		if level % 5 == 1:
+			for seed_value in [1, 2]:
+				var end := play_hints(rules.new_game(seed_value, level))
+				check(rules.result(end).won and end.steps == gen.steps,
+						"hint play level %d seed %d" % [level, seed_value])
+	var rows := effort.keys()
+	rows.sort()
+	var first_row: Array = effort[rows[0]]
+	var last_row: Array = effort[rows[-1]]
+	check(last_row.max() > first_row.max(), "solver effort does not grow: %s" % [effort])
 	if failures.is_empty():
 		print("RULES PASS")
 	else:

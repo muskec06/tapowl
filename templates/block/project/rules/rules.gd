@@ -9,7 +9,7 @@ extends RefCounted
 
 const Shapes := preload("res://rules/shapes.gd")
 const Solver := preload("res://rules/solver.gd")
-const Levels := preload("res://rules/levels.gd")
+const Generator := preload("res://rules/generator.gd")
 const HOLE := -2  # not part of the board
 const EMPTY := -1
 const PICK := -1  # Vector4i(piece, PICK, PICK, PICK) picks a piece up
@@ -19,10 +19,8 @@ var solver_budget := 50000
 var _plan := {}  # placement key -> next action, filled by hint()
 
 
-## Level layout until the generator (phase-5/03) exists: hand-made levels in turn.
 func new_game(seed_value: int, level: int) -> Dictionary:
-	var spec: Dictionary = Levels.LEVELS[posmod(level - 1, Levels.LEVELS.size())]
-	return from_spec(spec, seed_value, level)
+	return from_spec(Generator.generate(level), seed_value, level)
 
 
 ## Build a start state from {board: [rows], pieces: [[rows], ..], rotate: bool}. Board

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Block template specifics: scaffold, rules tests and bots on the hand-made levels.
+"""Block template specifics: scaffold, rules tests, generated levels, bots and gates.
 
 Template-wide checks (files, rules functions, gates) are in tools/test_templates.py.
 """
@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 
 import godot
+import levels
 import newgame
 import playtest
 import verify
@@ -55,13 +56,22 @@ class HeadlessTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_rules_gate(self):
+    def test_gates_on_30_levels(self):
         out = []
-        results = verify.verify("block-game", ["rules"], root=self.root, out=_Lines(out))
-        self.assertEqual(results, {"rules": "pass"}, "".join(out))
+        results = verify.verify("block-game", ["rules", "solvable", "difficulty"],
+                                root=self.root, out=_Lines(out))
+        self.assertEqual(set(results.values()), {"pass"}, "".join(out))
 
-    def test_greedy_wins_every_hand_made_level(self):
-        for level in range(1, fixture_count() + 1):
+    def test_levels_dump(self):
+        rows = levels.dump("block-game", 30, root=self.root)
+        self.assertEqual([r["level"] for r in rows], list(range(1, 31)))
+        pieces = [r["pieces"] for r in rows]
+        self.assertEqual(pieces, sorted(pieces))
+        self.assertEqual([r["steps"] for r in rows], pieces)
+        self.assertIn("| level | board | holes | pieces |", levels.table(rows))
+
+    def test_greedy_wins_early_levels(self):
+        for level in range(1, 7):
             with self.subTest(level=level):
                 run = playtest.run("block-game", "greedy", episodes=3, level=level,
                                    max_steps=60, root=self.root)
