@@ -17,3 +17,13 @@
 - Next step uses: rules.piece_cells, state width/height/cells/pieces/placed, hint()
 - Run: python3 tools/levels.py <id> --dump 30
 - Open/issue: random bot wins the tiny early boards (random_max_win 1.0, as in sort)
+
+### 04-block-scenes — done (c58717e)
+- Has: templates/block/project/scenes/level.gd (tap_piece, tap_cell, placement_at,
+  piece_rot, onboarding_target, _on_rotate/_on_hint), menu/result, art cell.svg block.svg,
+  EN/TR, tests/web_plan.gd; template.json assets + style; block is "built" in test_templates
+- Next step uses: the sort/block scene pattern (top bar, goal, play area, bar; kit Feel,
+  Audio, Ads), web_plan.gd shape, test_block.py layout for test_merge.py
+- Run: python3 -m unittest discover -s tools -q (test_block, test_templates)
+- Open/issue: ui_dump gates lay out level 1 only (Turn button checked by screenshot);
+  interim report docs/reports/2026-12-16-phase-5-interim.md

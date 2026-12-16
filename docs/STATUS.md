@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/07-merge-scenes
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/08-block-game
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-16-phase-5-interim.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -36,12 +36,19 @@ user (external/paid services) and runs when the user decides.
 | [04-block-scenes](steps/phase-5/04-block-scenes.md) | done | c58717e |
 | [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | done | b7d0275 |
 | [06-merge-generator](steps/phase-5/06-merge-generator.md) | done | a54762d |
-| [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | pending | |
+| [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | done | f1a1c32 |
 | [08-block-game](steps/phase-5/08-block-game.md) | pending | |
 | [09-merge-game](steps/phase-5/09-merge-game.md) | pending | |
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 07-merge-scenes — done (f1a1c32)
+- Has: templates/merge/project/scenes/level.gd (tap_cell, onboarding_target, _tile, _act goal-made feel), menu/result, art (cell, star, pointer, shape_0-7), ui palette/items (9 tile colors), EN/TR po, tests/web_plan.gd
+- Next step uses: newgame.create(id, title, "merge"); level.cell_nodes[i].root; rules.hint -> Vector2i(from, to)
+- Run: `cd tools && python3 -m unittest test_merge`
+- Decision: tap a tile, then an equal neighbor merges into the second; a tile shows its number plus a symbol (shape (n-1) % 8)
+- Open/issue: full local run ~10 min (CI godot job limit 20 min); merge is now in test_templates' built set
 
 ### 06-merge-generator — done (a54762d)
 - Has: templates/merge/project/rules/generator.gd (CURVE, band_start, generate, deal, playout_goal, summary); rules.new_game uses it
@@ -59,16 +66,6 @@ user (external/paid services) and runs when the user decides.
 - Run: python3 -m unittest discover -s tools -q (test_merge)
 - Decision: D-048 (merge variant; user asked Claude to decide)
 - Open/issue: random bot wins the small fixtures; full local test run ~7.5 min
-
-### 04-block-scenes — done (c58717e)
-- Has: templates/block/project/scenes/level.gd (tap_piece, tap_cell, placement_at,
-  piece_rot, onboarding_target, _on_rotate/_on_hint), menu/result, art cell.svg block.svg,
-  EN/TR, tests/web_plan.gd; template.json assets + style; block is "built" in test_templates
-- Next step uses: the sort/block scene pattern (top bar, goal, play area, bar; kit Feel,
-  Audio, Ads), web_plan.gd shape, test_block.py layout for test_merge.py
-- Run: python3 -m unittest discover -s tools -q (test_block, test_templates)
-- Open/issue: ui_dump gates lay out level 1 only (Turn button checked by screenshot);
-  interim report docs/reports/2026-12-16-phase-5-interim.md
 
 ## Tried and dropped
 
