@@ -98,6 +98,23 @@ func _init() -> void:
 			walk = rules.apply(walk, move)
 		check(rules.is_won(walk), "solution does not win level %d" % level)
 		check(rules.result(play_hints(start)).won, "hint play lost level %d" % level)
+	# Generator: deterministic, proven, in band, steps never drop.
+	var Generator: GDScript = load("res://rules/generator.gd")
+	check(Generator.generate(7) == Generator.generate(7), "generator is not deterministic")
+	var last := 0
+	for level in range(1, 31):
+		var gen: Dictionary = Generator.generate(level)
+		check(not gen.is_empty(), "no level %d" % level)
+		if gen.is_empty():
+			continue
+		check(gen.steps >= Generator.band_start(level)
+				and gen.steps <= Generator.band_start(level + 1), "level %d off band" % level)
+		check(gen.steps >= last, "steps drop at level %d" % level)
+		check(gen.moves == gen.steps + Generator.params(level).slack, "move limit level %d" % level)
+		last = gen.steps
+		if level % 6 == 1:
+			var played := play_hints(rules.new_game(1, level))
+			check(rules.result(played).won and played.steps == gen.steps, "hint play level %d" % level)
 	if failures.is_empty():
 		print("RULES PASS")
 	else:

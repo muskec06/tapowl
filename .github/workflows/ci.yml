@@ -28,7 +28,7 @@ jobs:
 
   godot:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     env:
       TAPOWL_CACHE: ${{ github.workspace }}/../tapowl-cache
       TAPOWL_REQUIRE_GODOT: "1"

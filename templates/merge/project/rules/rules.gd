@@ -9,7 +9,7 @@
 extends RefCounted
 
 const Solver := preload("res://rules/solver.gd")
-const Levels := preload("res://rules/levels.gd")
+const GENERATOR_PATH := "res://rules/generator.gd"  # loaded at run time: it preloads this file
 const BLOCKED := -1
 const EMPTY := 0
 const MAX_LEVEL := 9
@@ -18,10 +18,8 @@ var solver_budget := 40000
 var _plan := {}  # state key -> next move, filled by hint()
 
 
-## Level layout until the generator (phase-5/06) exists: hand-made levels in turn.
 func new_game(seed_value: int, level: int) -> Dictionary:
-	var spec: Dictionary = Levels.LEVELS[posmod(level - 1, Levels.LEVELS.size())]
-	return from_spec(spec, seed_value, level)
+	return from_spec(load(GENERATOR_PATH).generate(level), seed_value, level)
 
 
 ## Build a start state from {board: [rows], queue: [levels], goal: [[level, count]..],

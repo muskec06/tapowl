@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-"""Merge template specifics: scaffold, rules tests and bots on the hand-made levels.
+"""Merge template specifics: scaffold, generator gates, level dump and bots.
 
 Template-wide checks (files, rules functions, gates) are in tools/test_templates.py.
 """
@@ -11,6 +11,7 @@ import unittest
 from pathlib import Path
 
 import godot
+import levels
 import newgame
 import playtest
 import verify
@@ -34,7 +35,7 @@ class ScaffoldTest(unittest.TestCase):
             self.assertEqual(data["template"], "merge")
             self.assertGreaterEqual(fixture_count(), 6)
             for rel in ("project/rules/rules.gd", "project/rules/solver.gd",
-                        "project/rules/levels.gd", "tests/test_rules.gd"):
+                        "project/rules/levels.gd", "project/rules/generator.gd", "tests/test_rules.gd"):
                 self.assertTrue((game / rel).is_file(), rel)
 
 
@@ -54,13 +55,22 @@ class HeadlessTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_rules_gate(self):
+    def test_gates_on_30_levels(self):
         out = []
-        results = verify.verify("merge-game", ["rules"], root=self.root, out=_Lines(out))
-        self.assertEqual(results, {"rules": "pass"}, "".join(out))
+        results = verify.verify("merge-game", ["rules", "solvable", "difficulty"],
+                                root=self.root, out=_Lines(out))
+        self.assertEqual(set(results.values()), {"pass"}, "".join(out))
 
-    def test_greedy_wins_every_hand_made_level(self):
-        for level in range(1, fixture_count() + 1):
+    def test_levels_dump(self):
+        rows = levels.dump("merge-game", 30, root=self.root)
+        self.assertEqual([r["level"] for r in rows], list(range(1, 31)))
+        steps = [r["steps"] for r in rows]
+        self.assertEqual(steps, sorted(steps))
+        self.assertGreater(steps[-1], steps[0])
+        self.assertTrue(all(r["moves"] >= r["steps"] for r in rows), rows)
+
+    def test_greedy_wins_early_levels(self):
+        for level in range(1, 7):
             with self.subTest(level=level):
                 run = playtest.run("merge-game", "greedy", episodes=2, level=level,
                                    max_steps=40, root=self.root)

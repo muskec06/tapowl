@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-# Hand-made merge layouts (rules.from_spec), used by new_game until the generator exists
-# and as solver test fixtures. Board rows: "1".."9" a tile, "." empty, "#" blocked; queue
+# Hand-made merge layouts (rules.from_spec), used as rules and solver test fixtures;
+# new_game uses generator.gd. Board rows: "1".."9" a tile, "." empty, "#" blocked; queue
 # tiles drop into the cell a merge empties; goal [[level, count]]; moves = limit.
 extends RefCounted
 

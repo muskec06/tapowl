@@ -7,7 +7,8 @@
       "difficulty": {
         "random_max_win": 1.0,
         "greedy_min_win": 1.0
-      }
+      },
+      "levels": 30
     }
   }
 }
