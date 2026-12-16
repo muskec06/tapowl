@@ -4,10 +4,10 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "TITLE"
-msgstr "Patchwork"
+msgstr "Yamalı Yorgan"
 
 msgid "WON"
-msgstr "Tahta doldu!"
+msgstr "Kare dikildi!"
 
 msgid "LOST"
 msgstr "Henüz değil"
@@ -25,16 +25,16 @@ msgid "MENU"
 msgstr "Menü"
 
 msgid "GOAL"
-msgstr "Parçalarla her hücreyi kapat."
+msgstr "Hiç boşluk kalmayana kadar yamaları dik."
 
 msgid "HELP"
 msgstr "Nasıl oynanır"
 
 msgid "HOW"
-msgstr "Bir parçaya, sonra tahtada bir hücreye dokun. Yerleşen parçaya dokunursan geri alırsın. Kazanmak için her hücreyi doldur."
+msgstr "Bir yamaya, sonra yorgan karesinde bir yere dokun; yama oraya dikilir. Dikili bir yamaya dokunursan geri alırsın. Kareyi bitirmek için her boşluğu kapat. Daha az hamle daha çok yıldız kazandırır."
 
 msgid "LEVEL_N"
-msgstr "Seviye %d"
+msgstr "Kare %d"
 
 msgid "STEPS_ONE"
 msgstr "{n} hamle"
@@ -59,3 +59,15 @@ msgstr "Yıldız: %d / 3"
 
 msgid "TUTORIAL"
 msgstr "Okun gösterdiği yere dokun."
+
+msgid "TURN_INTRO"
+msgstr "Yeni: bir yama seç ve çevirmek için Çevir'e bas."
+
+msgid "BUTTONS_INTRO"
+msgstr "Yeni: bazı yerlere düğme dikili. O yerleri boş bırak."
+
+msgid "QUILT_N"
+msgstr "Yorgan %d: 10 kareden %d"
+
+msgid "SHELF"
+msgstr "Biten yorganlar: %d"

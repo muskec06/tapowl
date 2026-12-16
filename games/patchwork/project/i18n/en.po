@@ -7,7 +7,7 @@ msgid "TITLE"
 msgstr "Patchwork"
 
 msgid "WON"
-msgstr "Board filled!"
+msgstr "Square sewn!"
 
 msgid "LOST"
 msgstr "Not yet"
@@ -25,16 +25,16 @@ msgid "MENU"
 msgstr "Menu"
 
 msgid "GOAL"
-msgstr "Cover every cell with the pieces."
+msgstr "Stitch the patches until no gap is left."
 
 msgid "HELP"
 msgstr "How to play"
 
 msgid "HOW"
-msgstr "Tap a piece, then a board cell to put it there. Tap a placed piece to take it back. Fill every cell to win."
+msgstr "Tap a patch, then a spot on the quilt square to sew it there. Tap a sewn patch to take it back. Cover every gap to finish the square. Fewer moves earn more stars."
 
 msgid "LEVEL_N"
-msgstr "Level %d"
+msgstr "Square %d"
 
 msgid "STEPS_ONE"
 msgstr "{n} move"
@@ -59,3 +59,15 @@ msgstr "Stars: %d of 3"
 
 msgid "TUTORIAL"
 msgstr "Tap what the arrow points at."
+
+msgid "TURN_INTRO"
+msgstr "New: pick a patch and press Turn to rotate it."
+
+msgid "BUTTONS_INTRO"
+msgstr "New: buttons are sewn on. Leave their spots free."
+
+msgid "QUILT_N"
+msgstr "Quilt %d: %d of 10 squares"
+
+msgid "SHELF"
+msgstr "Finished quilts: %d"

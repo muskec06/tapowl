@@ -7,6 +7,7 @@ extends Control
 
 const Rules := preload("res://rules/rules.gd")
 const Shapes := preload("res://rules/shapes.gd")
+const Generator := preload("res://rules/generator.gd")
 const CELL := preload("res://art/cell.svg")
 const BLOCK := preload("res://art/block.svg")
 const POINTER := preload("res://art/pointer.svg")
@@ -59,7 +60,7 @@ func _ready() -> void:
 		UI.popup(self, tr("HELP"), tr("HOW"), [[tr("KIT_OK"), null]]))
 	help.custom_minimum_size.x = UI.min_touch
 	top.add_child(help)
-	var goal := UI.label(tr("TUTORIAL" if level == 1 else "GOAL"), "body", true)
+	var goal := UI.label(tr(intro_key(level)), "body", true)
 	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(goal)
 	var center := CenterContainer.new()
@@ -99,6 +100,20 @@ func _ready() -> void:
 	pointer.visible = false
 	add_child(pointer)
 	_refresh()
+
+
+## The line under the title: the tutorial on level 1, a note on the first level with
+## turning or with buttons, else the goal.
+static func intro_key(at: int) -> String:
+	if at == 1:
+		return "TUTORIAL"
+	var now := Generator.params(at)
+	var before := Generator.params(at - 1)
+	if now.holes > 0 and before.holes == 0:
+		return "BUTTONS_INTRO"
+	if now.rotate and not before.rotate:
+		return "TURN_INTRO"
+	return "GOAL"
 
 
 func _load_colors() -> void:
