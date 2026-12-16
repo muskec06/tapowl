@@ -14,6 +14,14 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
+### polish — phase-5/08d (7fcd43c)
+- Art (authored-svg): prints shape_0..7 (cream on fabric colors + stitch), block, cell,
+  hoop (NinePatchRect, edge 22), button (hole cells), linen (tiled, level.gd add_linen)
+- Palette: linen bg #efe6d8, terracotta buttons, 8 fabric colors; style.json 4 contrast pairs
+- Sounds: tap/pop/success/fail OGG (synth), invalid taps play tap; result unearned stars muted
+- Feel review 13/13 (design/feel.json); stage verified; size gate pass (1.2 MB folder)
+- Next step: verified (08e): store listing EN/TR + 9:16 screenshots, 14/14 gates
+
 ### content — phase-5/08c (809980e)
 - Text: EN/TR themed (squares, patches, sewing), TR title "Yamalı Yorgan"; intro lines
   TUTORIAL (1), TURN_INTRO (11), BUTTONS_INTRO (14) via level.gd intro_key()
@@ -30,13 +38,5 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Gates: launch, rules, solvable (400/400), size 0.20 MB; difficulty also passes; stage content
 - Next step: content (08c): fabric art, hoop/linen, style.json, EN/TR, quilt view on menu
 - Open/issue: no new rule after 14 (brief review); undo cap stays as briefed
-
-### brief — phase-5/08a
-- Theme chosen by the user: Patchwork Quilt (fabric patches sewn into a quilt square)
-- design/brief.md: 40 levels, turn from 11, buttons (holes) from 14, quilt meta on menu
-- Review 24/30 (all 4): define what counts as a move for stars (take-backs?); undo cap vs
-  free take-back/restart is weak; no new rule after 14; quilt view is extra UI work
-- Stage: greybox
-- Next step: greybox (step 08b)
 
 ## Tried and dropped

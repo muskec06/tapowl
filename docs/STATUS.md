@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/08d-block-polish
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/08e-block-verified
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-16-phase-5-interim-2.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -40,13 +40,20 @@ user (external/paid services) and runs when the user decides.
 | [08a-block-brief](steps/phase-5/08a-block-brief.md) | done | e43909c |
 | [08b-block-greybox](steps/phase-5/08b-block-greybox.md) | done | cf89bd9 |
 | [08c-block-content](steps/phase-5/08c-block-content.md) | done | 809980e |
-| [08d-block-polish](steps/phase-5/08d-block-polish.md) | pending |  |
+| [08d-block-polish](steps/phase-5/08d-block-polish.md) | done | 7fcd43c |
 | [08e-block-verified](steps/phase-5/08e-block-verified.md) | pending |  |
 | [08f-block-demo](steps/phase-5/08f-block-demo.md) | pending |  |
 | [09-merge-game](steps/phase-5/09-merge-game.md) | pending | |
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08d-block-polish — done (7fcd43c)
+- Has: games/patchwork art (prints, hoop, button, linen), palette/items/style.json, OGG
+  sounds, design/feel.json 13/13; stage verified
+- Next step uses: tools/store.py (listing + screenshots), `python3 tools/stage.py patchwork advance`
+- Run: `python3 tools/verify.py patchwork --stage`
+- Open/issue: tray prints are small at 18 css px per block (readable by color + footprint)
 
 ### 08c-block-content — done (809980e)
 - Has: games/patchwork themed EN/TR, level.gd intro_key(level), menu.gd quilt view
@@ -62,13 +69,6 @@ user (external/paid services) and runs when the user decides.
 - Next step uses: games/patchwork/STATUS.md; tools/asset_add.py; design/style.json
 - Run: `python3 tools/stage.py patchwork advance`
 - Open/issue: levels 28-40 share one difficulty (brief caps at 8 patches)
-
-### 08a-block-brief — done (e43909c)
-- Has: games/patchwork (block, kit 0.9.7), design/brief.md + review.json (24/30), stage greybox
-- Next step uses: games/patchwork/STATUS.md review notes; `python3 tools/stage.py patchwork advance`
-- Run: `python3 tools/verify.py patchwork`
-- Decision: theme Patchwork Quilt (user); step 08 split into 08a..08f, one per stage
-- Open/issue: brief review notes (star moves definition, undo cap, no rule after 14)
 
 ## Tried and dropped
 

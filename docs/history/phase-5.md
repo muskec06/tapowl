@@ -51,3 +51,10 @@
 - Run: `cd tools && python3 -m unittest test_merge`
 - Decision: tap a tile, then an equal neighbor merges into the second; a tile shows its number plus a symbol (shape (n-1) % 8)
 - Open/issue: full local run ~10 min (CI godot job limit 20 min); merge is now in test_templates' built set
+
+### 08a-block-brief — done (e43909c)
+- Has: games/patchwork (block, kit 0.9.7), design/brief.md + review.json (24/30), stage greybox
+- Next step uses: games/patchwork/STATUS.md review notes; `python3 tools/stage.py patchwork advance`
+- Run: `python3 tools/verify.py patchwork`
+- Decision: theme Patchwork Quilt (user); step 08 split into 08a..08f, one per stage
+- Open/issue: brief review notes (star moves definition, undo cap, no rule after 14)
