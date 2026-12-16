@@ -3,9 +3,9 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/04-block-scenes
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-15-phase-4-final.md
+**Next step:** phase-5/05-merge-rules-solver
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-16-phase-5-interim.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
 ## Phases
@@ -33,7 +33,7 @@ user (external/paid services) and runs when the user decides.
 | [01-template-contract](steps/phase-5/01-template-contract.md) | done | 18bc766 |
 | [02-block-rules-solver](steps/phase-5/02-block-rules-solver.md) | done | 785e95c |
 | [03-block-generator](steps/phase-5/03-block-generator.md) | done | e4d586c |
-| [04-block-scenes](steps/phase-5/04-block-scenes.md) | pending | |
+| [04-block-scenes](steps/phase-5/04-block-scenes.md) | done | c58717e |
 | [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | pending | |
 | [06-merge-generator](steps/phase-5/06-merge-generator.md) | pending | |
 | [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | pending | |
@@ -42,6 +42,16 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 04-block-scenes — done (c58717e)
+- Has: templates/block/project/scenes/level.gd (tap_piece, tap_cell, placement_at,
+  piece_rot, onboarding_target, _on_rotate/_on_hint), menu/result, art cell.svg block.svg,
+  EN/TR, tests/web_plan.gd; template.json assets + style; block is "built" in test_templates
+- Next step uses: the sort/block scene pattern (top bar, goal, play area, bar; kit Feel,
+  Audio, Ads), web_plan.gd shape, test_block.py layout for test_merge.py
+- Run: python3 -m unittest discover -s tools -q (test_block, test_templates)
+- Open/issue: ui_dump gates lay out level 1 only (Turn button checked by screenshot);
+  interim report docs/reports/2026-12-16-phase-5-interim.md
 
 ### 03-block-generator — done (e4d586c)
 - Has: templates/block/project/rules/generator.gd (CURVE, params, row_index, generate,
@@ -60,16 +70,6 @@ user (external/paid services) and runs when the user decides.
   cycles levels.gd until generator.gd exists; spec {board: [rows], pieces, rotate}
 - Run: python3 -m unittest tools.test_block (from tools/: test_block)
 - Decision: D-047 (fill-the-board variant; user asked Claude to decide)
-
-### 01-template-contract — done (18bc766)
-- Has: templates/README.md (template contract); tools/test_templates.py (built(),
-  has_levels(), contract checks, headless BASE_GATES + LEVEL_GATES per template);
-  kit 0.9.7 bridge/levels_dump.gd (generator summary() or scalars); levels.columns()
-- Next step uses: the contract table and rules functions; test_templates picks up
-  templates/block automatically once it has project/
-- Run: python3 -m unittest discover -s tools -q (test_templates)
-- Decision: D-046. Fixed: sort template HINT_TEXT used "→" (not in the kit font)
-- Open/issue: tide-pools stays on kit 0.9.6 (bridge-only change; sync with its next step)
 
 ## Tried and dropped
 
