@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "reviewer": "independent agent: docs/rubric.md and design/brief.md only",
+  "brief_sha256": "d01492ae23825f3b9ba22327887fc44f85bda0aefab97394c36619b503efbcc2",
+  "scores": {
+    "clarity": 4,
+    "theme": 4,
+    "template_fit": 4,
+    "hook": 4,
+    "monetization": 4,
+    "scope": 4
+  },
+  "total": 24,
+  "note": "Solid, coherent brief that passes (24/30), but a few points are fuzzy: what fills a freed plot before the seed bag arrives at level 3, and the Risks line 'slack drops only from level 26' reads opposite to the level plan's intent. Stages 8-9 (tree, great tree) look unreachable when the best solution tops out at 7 merges on a 4x4 bed, so part of the art and progression is wasted. The garden-growth merge theme is clean and easy to draw but not especially original, and it should state that rewarded popups open only when the player taps hint or undo, never on their own mid-level."
+}

@@ -1,0 +1,67 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "TITLE"
+msgstr "Seed Garden"
+
+msgid "WON"
+msgstr "Goal made!"
+
+msgid "LOST"
+msgstr "Not yet"
+
+msgid "PLAY"
+msgstr "Play"
+
+msgid "NEXT"
+msgstr "Next"
+
+msgid "RETRY"
+msgstr "Retry"
+
+msgid "MENU"
+msgstr "Menu"
+
+msgid "GOAL"
+msgstr "Make these tiles:"
+
+msgid "HELP"
+msgstr "How to play"
+
+msgid "HOW"
+msgstr "Tap a tile, then an equal tile next to it: they merge into the next number. A new tile from the queue drops into the empty spot. Make the goal tiles before the moves run out."
+
+msgid "LEVEL_N"
+msgstr "Level %d"
+
+msgid "STEPS_ONE"
+msgstr "{n} move"
+
+msgid "STEPS_OTHER"
+msgstr "{n} moves"
+
+msgid "HINT"
+msgstr "Hint"
+
+msgid "UNDO_N"
+msgstr "Undo (%d)"
+
+msgid "RESTART"
+msgstr "Restart"
+
+msgid "MOVES_LEFT"
+msgstr "Moves left: %d"
+
+msgid "COMING"
+msgstr "Next:"
+
+msgid "COMING_NONE"
+msgstr "No new tiles"
+
+msgid "STARS"
+msgstr "Stars: %d of 3"
+
+msgid "TUTORIAL"
+msgstr "Tap what the arrow points at."

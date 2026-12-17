@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "assets": [
+    {
+      "path": "project/icon.svg",
+      "kind": "image",
+      "source": "drawn by hand as SVG for tapowl (placeholder)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "3c8ea598f08d5d7d5495cc87c6e09eb2ff8a5b1dcd3bc0b2c183d215109e707d"
+    },
+    {
+      "path": "synth:tap",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:pop",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:success",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "synth:fail",
+      "kind": "sfx",
+      "source": "generated in code (kit/audio/synth.gd)",
+      "license": "AGPL-3.0-or-later"
+    },
+    {
+      "path": "project/art/cell.svg",
+      "kind": "image",
+      "source": "authored for the tapowl block template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "e2c9a32daca293f5bfd395f14a57235c60af90faad0c9468a50cb6c4862f3aaa"
+    },
+    {
+      "path": "project/art/star.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "26389b32ae785775a39894c993ba580a042ade64a1b7406c552773f2ad588e6a"
+    },
+    {
+      "path": "project/art/pointer.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "818cbdca9777ef9be86f275105357f38b26502478350e78c1e559634ef404d9e"
+    },
+    {
+      "path": "project/art/shape_0.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "3cf8c80c381fe644ff12fab1f342a836ac47780a63565d258f3dec184649ddc2"
+    },
+    {
+      "path": "project/art/shape_1.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "b18688a994509ef81cb2f28d1c6e40d7ee8f6e6e0ac7b6b1f3e47c060bfb1f3b"
+    },
+    {
+      "path": "project/art/shape_2.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "415f59952d1fefa20645c446f40173b388f9ae4ec56b777ffa6850eb9a29706d"
+    },
+    {
+      "path": "project/art/shape_3.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "d729b0bc31501590513376dfb671c1f999a1b196858bc47f5485fed57b7a6546"
+    },
+    {
+      "path": "project/art/shape_4.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "2b880bfc9bab3fdc393bdf026a25faba032374d0d1a558cba55a7810a4069c07"
+    },
+    {
+      "path": "project/art/shape_5.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "3f1c7b936b23864ca68c0e9a95815bd2394532bf8d30b8b9f88e544367ee1eb5"
+    },
+    {
+      "path": "project/art/shape_6.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "8813af2d0ff378f610fba63e846e75e5e2e3e87e73eb5a5e0fc4e2eb27561a79"
+    },
+    {
+      "path": "project/art/shape_7.svg",
+      "kind": "image",
+      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "616b618e2297522e1a22e97847755edd891226ef3b6fbe09920514aba8628c77"
+    }
+  ]
+}
