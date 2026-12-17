@@ -3,6 +3,8 @@
 # Prints "RULES PASS" or the failures and exits non-zero.
 extends SceneTree
 
+const Garden := preload("res://rules/garden.gd")
+
 const Rules := preload("res://rules/rules.gd")
 const Solver := preload("res://rules/solver.gd")
 const Levels := preload("res://rules/levels.gd")
@@ -111,6 +113,7 @@ func _init() -> void:
 				and gen.steps <= Generator.band_start(level + 1), "level %d off band" % level)
 		check(gen.steps >= last, "steps drop at level %d" % level)
 		check(gen.moves == gen.steps + Generator.params(level).slack, "move limit level %d" % level)
+		check(Garden.goal_stage(level) == gen.goal[0][0], "garden table level %d" % level)
 		last = gen.steps
 		if level % 6 == 1:
 			var played := play_hints(rules.new_game(1, level))

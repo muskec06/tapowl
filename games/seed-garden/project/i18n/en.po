@@ -7,10 +7,10 @@ msgid "TITLE"
 msgstr "Seed Garden"
 
 msgid "WON"
-msgstr "Goal made!"
+msgstr "Garden grown!"
 
 msgid "LOST"
-msgstr "Not yet"
+msgstr "The can is dry"
 
 msgid "PLAY"
 msgstr "Play"
@@ -25,22 +25,22 @@ msgid "MENU"
 msgstr "Menu"
 
 msgid "GOAL"
-msgstr "Make these tiles:"
+msgstr "Grow these plants:"
 
 msgid "HELP"
 msgstr "How to play"
 
 msgid "HOW"
-msgstr "Tap a tile, then an equal tile next to it: they merge into the next number. A new tile from the queue drops into the empty spot. Make the goal tiles before the moves run out."
+msgstr "Tap a plant, then the same plant next to it: they grow into the next stage. A new seed from the bag drops into the free plot. Each merge costs one drop of water. Grow the goal plants before the water runs out."
 
 msgid "LEVEL_N"
 msgstr "Level %d"
 
 msgid "STEPS_ONE"
-msgstr "{n} move"
+msgstr "{n} merge"
 
 msgid "STEPS_OTHER"
-msgstr "{n} moves"
+msgstr "{n} merges"
 
 msgid "HINT"
 msgstr "Hint"
@@ -52,16 +52,31 @@ msgid "RESTART"
 msgstr "Restart"
 
 msgid "MOVES_LEFT"
-msgstr "Moves left: %d"
+msgstr "Water: %d"
 
 msgid "COMING"
-msgstr "Next:"
+msgstr "Seed bag:"
 
 msgid "COMING_NONE"
-msgstr "No new tiles"
+msgstr "Bag is empty"
 
 msgid "STARS"
 msgstr "Stars: %d of 3"
 
 msgid "TUTORIAL"
 msgstr "Tap what the arrow points at."
+
+msgid "BAG_INTRO"
+msgstr "New: seeds from the bag drop into free plots."
+
+msgid "STONES_INTRO"
+msgstr "New: stones block some plots. Nothing grows there."
+
+msgid "TIGHT_INTRO"
+msgstr "New: no spare water. Every drop counts."
+
+msgid "GARDEN_ROW"
+msgstr "Garden row %d: %d of 10 plants"
+
+msgid "BLOOM"
+msgstr "Rows in bloom: %d"

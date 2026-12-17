@@ -4,13 +4,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "TITLE"
-msgstr "Seed Garden"
+msgstr "Tohum Bahçesi"
 
 msgid "WON"
-msgstr "Hedef tamam!"
+msgstr "Bahçe büyüdü!"
 
 msgid "LOST"
-msgstr "Henüz değil"
+msgstr "Kova kurudu"
 
 msgid "PLAY"
 msgstr "Oyna"
@@ -25,22 +25,22 @@ msgid "MENU"
 msgstr "Menü"
 
 msgid "GOAL"
-msgstr "Bu karoları yap:"
+msgstr "Bu bitkileri büyüt:"
 
 msgid "HELP"
 msgstr "Nasıl oynanır"
 
 msgid "HOW"
-msgstr "Bir karoya, sonra yanındaki eşit karoya dokun: bir sonraki sayıya birleşirler. Boşalan yere sıradan yeni bir karo düşer. Hamleler bitmeden hedef karoları yap."
+msgstr "Bir bitkiye, sonra yanındaki aynı bitkiye dokun: bir sonraki aşamaya büyürler. Boşalan toprağa torbadan yeni bir tohum düşer. Her birleştirme bir damla su harcar. Su bitmeden hedef bitkileri büyüt."
 
 msgid "LEVEL_N"
 msgstr "Seviye %d"
 
 msgid "STEPS_ONE"
-msgstr "{n} hamle"
+msgstr "{n} birleştirme"
 
 msgid "STEPS_OTHER"
-msgstr "{n} hamle"
+msgstr "{n} birleştirme"
 
 msgid "HINT"
 msgstr "İpucu"
@@ -52,16 +52,31 @@ msgid "RESTART"
 msgstr "Baştan"
 
 msgid "MOVES_LEFT"
-msgstr "Kalan hamle: %d"
+msgstr "Su: %d"
 
 msgid "COMING"
-msgstr "Sıradaki:"
+msgstr "Torba:"
 
 msgid "COMING_NONE"
-msgstr "Yeni karo yok"
+msgstr "Torba boş"
 
 msgid "STARS"
 msgstr "Yıldız: %d / 3"
 
 msgid "TUTORIAL"
 msgstr "Okun gösterdiği yere dokun."
+
+msgid "BAG_INTRO"
+msgstr "Yeni: torbadaki tohumlar boşalan toprağa düşer."
+
+msgid "STONES_INTRO"
+msgstr "Yeni: bazı toprakları taş kapatıyor. Orada bir şey büyümez."
+
+msgid "TIGHT_INTRO"
+msgstr "Yeni: yedek su yok. Her damla önemli."
+
+msgid "GARDEN_ROW"
+msgstr "Bahçe sırası %d: 10 bitkiden %d"
+
+msgid "BLOOM"
+msgstr "Çiçek açan sıralar: %d"

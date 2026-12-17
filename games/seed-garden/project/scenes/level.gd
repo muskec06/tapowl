@@ -6,6 +6,7 @@
 extends Control
 
 const Rules := preload("res://rules/rules.gd")
+const Generator := preload("res://rules/generator.gd")
 const CELL := preload("res://art/cell.svg")
 const POINTER := preload("res://art/pointer.svg")
 const SHAPES := [preload("res://art/shape_0.svg"), preload("res://art/shape_1.svg"),
@@ -59,7 +60,7 @@ func _ready() -> void:
 		UI.popup(self, tr("HELP"), tr("HOW"), [[tr("KIT_OK"), null]]))
 	help.custom_minimum_size.x = UI.min_touch
 	top.add_child(help)
-	var goal := UI.label(tr("TUTORIAL" if level == 1 else "GOAL"), "body", true)
+	var goal := UI.label(tr(intro_key(level)), "body", true)
 	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(goal)
 	var goals := HBoxContainer.new()
@@ -117,21 +118,50 @@ func _ready() -> void:
 
 
 func _load_colors() -> void:
+	colors = load_colors()
+
+
+## The line under the title: the tutorial on level 1, a note on the first level with the
+## seed bag, with stones and with no spare water, else the goal.
+static func intro_key(at: int) -> String:
+	if at == 1:
+		return "TUTORIAL"
+	var now := Generator.params(at)
+	var before := Generator.params(at - 1)
+	if now.queue > 0 and before.queue == 0:
+		return "BAG_INTRO"
+	if now.blocked > 0 and before.blocked == 0:
+		return "STONES_INTRO"
+	if now.slack == 0 and before.slack > 0:
+		return "TIGHT_INTRO"
+	return "GOAL"
+
+
+## The item colors from ui/items.json (a fallback set when missing).
+static func load_colors() -> Array:
+	var out := []
 	var json := JSON.new()
 	if FileAccess.file_exists(ITEMS_JSON) and json.parse(FileAccess.get_file_as_string(ITEMS_JSON)) == OK:
 		for c in json.data.get("colors", []):
-			colors.append(Color(c))
-	if colors.is_empty():
-		colors = [Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW]
+			out.append(Color(c))
+	return out if not out.is_empty() else [Color.RED, Color.GREEN, Color.BLUE, Color.YELLOW]
 
 
 func tile_color(value: int) -> Color:
 	return colors[(value - 1) % colors.size()]
 
 
-## A tile of one level: a colored panel with the level's symbol and its number, so the
-## level never rests on color alone.
 func _tile(value: int, size: float, role: String) -> Panel:
+	return make_tile(value, size, role, colors)
+
+
+func _paint(panel: Panel, value: int) -> void:
+	paint(panel, value, colors)
+
+
+## A plant of one stage: a colored panel with the stage's symbol and its number, so the
+## stage never rests on color alone. Shared with the menu's garden.
+static func make_tile(value: int, size: float, role: String, palette: Array) -> Panel:
 	var panel := Panel.new()
 	panel.custom_minimum_size = Vector2.ONE * size
 	panel.size = Vector2.ONE * size
@@ -154,16 +184,16 @@ func _tile(value: int, size: float, role: String) -> Panel:
 	number.add_theme_color_override("font_color", UI.color("on_primary"))
 	number.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(number)
-	_paint(panel, value)
+	paint(panel, value, palette)
 	return panel
 
 
-func _paint(panel: Panel, value: int) -> void:
+static func paint(panel: Panel, value: int, palette: Array) -> void:
 	panel.visible = value >= 1
 	if value < 1:
 		return
 	var style := StyleBoxFlat.new()
-	style.bg_color = tile_color(value)
+	style.bg_color = palette[(value - 1) % palette.size()]
 	style.set_corner_radius_all(int(panel.custom_minimum_size.x * 0.18))
 	panel.add_theme_stylebox_override("panel", style)
 	var symbol: TextureRect = panel.get_child(0)

@@ -4,7 +4,7 @@
   "title": "Seed Garden",
   "template": "merge",
   "theme": "a small garden bed: equal plants merge and grow from seed to great tree",
-  "stage": "content",
+  "stage": "polish",
   "state": "active",
   "created": "2026-12-17",
   "updated": "2026-12-17",
@@ -51,6 +51,10 @@
     "size": "pass",
     "launch": "pass",
     "rules": "pass",
-    "solvable": "pass"
+    "solvable": "pass",
+    "difficulty": "pass",
+    "i18n": "pass",
+    "monetization": "pass",
+    "assets": "pass"
   }
 }
