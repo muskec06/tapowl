@@ -14,7 +14,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
-### verified — phase-5/09e (HASH)
+### verified — phase-5/09e (1624a3a)
 - store/listing.json EN/TR (TR title "Tohum Bahçesi"): 30 levels, garden rows, seed bag,
   stones, dry levels; 3 undos, rewarded hint/undo, ads from level 5, remove-ads purchase
 - store/screenshots: 4 JPEG 9:16 (menu, level start, level mid, result), 0.33 MB

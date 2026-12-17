@@ -102,3 +102,9 @@
 - Run: `python3 tools/stage.py seed-garden advance`
 - Decision: theme Seed Garden, hand-written SVG art (user); step 09 split into 09a..09f
 - Open/issue: stages 8-9 may be unreachable with the curve (max 7 merges): check in greybox
+
+### 09b-merge-greybox — done (ab85e28)
+- Has: games/seed-garden at stage content; no code change (template rules match the brief)
+- Next step uses: level.gd intro line (as patchwork intro_key), menu meta view (as patchwork menu.gd)
+- Run: `python3 tools/levels.py seed-garden --dump 30`
+- Open/issue: goals reach stage 5 only; stages 6-9 are a bonus beyond the goal
