@@ -9,10 +9,18 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | greybox | done |
 | content | done |
 | polish | done |
-| verified | pending |
+| verified | done |
 | demo | pending |
 
 ## Latest handoff notes
+
+### verified — phase-5/09e (HASH)
+- store/listing.json EN/TR (TR title "Tohum Bahçesi"): 30 levels, garden rows, seed bag,
+  stones, dry levels; 3 undos, rewarded hint/undo, ads from level 5, remove-ads purchase
+- store/screenshots: 4 JPEG 9:16 (menu, level start, level mid, result), 0.33 MB
+- Gates: 14/14 pass; stage demo
+- Open: shot 03 shows level 1 already won (one-merge level, win dim fading in)
+- Next step: demo (09f): Pages demo + Android CI build
 
 ### polish — phase-5/09d (fa88de4)
 - Art (authored-svg): plants shape_0..8 (stage 1..9), cell (soil plot), frame (NinePatchRect,
@@ -30,14 +38,3 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - level.gd: static make_tile/paint/load_colors shared with the menu
 - Gates: content set pass; input/readability/onboarding also pass; stage polish
 - Next step: polish (09d): plant art 1-9, soil/frame/stone art, palette, OGG, feel review
-
-### greybox — phase-5/09b (ab85e28)
-- Levels (levels.py --dump 30): beds 2x2 -> 4x4 (21), seed bag 2..8 from 3, stones 1 from
-  10 and 2 from 21, slack 0 from 26; best solution 1..7 merges, never drops
-- Goals reach stage 5 (flower) at most; start plants are stages 1-3; stages 6-9 only by
-  merging past the goal (art still covers 1-9; MAX_LEVEL 9 in rules)
-- Before level 3 a freed plot stays empty (no seed bag); undo returns the water drop
-- Gates: launch, rules, solvable 300/300, size 0.19 MB; difficulty also passes; stage content
-- Next step: content (09c): themed EN/TR, intro lines, garden meta on the menu
-
-## Tried and dropped

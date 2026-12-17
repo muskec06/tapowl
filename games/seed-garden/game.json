@@ -4,7 +4,7 @@
   "title": "Seed Garden",
   "template": "merge",
   "theme": "a small garden bed: equal plants merge and grow from seed to great tree",
-  "stage": "verified",
+  "stage": "demo",
   "state": "active",
   "created": "2026-12-17",
   "updated": "2026-12-17",
@@ -59,6 +59,7 @@
     "input": "pass",
     "onboarding": "pass",
     "readability": "pass",
-    "feel": "pass"
+    "feel": "pass",
+    "store": "pass"
   }
 }

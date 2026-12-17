@@ -3,13 +3,13 @@
   "locales": {
     "en": {
       "title": "Seed Garden",
-      "short": "TODO: one line, at most 80 characters",
-      "full": "TODO: what the player does, why it feels good, what is free; at most 4000 characters"
+      "short": "Cozy merge puzzles: join equal plants and grow them from seed to great tree.",
+      "full": "A small garden bed waits in a wooden frame. Tap a plant, then the same plant next to it, and watch them grow together into the next stage: seed, sprout, seedling, bud, flower, shrub, sapling, tree and, at last, a great fruit tree.\n\nHOW TO PLAY\n- Tap a plant, then an equal plant beside it to merge them into the next stage.\n- A new seed from the seed bag drops into the free plot.\n- Each merge costs one drop of water. Grow the goal plants before the can runs dry. Fewer merges earn more stars.\n\nWHY YOU WILL LIKE IT\n- 30 levels, each one checked to be solvable.\n- A garden grows on the menu: every won level plants a plot, and ten plots bring a row into bloom.\n- New twists as you go: a seed bag to plan around, stones that block plots, and levels with no spare water.\n- Every stage has its own drawing as well as its own color, so you can play by shape.\n- Soft greens and warm wood, a burst of leaves on every merge, gentle sounds, light haptics and a reduce-motion setting.\n\nFREE TO PLAY\nSeed Garden is free. Restart any time and undo three moves per level. Optional videos show a hint or give more undos; every level can be solved without them. Short ads appear between levels from level 5, never inside one. A one-time purchase removes ads.\n\nAvailable in English and Turkish."
     },
     "tr": {
-      "title": "Seed Garden",
-      "short": "TODO: tek satır, en fazla 80 karakter",
-      "full": "TODO: oyuncu ne yapar, neden keyifli, neler ücretsiz; en fazla 4000 karakter"
+      "title": "Tohum Bahçesi",
+      "short": "Sakin birleştirme bulmacaları: aynı bitkileri birleştir, tohumdan ağaca büyüt.",
+      "full": "Ahşap bir çerçevenin içinde küçük bir bahçe yatağı seni bekliyor. Bir bitkiye, sonra yanındaki aynı bitkiye dokun ve birlikte bir sonraki aşamaya büyümelerini izle: tohum, filiz, fide, tomurcuk, çiçek, çalı, fidan, ağaç ve en sonunda büyük bir meyve ağacı.\n\nNASIL OYNANIR\n- Bir bitkiye, sonra yanındaki aynı bitkiye dokun; bir sonraki aşamaya birleşirler.\n- Boşalan toprağa tohum torbasından yeni bir tohum düşer.\n- Her birleştirme bir damla su harcar. Kova kurumadan hedef bitkileri büyüt. Daha az birleştirme daha çok yıldız kazandırır.\n\nNEDEN SEVECEKSİN\n- 30 seviye, her biri çözülebilir olduğu kontrol edilmiş.\n- Menüde bir bahçe büyür: kazandığın her seviye bir toprağa bitki diker, on toprak bir sırayı çiçeklendirir.\n- İlerledikçe yenilikler: hesaba katman gereken bir tohum torbası, toprakları kapatan taşlar ve yedek suyu olmayan seviyeler.\n- Her aşamanın kendi rengi kadar kendi çizimi de var; şekle bakarak da oynayabilirsin.\n- Yumuşak yeşiller ve sıcak ahşap, her birleştirmede bir yaprak patlaması, yumuşak sesler, hafif titreşim ve hareketi azaltma ayarı.\n\nÜCRETSİZ\nTohum Bahçesi ücretsizdir. İstediğin an yeniden başla, her seviyede üç hamleyi geri al. İsteğe bağlı videolar ipucu gösterir ya da daha fazla geri alma hakkı verir; her seviye bunlar olmadan da çözülebilir. 5. seviyeden sonra seviyeler arasında kısa reklamlar çıkar, seviye içinde asla. Tek seferlik bir satın alma reklamları kaldırır.\n\nİngilizce ve Türkçe."
     }
   }
 }
