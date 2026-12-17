@@ -73,3 +73,10 @@
 - Run: `python3 tools/stage.py patchwork advance`
 - Decision: art moves from content to polish (as in tide-pools); step files 08c/08d updated
 - Fix: CI games job failed on polish (feel not reviewed yet); it now runs verify --passed (D-049)
+
+### 08d-block-polish — done (7fcd43c)
+- Has: games/patchwork art (prints, hoop, button, linen), palette/items/style.json, OGG
+  sounds, design/feel.json 13/13; stage verified
+- Next step uses: tools/store.py (listing + screenshots), `python3 tools/stage.py patchwork advance`
+- Run: `python3 tools/verify.py patchwork --stage`
+- Open/issue: tray prints are small at 18 css px per block (readable by color + footprint)

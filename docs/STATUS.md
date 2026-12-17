@@ -4,7 +4,7 @@ Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
 **Next step:** phase-5/09b-merge-greybox
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-16-phase-5-interim-3.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -43,7 +43,7 @@ user (external/paid services) and runs when the user decides.
 | [08d-block-polish](steps/phase-5/08d-block-polish.md) | done | 7fcd43c |
 | [08e-block-verified](steps/phase-5/08e-block-verified.md) | done | 2bd8949 |
 | [08f-block-demo](steps/phase-5/08f-block-demo.md) | done | 26ce6b6 |
-| [09a-merge-brief](steps/phase-5/09a-merge-brief.md) | done | COMMIT |
+| [09a-merge-brief](steps/phase-5/09a-merge-brief.md) | done | f485e82 |
 | [09b-merge-greybox](steps/phase-5/09b-merge-greybox.md) | pending |  |
 | [09c-merge-content](steps/phase-5/09c-merge-content.md) | pending |  |
 | [09d-merge-polish](steps/phase-5/09d-merge-polish.md) | pending |  |
@@ -52,6 +52,13 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 09a-merge-brief — done (f485e82)
+- Has: games/seed-garden (merge, kit 0.9.7), design/brief.md + review.json (24/30), stage greybox
+- Next step uses: games/seed-garden/STATUS.md review notes; tools/levels.py seed-garden --dump 30
+- Run: `python3 tools/stage.py seed-garden advance`
+- Decision: theme Seed Garden, hand-written SVG art (user); step 09 split into 09a..09f
+- Open/issue: stages 8-9 may be unreachable with the curve (max 7 merges): check in greybox
 
 ### 08f-block-demo — done (26ce6b6)
 - Has: patchwork Pages demo (web_play --url won level 1) and Android CI green (APK/AAB,
@@ -67,13 +74,6 @@ user (external/paid services) and runs when the user decides.
 - Next step uses: web workflow (Pages publish of demo games), android workflow, web_play --url
 - Run: `python3 tools/store.py patchwork check`
 - Open/issue: screenshots 0.8 MB (linen texture compresses worse than tide-pools' 0.3 MB)
-
-### 08d-block-polish — done (7fcd43c)
-- Has: games/patchwork art (prints, hoop, button, linen), palette/items/style.json, OGG
-  sounds, design/feel.json 13/13; stage verified
-- Next step uses: tools/store.py (listing + screenshots), `python3 tools/stage.py patchwork advance`
-- Run: `python3 tools/verify.py patchwork --stage`
-- Open/issue: tray prints are small at 18 css px per block (readable by color + footprint)
 
 ## Tried and dropped
 
