@@ -86,3 +86,12 @@
 - Next step uses: web workflow (Pages publish of demo games), android workflow, web_play --url
 - Run: `python3 tools/store.py patchwork check`
 - Open/issue: screenshots 0.8 MB (linen texture compresses worse than tide-pools' 0.3 MB)
+
+### 08f-block-demo — done (26ce6b6)
+- Has: patchwork Pages demo (web_play --url won level 1) and Android CI green (APK/AAB,
+  emulator level 1 won); no code change in this step
+- Next step uses: 09-merge-game: theme proposals to the user first, then 09a..09f as in 08
+- Run: `python3 tools/web_play.py patchwork --url https://muskec06.github.io/tapowl/patchwork/`
+- Open/issue: Google API key is a network secret of the cloud environment (host
+  generativelanguage.googleapis.com, injected by the proxy; never in the repo); tested
+  2026-12-17: text and image generation work; provider tool is phase-4/06; CI godot 13/20 min
