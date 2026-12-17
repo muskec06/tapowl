@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "date": "2026-12-17",
+  "reviewer": "independent agent: checklist, screenshots and events.md only",
+  "project_sha256": "ee6106a5ab4bf700f6bd49d191bea69e737ee0418c421ea4a46b48cfd5ce3cb8",
+  "items": {
+    "press_feedback": {
+      "ok": true,
+      "note": "All 9 UI buttons use TapButton (light haptic, tap sound, scale tween) and board taps play Audio tap with haptics."
+    },
+    "move_motion": {
+      "ok": true,
+      "note": "A merge pops the target tile, squashes the source tile and bounces moved cells (Feel.pop, Feel.squash, Feel.bounce)."
+    },
+    "completion_burst": {
+      "ok": true,
+      "note": "Completing a goal pops the goal chip with a burst of particles, a medium haptic and a success sound, and level-mid shows the burst near the 1/1 goal."
+    },
+    "win_celebration": {
+      "ok": true,
+      "note": "A win fires confetti, a heavy haptic and a success sound, and the result screen clearly shows 'Garden grown!', 3 stars that pop in, and Next/Menu buttons."
+    },
+    "fail_feedback": {
+      "ok": true,
+      "note": "Invalid taps shake the cell with a tap sound and medium haptic, and a failed level gets a screen shake and the fail sound, so a wrong action is never silent."
+    },
+    "sound_events": {
+      "ok": true,
+      "note": "Tap ('tap'), move ('pop'), win ('success') and fail ('fail') each have a sound call."
+    },
+    "haptics": {
+      "ok": true,
+      "note": "Feel.haptic is called on taps (light), invalid actions and goals (medium), and win/fail (heavy)."
+    },
+    "reduce_motion": {
+      "ok": true,
+      "note": "Every shake and bounce goes through kit Feel calls (Feel.shake, Feel.screen_shake, Feel.bounce); the only direct tween is TapButton's press scale inside the kit."
+    },
+    "glanceable": {
+      "ok": true,
+      "note": "The level screenshot clearly shows the goal chip with its count, water and bag state, and a 2x2 board with numbered tiles."
+    },
+    "shape_coding": {
+      "ok": true,
+      "note": "Seeds (an oval seed on a cream tile) and sprouts (a two-leaf sprout on a green tile) differ in shape and level number as well as color."
+    },
+    "palette": {
+      "ok": true,
+      "note": "Menu, level and result share the same dark green dotted background, cream text and yellow rounded buttons."
+    },
+    "clear_next": {
+      "ok": true,
+      "note": "The menu has a prominent Play button, the level shows 'Tap what the arrow points at' with an orange arrow, and the result screen leads with Next."
+    },
+    "idle_life": {
+      "ok": true,
+      "note": "Events show Feel.breathe on the queue and tiles and a Feel.drift on the pointer arrow, though the static screenshots cannot show the motion."
+    }
+  }
+}

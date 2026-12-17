@@ -9,6 +9,7 @@ func _ready() -> void:
 	var won: bool = Flow.params.get("won", false)
 	var stars := int(Flow.params.get("stars", 0))
 	var level := int(Flow.params.get("level", 1)) + (1 if won else 0)
+	load("res://scenes/level.gd").add_grass(self)
 	var box := UI.screen_root(self)
 	box.add_child(UI.label(tr("WON" if won else "LOST"), "title"))
 	var row := HBoxContainer.new()

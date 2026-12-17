@@ -7,21 +7,53 @@
     "icon_sky": "#5cc8ff",
     "icon_cloud": "#e8eef5",
     "icon_sun": "#ffb454",
-    "ink": "#14202f"
+    "ink": "#14202f",
+    "plant": "#24401f",
+    "bloom": "#b5473a",
+    "soil": "#5a3d2b",
+    "soil_edge": "#7a5640",
+    "wood": "#8a5a32",
+    "wood_dark": "#5e3b1e",
+    "stone": "#9a9a8e",
+    "stone_dark": "#5f5f55",
+    "grass": "#36552f"
   },
-  "notes": "Write the game's art style here: shapes, strokes, corner radius, mood. Every SVG color must be listed in colors (or come from project/ui/palette.json and items.json).",
+  "notes": "Sunny garden bed from above on a deep green lawn with faint grass tufts (tiled). Soil plots are dark brown rounded squares in a wooden frame (nine-patch). A plant tile is a light rounded panel in its stage color with the stage's silhouette in dark green (bloom red for bud, flower and fruit) on the lower right and its number badge top left: seed, sprout, seedling, bud, flower, bush, sapling, tree, great tree. Stones are grey pebbles. Flat shapes, no gradients, strokes 3-4 px at 64-96 px.",
   "contrast": [
     {
-      "fg": "ink",
+      "fg": "plant",
       "bg": "items",
       "min": 3.0,
-      "why": "item symbols on item colors (WCAG non-text 3:1)"
+      "why": "plant silhouettes on stage colors (WCAG non-text 3:1)"
+    },
+    {
+      "fg": "bloom",
+      "bg": "items",
+      "min": 3.0,
+      "why": "flower and fruit parts on stage colors"
+    },
+    {
+      "fg": "on_primary",
+      "bg": "items",
+      "min": 4.5,
+      "why": "stage number badges on stage colors (body text)"
     },
     {
       "fg": "items",
       "bg": "background",
       "min": 3.0,
-      "why": "items on the screen background"
+      "why": "plants on the lawn"
+    },
+    {
+      "fg": "accent",
+      "bg": "background",
+      "min": 3.0,
+      "why": "tutorial arrow, selection and stars on the lawn"
     }
-  ]
+  ],
+  "stroke": [
+    3,
+    4
+  ],
+  "radius": 10
 }

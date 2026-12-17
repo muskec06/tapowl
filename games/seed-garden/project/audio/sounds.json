@@ -1,0 +1,10 @@
+{
+  "note": "Game sound table (overrides kit/audio/sounds.json). OGG files made by tools/asset_add.py synth <preset>; listed in assets.json.",
+  "sfx": {
+    "tap": "res://audio/tap.ogg",
+    "pop": "res://audio/pop.ogg",
+    "success": "res://audio/success.ogg",
+    "fail": "res://audio/fail.ogg"
+  },
+  "music": {}
+}

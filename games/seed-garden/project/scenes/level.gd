@@ -12,7 +12,12 @@ const POINTER := preload("res://art/pointer.svg")
 const SHAPES := [preload("res://art/shape_0.svg"), preload("res://art/shape_1.svg"),
 		preload("res://art/shape_2.svg"), preload("res://art/shape_3.svg"),
 		preload("res://art/shape_4.svg"), preload("res://art/shape_5.svg"),
-		preload("res://art/shape_6.svg"), preload("res://art/shape_7.svg")]
+		preload("res://art/shape_6.svg"), preload("res://art/shape_7.svg"),
+		preload("res://art/shape_8.svg")]  # stages 1..9: seed .. great tree
+const GRASS := preload("res://art/grass.svg")
+const FRAME := preload("res://art/frame.svg")
+const STONE := preload("res://art/stone.svg")
+const FRAME_EDGE := 20  # texture px of frame.svg kept unstretched at each side
 const ITEMS_JSON := "res://ui/items.json"
 const UNDO_FREE := 3
 const MAX_CELL := 72.0  # css px
@@ -46,6 +51,7 @@ func _ready() -> void:
 	state = rules.new_game(level, level)
 	_load_colors()
 	Analytics.level_start(level)
+	add_grass(self)
 	var box := UI.screen_root(self)
 	var top := HBoxContainer.new()
 	top.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -137,6 +143,17 @@ static func intro_key(at: int) -> String:
 	return "GOAL"
 
 
+## The lawn under a screen: tiled grass behind everything else.
+static func add_grass(screen: Control) -> void:
+	var grass := TextureRect.new()
+	grass.texture = GRASS
+	grass.stretch_mode = TextureRect.STRETCH_TILE
+	grass.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	grass.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	grass.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	screen.add_child(grass)
+
+
 ## The item colors from ui/items.json (a fallback set when missing).
 static func load_colors() -> Array:
 	var out := []
@@ -169,16 +186,13 @@ static func make_tile(value: int, size: float, role: String, palette: Array) -> 
 	var symbol := TextureRect.new()
 	symbol.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	symbol.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	symbol.anchor_left = 0.56
-	symbol.anchor_top = 0.56
-	symbol.anchor_right = 1.0
-	symbol.anchor_bottom = 1.0
+	symbol.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	panel.add_child(symbol)
-	var number := UI.label("", role)
+	var number := UI.label("", "body" if role == "large" else "small")
 	number.autowrap_mode = TextServer.AUTOWRAP_OFF
 	number.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	number.anchor_right = 0.86  # keep the number clear of the symbol in the corner
-	number.anchor_bottom = 0.9
+	number.anchor_right = 0.42  # badge in the top-left corner, clear of the plant
+	number.anchor_bottom = 0.42
 	number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	number.add_theme_color_override("font_color", UI.color("on_primary"))
@@ -206,8 +220,26 @@ func _build_board() -> void:
 	var usable: float = (UI.REFERENCE_WIDTH - 32.0) / state.width
 	cell_size = maxf(minf(MAX_CELL, minf(usable, 360.0 / state.height)), 48.0) * UI.px
 	board.custom_minimum_size = Vector2(state.width, state.height) * cell_size
+	var frame := NinePatchRect.new()
+	frame.texture = FRAME
+	frame.patch_margin_left = FRAME_EDGE
+	frame.patch_margin_top = FRAME_EDGE
+	frame.patch_margin_right = FRAME_EDGE
+	frame.patch_margin_bottom = FRAME_EDGE
+	var rim := 12.0 * UI.px
+	frame.position = -Vector2.ONE * rim
+	frame.size = board.custom_minimum_size + Vector2.ONE * 2.0 * rim
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	board.add_child(frame)
 	for i in state.cells.size():
-		if state.cells[i] == Rules.BLOCKED:
+		if state.cells[i] == Rules.BLOCKED:  # a stone: nothing grows here
+			var stone := TextureRect.new()
+			stone.texture = STONE
+			stone.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			stone.position = Vector2(i % state.width, i / state.width) * cell_size
+			stone.size = Vector2.ONE * cell_size
+			stone.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			board.add_child(stone)
 			cell_nodes.append(null)
 			continue
 		var cell := Control.new()
@@ -332,11 +364,13 @@ func tap_cell(index: int) -> void:
 			_act(action)
 			return
 		Feel.shake(cell_nodes[index].root, 8.0)
+		Audio.play("tap")
 		Feel.haptic("medium")
 		_select(index if value >= 1 else -1)
 		return
 	if value < 1:
 		Feel.shake(cell_nodes[index].root, 6.0)
+		Audio.play("tap")
 		Feel.haptic("medium")
 		return
 	_select(index)
@@ -365,6 +399,7 @@ func _act(action: Vector2i) -> void:
 	Feel.haptic("light")
 	Feel.pop(cell_nodes[action.y].tile, 0.25)
 	Feel.squash(cell_nodes[action.x].tile)
+	Feel.particles("burst", self, cell_nodes[action.y].root.get_global_rect().get_center())
 	var after := _goals_met()
 	for g in goal_nodes.size():
 		if after[g] and not before[g]:
@@ -373,6 +408,7 @@ func _act(action: Vector2i) -> void:
 			Feel.pop(chip, 0.3)
 			Feel.particles("burst", self, chip.get_global_rect().get_center())
 			Feel.haptic("medium")
+			Audio.play("success")
 	if rules.is_done(state):
 		_finish()
 
