@@ -10,9 +10,16 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | content | done |
 | polish | done |
 | verified | done |
-| demo | pending |
+| demo | done |
 
 ## Latest handoff notes
+
+### demo — phase-5/08f
+- Link: https://muskec06.github.io/tapowl/patchwork/ (site index: block · demo)
+- Pages run at 390x844 (web_play --url): level 1 won in 2 moves, no console errors
+- Android run 50009482278: APK 23.0 MB, AAB 23.0 MB (Play download 11.9/13.0 MB);
+  emulator 1080x2400: started, level 1 won
+- Next: release only on the user's decision (stage.py never advances demo -> release)
 
 ### verified — phase-5/08e (2bd8949)
 - Has: store/listing.json EN/TR (terms match the game), store/screenshots 4x1080x1920 (0.8 MB)
@@ -27,14 +34,5 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Sounds: tap/pop/success/fail OGG (synth), invalid taps play tap; result unearned stars muted
 - Feel review 13/13 (design/feel.json); stage verified; size gate pass (1.2 MB folder)
 - Next step: verified (08e): store listing EN/TR + 9:16 screenshots, 14/14 gates
-
-### content — phase-5/08c (809980e)
-- Text: EN/TR themed (squares, patches, sewing), TR title "Yamalı Yorgan"; intro lines
-  TUTORIAL (1), TURN_INTRO (11), BUTTONS_INTRO (14) via level.gd intro_key()
-- Menu: quilt of 10 squares (won levels sewn, block.svg + symbol in item colors),
-  "Quilt n: k of 10", "Finished quilts: n" (menu.gd sewn_squares, finished_quilts)
-- Gates: content set pass (difficulty 40 levels, i18n 52 texts fit, monetization, assets);
-  input/readability/onboarding also pass; stage polish
-- Next step: polish (08d): fabric prints, hoop/linen art, palette, style.json, OGG, feel
 
 ## Tried and dropped

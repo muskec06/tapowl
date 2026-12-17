@@ -65,3 +65,11 @@
 - Next step uses: games/patchwork/STATUS.md; tools/asset_add.py; design/style.json
 - Run: `python3 tools/stage.py patchwork advance`
 - Open/issue: levels 28-40 share one difficulty (brief caps at 8 patches)
+
+### 08c-block-content — done (809980e)
+- Has: games/patchwork themed EN/TR, level.gd intro_key(level), menu.gd quilt view
+  (current_quilt, sewn_squares, finished_quilts); stage polish
+- Next step uses: games/patchwork/STATUS.md; tools/asset_add.py (authored-svg, synth); tools/feel.py
+- Run: `python3 tools/stage.py patchwork advance`
+- Decision: art moves from content to polish (as in tide-pools); step files 08c/08d updated
+- Fix: CI games job failed on polish (feel not reviewed yet); it now runs verify --passed (D-049)
