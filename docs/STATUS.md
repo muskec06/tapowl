@@ -53,8 +53,9 @@ user (external/paid services) and runs when the user decides.
   emulator level 1 won); no code change in this step
 - Next step uses: 09-merge-game: theme proposals to the user first, then 09a..09f as in 08
 - Run: `python3 tools/web_play.py patchwork --url https://muskec06.github.io/tapowl/patchwork/`
-- Open/issue: user offers a Google API key for asset generation (env setting by the user;
-  provider work is phase-4/06); CI godot job 13 of 20 min
+- Open/issue: Google API key is a network secret of the cloud environment (host
+  generativelanguage.googleapis.com, injected by the proxy; never in the repo); tested
+  2026-12-17: text and image generation work; provider tool is phase-4/06; CI godot 13/20 min
 
 ### 08e-block-verified — done (2bd8949)
 - Has: games/patchwork store listing + screenshots; 14/14 gates; stage demo; interim report 3
