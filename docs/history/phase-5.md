@@ -95,3 +95,10 @@
 - Open/issue: Google API key is a network secret of the cloud environment (host
   generativelanguage.googleapis.com, injected by the proxy; never in the repo); tested
   2026-12-17: text and image generation work; provider tool is phase-4/06; CI godot 13/20 min
+
+### 09a-merge-brief — done (f485e82)
+- Has: games/seed-garden (merge, kit 0.9.7), design/brief.md + review.json (24/30), stage greybox
+- Next step uses: games/seed-garden/STATUS.md review notes; tools/levels.py seed-garden --dump 30
+- Run: `python3 tools/stage.py seed-garden advance`
+- Decision: theme Seed Garden, hand-written SVG art (user); step 09 split into 09a..09f
+- Open/issue: stages 8-9 may be unreachable with the curve (max 7 merges): check in greybox
