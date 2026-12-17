@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/09b-merge-greybox
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/09c-merge-content
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-16-phase-5-interim-3.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -44,7 +44,7 @@ user (external/paid services) and runs when the user decides.
 | [08e-block-verified](steps/phase-5/08e-block-verified.md) | done | 2bd8949 |
 | [08f-block-demo](steps/phase-5/08f-block-demo.md) | done | 26ce6b6 |
 | [09a-merge-brief](steps/phase-5/09a-merge-brief.md) | done | f485e82 |
-| [09b-merge-greybox](steps/phase-5/09b-merge-greybox.md) | pending |  |
+| [09b-merge-greybox](steps/phase-5/09b-merge-greybox.md) | done | ab85e28 |
 | [09c-merge-content](steps/phase-5/09c-merge-content.md) | pending |  |
 | [09d-merge-polish](steps/phase-5/09d-merge-polish.md) | pending |  |
 | [09e-merge-verified](steps/phase-5/09e-merge-verified.md) | pending |  |
@@ -52,6 +52,12 @@ user (external/paid services) and runs when the user decides.
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 09b-merge-greybox — done (ab85e28)
+- Has: games/seed-garden at stage content; no code change (template rules match the brief)
+- Next step uses: level.gd intro line (as patchwork intro_key), menu meta view (as patchwork menu.gd)
+- Run: `python3 tools/levels.py seed-garden --dump 30`
+- Open/issue: goals reach stage 5 only; stages 6-9 are a bonus beyond the goal
 
 ### 09a-merge-brief — done (f485e82)
 - Has: games/seed-garden (merge, kit 0.9.7), design/brief.md + review.json (24/30), stage greybox
@@ -68,12 +74,6 @@ user (external/paid services) and runs when the user decides.
 - Open/issue: Google API key is a network secret of the cloud environment (host
   generativelanguage.googleapis.com, injected by the proxy; never in the repo); tested
   2026-12-17: text and image generation work; provider tool is phase-4/06; CI godot 13/20 min
-
-### 08e-block-verified — done (2bd8949)
-- Has: games/patchwork store listing + screenshots; 14/14 gates; stage demo; interim report 3
-- Next step uses: web workflow (Pages publish of demo games), android workflow, web_play --url
-- Run: `python3 tools/store.py patchwork check`
-- Open/issue: screenshots 0.8 MB (linen texture compresses worse than tide-pools' 0.3 MB)
 
 ## Tried and dropped
 

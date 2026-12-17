@@ -80,3 +80,9 @@
 - Next step uses: tools/store.py (listing + screenshots), `python3 tools/stage.py patchwork advance`
 - Run: `python3 tools/verify.py patchwork --stage`
 - Open/issue: tray prints are small at 18 css px per block (readable by color + footprint)
+
+### 08e-block-verified — done (2bd8949)
+- Has: games/patchwork store listing + screenshots; 14/14 gates; stage demo; interim report 3
+- Next step uses: web workflow (Pages publish of demo games), android workflow, web_play --url
+- Run: `python3 tools/store.py patchwork check`
+- Open/issue: screenshots 0.8 MB (linen texture compresses worse than tide-pools' 0.3 MB)
