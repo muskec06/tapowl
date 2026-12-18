@@ -83,6 +83,7 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 - Scheduled prompts (SCHEDULED.md and both tasks) run health.py first and end commits with
   `Scheduled-Task: advance|scout`; nightly Android fired 2026-12-18 and builds verified+ only
 - Run: `python3 tools/health.py [--offline]`
+
 ### 09-phase-7-plan — done (2cb3f78)
 - Has: docs/steps/phase-7/01..09 (release plan, Android plugins, UMP consent, AdMob and
   Play Billing providers, signing, privacy, closed test, Phase 8 plan); Phase 6 table in
