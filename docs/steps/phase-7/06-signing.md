@@ -17,4 +17,8 @@ the console by the user.
 **Done when:** a dispatched run produces a signed AAB (verified with apksigner/bundletool
 in the job); pushed.
 
+**Done (2026-12-18):** release.yml + tools/release_check.py; export_android `--upload-key`
+(check_signed). Verified with a `dry_run` dispatch (throwaway key, test IDs); the store
+run waits for the user's keystore secrets and stage release.
+
 **Out of scope:** uploading to Play (08).

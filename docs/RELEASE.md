@@ -47,6 +47,22 @@ The repo holds only Google's public test ad unit IDs.
 - The user checks one real purchase with a license tester once the app is in a test
   track (step 08).
 
+### Signing (phase-7/06)
+- `.github/workflows/release.yml`, manual only (Actions → release → Run workflow, input
+  game id). It runs `tools/release_check.py <id>` first: store candidate, stage release,
+  version code (from game.json version) not in `games/<id>/store/releases.json`.
+- Store mode signs with the upload key from the four `ANDROID_UPLOAD_*` secrets (PKCS12,
+  key password = keystore password), takes this game's `ADMOB_*_<GAME>` secrets, checks
+  that the AAB is signed by exactly that key (keytool fingerprints) and that bundletool
+  validates it, and uploads `release-<id>` (14 days).
+- `dry_run`: a throwaway key made in the job and Google's test ad IDs; stage demo is
+  allowed. It checks the workflow only; that AAB is never uploaded to Play.
+- Making the upload key (user, once, on their own machine; keep a backup outside GitHub):
+  `keytool -genkeypair -keystore upload.p12 -storetype PKCS12 -alias upload -keyalg RSA
+  -keysize 2048 -validity 10000`, then `base64 -w0 upload.p12` → `ANDROID_UPLOAD_KEYSTORE`.
+  Enable Play App Signing when creating the app (step 08); Google keeps the app key.
+- After an upload, a session appends the version code to `store/releases.json`.
+
 ## Rules that stay true
 - Web demos and Android builds without the plugins run the fake providers: rewarded
   placements are free and no ad shows (D-051). Store candidates show AdMob ads (test

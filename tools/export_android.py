@@ -16,6 +16,9 @@ plugins (tools/plugins.py install into the copy); they always use the gradle bui
 for APKs too, and Google's public AdMob test IDs.
 --store: AdMob IDs from the GitHub Secrets ADMOB_APP_ID_<GAME>, ADMOB_INTERSTITIAL_<GAME>,
 ADMOB_REWARDED_<GAME> (environment); fails on test IDs, and other builds fail on real ones.
+--upload-key (implied by --store): sign with ANDROID_UPLOAD_KEYSTORE (base64),
+ANDROID_UPLOAD_KEYSTORE_PASSWORD and ANDROID_UPLOAD_KEY_ALIAS (environment, passed to
+Godot as GODOT_ANDROID_KEYSTORE_RELEASE_*); the result must be signed by that key.
 --aab: Android App Bundle through Godot's gradle build (android_source.zip installed into
 the temporary copy; Gradle and its libraries download from the network), then the pinned
 bundletool builds the device APK set from it and reports download sizes per ABI.
@@ -25,6 +28,7 @@ folder with a generated Android preset, so the game folder is never changed.
 """
 
 import argparse
+import base64
 import json
 import os
 import re
@@ -254,6 +258,76 @@ def debug_keystore():
     return path
 
 
+UPLOAD_ENV = {"keystore": "ANDROID_UPLOAD_KEYSTORE", "password": "ANDROID_UPLOAD_KEYSTORE_PASSWORD",
+              "alias": "ANDROID_UPLOAD_KEY_ALIAS", "key_password": "ANDROID_UPLOAD_KEY_PASSWORD"}
+
+
+def upload_key(folder, env=None):
+    """The upload keystore from GitHub Secrets (environment): decoded into `folder`
+    (a temporary directory), returned as {path, alias, password}. Values are never
+    printed (D-006). The key password must equal the keystore password (PKCS12)."""
+    env = os.environ if env is None else env
+    missing_names = [UPLOAD_ENV[k] for k in ("keystore", "password", "alias")
+                     if not env.get(UPLOAD_ENV[k])]
+    if missing_names:
+        raise ExportError(f"upload signing needs GitHub Secrets: {', '.join(missing_names)}")
+    key_password = env.get(UPLOAD_ENV["key_password"])
+    if key_password and key_password != env[UPLOAD_ENV["password"]]:
+        raise ExportError("ANDROID_UPLOAD_KEY_PASSWORD differs from the keystore password; "
+                          "Godot signs with one password (use a PKCS12 keystore)")
+    try:
+        raw = base64.b64decode("".join(env[UPLOAD_ENV["keystore"]].split()), validate=True)
+        if not raw:
+            raise ValueError
+    except (ValueError, TypeError):
+        raise ExportError("ANDROID_UPLOAD_KEYSTORE is not base64") from None
+    path = Path(folder) / "upload.keystore"
+    path.write_bytes(raw)
+    path.chmod(0o600)
+    return {"path": str(path), "alias": env[UPLOAD_ENV["alias"]],
+            "password": env[UPLOAD_ENV["password"]]}
+
+
+def signing_env(key):
+    """Godot reads the release keystore from these variables, so no password is written
+    into export_presets.cfg."""
+    return {"GODOT_ANDROID_KEYSTORE_RELEASE_PATH": key["path"],
+            "GODOT_ANDROID_KEYSTORE_RELEASE_USER": key["alias"],
+            "GODOT_ANDROID_KEYSTORE_RELEASE_PASSWORD": key["password"]}
+
+
+def _sha256_lines(text):
+    return {m.upper() for m in re.findall(r"SHA256:\s*([0-9A-Fa-f:]{95})", text)}
+
+
+def keystore_sha256(key):
+    """SHA-256 certificate fingerprint of the key in a keystore."""
+    run = subprocess.run(["keytool", "-list", "-v", "-keystore", key["path"], "-alias", key["alias"],
+                          "-storepass:env", "TAPOWL_KS_PASS"], capture_output=True, text=True,
+                         timeout=60, env={**os.environ, "TAPOWL_KS_PASS": key["password"]})
+    found = _sha256_lines(run.stdout)
+    if run.returncode != 0 or len(found) != 1:
+        raise ExportError("cannot read the upload key certificate (alias or password wrong?)")
+    return found.pop()
+
+
+def signer_sha256(archive):
+    """SHA-256 fingerprints of the certificates that signed an AAB or APK (jar signing)."""
+    run = subprocess.run(["keytool", "-printcert", "-jarfile", str(archive)],
+                         capture_output=True, text=True, timeout=60)
+    return _sha256_lines(run.stdout)
+
+
+def check_signed(archive, key):
+    """The archive is signed by exactly the upload key (not the debug key)."""
+    signers = signer_sha256(archive)
+    want = keystore_sha256(key)
+    if signers != {want}:
+        raise ExportError(f"{Path(archive).name} is not signed by the upload key "
+                          f"({len(signers)} signer(s) found)")
+    return want
+
+
 def editor_settings(config_home):
     """Editor settings with the SDK, Java and keystore paths, in an isolated config dir."""
     version = godot.pinned()["version"].split("-")[0]
@@ -315,8 +389,10 @@ def bundle_sizes(aab):
 
 
 def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=None,
-           aab=False, stock=False, store=False):
-    """Export games/<id> to out/<id>.apk (or .aab); return a size report dict."""
+           aab=False, stock=False, store=False, upload=False):
+    """Export games/<id> to out/<id>.apk (or .aab); return a size report dict.
+    upload: sign with the upload key from GitHub Secrets (store implies it)."""
+    upload = upload or store
     try:
         template_env, kind = godot.template_env(stock)
     except FileNotFoundError as exc:
@@ -342,7 +418,10 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
         project = Path(tmp) / "project"
         shutil.copytree(game_dir / "project", project,
                         ignore=shutil.ignore_patterns("build", "export_presets.cfg"))
-        keystore = str(debug_keystore()) if release else None
+        key = upload_key(tmp) if upload else None
+        if upload:
+            release = True
+        keystore = str(debug_keystore()) if release and not upload else None
         (project / "export_presets.cfg").write_text(
             preset_text(data, abis, aab, keystore, gradle=gradle))
         installed = []
@@ -354,6 +433,8 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
             project_settings(project / "project.godot", candidate_settings(game_id, abis, store))
         editor_settings(Path(tmp) / "config")
         env = {"XDG_CONFIG_HOME": str(Path(tmp) / "config"), **template_env}
+        if key:
+            env.update(signing_env(key))
         mode = "--export-release" if release else "--export-debug"
         export_args = [mode, "Android", str(apk)]
         if gradle:
@@ -373,6 +454,7 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
                 tail = "\n".join(text.splitlines()[-25:])
                 raise ExportError(f"godot {' '.join(args[:2])} failed (code {code}): "
                                   f"{errors[:5]}\n--- last lines ---\n{tail}")
+        signer = check_signed(apk, key) if key and apk.exists() else None
     if log:
         Path(log).parent.mkdir(parents=True, exist_ok=True)
         Path(log).write_text("\n".join(texts))
@@ -380,7 +462,9 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
         raise ExportError(f"export produced no {apk.suffix[1:].upper()}")
     report = {"id": game_id, "apk": str(apk), "bytes": apk.stat().st_size,
               "abis": list(abis), "release": release, "format": apk.suffix[1:],
-              "templates": kind, "plugins": installed}
+              "templates": kind, "plugins": installed,
+              "version_code": version_code(data["version"]),
+              "signed_by": "upload key " + signer[:23] if signer else "debug key"}
     if aab:
         report["download"] = bundle_sizes(apk)
     return report
@@ -403,7 +487,9 @@ def main(argv=None):
     parser.add_argument("--aab", action="store_true", help="App Bundle via the gradle build")
     parser.add_argument("--stock", action="store_true", help="stock templates, not the slim ones")
     parser.add_argument("--store", action="store_true",
-                        help="store build: AdMob IDs from GitHub Secrets (never test IDs)")
+                        help="store build: AdMob IDs and upload key from GitHub Secrets")
+    parser.add_argument("--upload-key", action="store_true",
+                        help="sign with the upload key from GitHub Secrets (test AdMob IDs)")
     args = parser.parse_args(argv)
     if bool(args.id) == args.all:
         parser.error("give a game id or --all")
@@ -413,7 +499,8 @@ def main(argv=None):
         for game_id in ids:
             log = ROOT / "games" / game_id / "build" / "logs" / "android.log"
             report = export(game_id, args.out, abis=args.abi, release=args.release, log=log,
-                            aab=args.aab, stock=args.stock, store=args.store)
+                            aab=args.aab, stock=args.stock, store=args.store,
+                            upload=args.upload_key)
             reports.append(report)
             extra = "".join(f", {abi} download {n / 1048576:.1f} MB"
                             for abi, n in report.get("download", {}).items())
