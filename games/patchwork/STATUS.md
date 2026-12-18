@@ -16,7 +16,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ### release candidate — phase-7/01
 - Chosen by the user (2026-12-18) as the first store release (docs/RELEASE.md)
-- Needs the user: Google Play Console developer account and AdMob account (steps 04-08)
+- Needs the user: Google Play Console and AdMob accounts (none yet, 2026-12-18; steps 04-08)
 - Stays at stage demo until its AAB is in a closed test (stage.py release --confirmed-by-user)
 
 ### demo — phase-5/08f

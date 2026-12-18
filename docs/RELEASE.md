@@ -35,5 +35,7 @@ The repo holds only Google's public test ad unit IDs.
 - A release build fails if it would ship test ad IDs, and debug builds never use real ones.
 
 ## Status
-- Accounts: unknown yet (asked 2026-12-18): Google Play Console developer account, AdMob
-  account. Steps 04-08 wait for them; 02 and 03 can run without accounts.
+- Accounts (2026-12-18): the user has no active Google Play Console or AdMob account yet.
+  Steps 02 and 03 run without accounts; 04 (AdMob) and 05-08 (Play Console) wait until
+  the user opens them. A new personal Play account needs a closed test (12+ testers,
+  14 days) before production, so step 08 is required anyway.
