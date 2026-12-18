@@ -38,6 +38,15 @@ The repo holds only Google's public test ad unit IDs.
 - In the game, kit Ads uses the AdMob provider (money/admob_provider.gd) when the plugin
   is present (store candidates) and the fake one everywhere else.
 
+### Billing (phase-7/05)
+- Product ids and types come from game.json `monetization.products` (remove_ads is a
+  non-consumable). In Play Console the user creates a one-time product with the same id
+  and price, and adds license testers; nothing secret is needed in the build.
+- Store candidates use Play Billing through kit Iap (purchases acknowledged, restored at
+  every start); settings show "Remove ads (price)" and "Restore purchases".
+- The user checks one real purchase with a license tester once the app is in a test
+  track (step 08).
+
 ## Rules that stay true
 - Web demos and Android builds without the plugins run the fake providers: rewarded
   placements are free and no ad shows (D-051). Store candidates show AdMob ads (test
@@ -49,6 +58,6 @@ The repo holds only Google's public test ad unit IDs.
 
 ## Status
 - Accounts (2026-12-18): the user has no active Google Play Console or AdMob account yet.
-  Steps 02-04 ran without accounts (04 with Google test IDs, user's choice); real AdMob
-  IDs and 05-08 (Play Console) wait until the user opens them. A new personal Play account needs a closed test (12+ testers,
+  Steps 02-05 ran without accounts (04 with Google test IDs, 05 with scripted stores,
+  user's choice); real AdMob IDs, Play products and 06-08 wait until the user opens them. A new personal Play account needs a closed test (12+ testers,
   14 days) before production, so step 08 is required anyway.

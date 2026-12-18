@@ -43,6 +43,10 @@ func _run() -> void:
 		check(flow.back_action() == "back", "back button in settings goes back")
 		check(current_scene.find_child("PrivacyOptions", true, false) != null,
 				"privacy options entry when UMP requires it")
+		if root.get_node("Iap").products.has("remove_ads"):
+			check(current_scene.find_child("RemoveAds", true, false) != null
+					and current_scene.find_child("RestorePurchases", true, false) != null,
+					"remove ads and restore purchases in settings")
 		consent.privacy_options = false
 		flow.go_back()
 		while flow.busy or flow.current != "menu":

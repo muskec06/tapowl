@@ -5,6 +5,60 @@ extends SceneTree
 
 const Fakes := preload("res://addons/tapowl_kit/money/fake_providers.gd")
 const Admob := preload("res://addons/tapowl_kit/money/admob_provider.gd")
+const Play := preload("res://addons/tapowl_kit/money/play_billing_provider.gd")
+
+
+## Scripted stand-in for the Play Billing plugin's Android singleton (same signals).
+class MockBilling:
+	extends Object
+	signal connected
+	signal connect_error(code: int, message: String)
+	signal query_product_details_response(result: Dictionary)
+	signal query_purchases_response(result: Dictionary)
+	signal on_purchase_updated(result: Dictionary)
+	signal acknowledge_purchase_response(result: Dictionary)
+	var next_purchase := {"response_code": 0, "state": 1}
+	var owned: Array = []
+	var acked: Array = []
+	var ready := false
+
+	func initPlugin() -> void:
+		pass
+
+	func isReady() -> bool:
+		return ready
+
+	func startConnection() -> void:
+		ready = true
+		connected.emit.call_deferred()
+
+	func queryProductDetails(ids: PackedStringArray, _type: String) -> void:
+		var details := []
+		for id in ids:
+			details.append({"product_id": id, "one_time_purchase_offer_details_list":
+					[{"formatted_price": "€2,99"}]})
+		query_product_details_response.emit.call_deferred(
+				{"response_code": 0, "product_details": details})
+
+	func purchase(id: String, _a: String, _b: String, _c: bool) -> Dictionary:
+		var code: int = next_purchase.response_code
+		var result := {"response_code": code}
+		if code == 0:
+			result["purchases"] = [{"product_ids": [id], "purchase_state": next_purchase.state,
+					"purchase_token": "t-" + id, "is_acknowledged": false}]
+		on_purchase_updated.emit.call_deferred(result)
+		return {"response_code": 0}
+
+	func queryPurchases(_type: String, _subs: bool) -> void:
+		var purchases := []
+		for id in owned:
+			purchases.append({"product_ids": [id], "purchase_state": 1,
+					"purchase_token": "t-" + id, "is_acknowledged": acked.has("t-" + id)})
+		query_purchases_response.emit.call_deferred({"response_code": 0, "purchases": purchases})
+
+	func acknowledgePurchase(token: String) -> void:
+		acked.append(token)
+		acknowledge_purchase_response.emit.call_deferred({"response_code": 0, "token": token})
 
 
 ## Scripted stand-in for the AdMob plugin's Android singletons (same signal names).
@@ -135,6 +189,25 @@ func _run() -> void:
 	check(await iap.buy("remove_ads") and iap.owns("remove_ads") and iap.is_payer(), "purchase owned")
 	check(await iap.restore() == ["remove_ads"] and got == ["remove_ads", "remove_ads"], "restore")
 	save.data.purchases = {"owned": {}, "payer": false}
+	# Scripted store: pending, cancelled and already-owned purchases.
+	iap.provider = Fakes.FakeIap.new()
+	var waiting := []
+	iap.pending.connect(func(id): waiting.append(id))
+	iap.provider.queue = ["pending", "cancelled", "owned"]
+	check(not await iap.buy("remove_ads") and iap.last_result == "pending" and waiting == ["remove_ads"]
+			and not iap.owns("remove_ads"), "pending purchase grants nothing yet")
+	check(not await iap.buy("remove_ads") and iap.last_result == "cancelled" and not iap.is_payer(),
+			"cancelled purchase changes nothing")
+	check(await iap.buy("remove_ads") and iap.last_result == "owned" and iap.owns("remove_ads"),
+			"already-owned purchase is granted")
+	save.data.purchases = {"owned": {}, "payer": false}
+	iap.provider.store_owned = ["remove_ads"]
+	check(await iap.restore() == ["remove_ads"] and iap.owns("remove_ads") and iap.is_payer(),
+			"restore grants what the store reports (e.g. a pending purchase that completed)")
+	check(iap.store_available() and iap.price_text("remove_ads") == "$2.99", "store and price")
+	save.data.purchases = {"owned": {}, "payer": false}
+	iap.provider = Fakes.FakeIap.new()
+	await _play_provider()
 
 	var host := Control.new()
 	root.add_child(host)
@@ -204,3 +277,25 @@ func _admob_provider() -> void:
 	check(not await p.show("banner", "x", self), "unknown format refused")
 	for o in [core, rewarded, inter]:
 		o.free()
+
+
+func _play_provider() -> void:
+	check(Play.create(["remove_ads"]) == null, "no Play provider without the plugin singleton")
+	var p = Play.new()
+	var mock := MockBilling.new()
+	p._plugin = mock
+	p.product_ids = ["remove_ads"]
+	check(await p.buy("remove_ads", self) == "purchased" and mock.acked == ["t-remove_ads"],
+			"play purchase is acknowledged")
+	check(p.price("remove_ads") == "€2,99", "play price from product details")
+	mock.next_purchase = {"response_code": 0, "state": 2}
+	check(await p.buy("remove_ads", self) == "pending", "play pending purchase")
+	mock.next_purchase = {"response_code": 1, "state": 0}
+	check(await p.buy("remove_ads", self) == "cancelled", "play cancelled purchase")
+	mock.next_purchase = {"response_code": 7, "state": 0}
+	check(await p.buy("remove_ads", self) == "owned", "play already owned")
+	mock.owned = ["remove_ads", "other"]
+	mock.acked = []
+	check(await p.restore([], self) == ["remove_ads", "other"] and mock.acked.size() == 2,
+			"play restore lists and acknowledges owned purchases")
+	mock.free()

@@ -21,21 +21,41 @@ class FakeAds:
 
 
 class FakeIap:
+	## Scripted store. buy() returns "purchased", "pending", "cancelled", "owned" or
+	## "error"; `queue` lists results for the next buys (default "purchased"),
+	## fail_next / fail_all give "error". `store_owned` is what restore() reports.
 	extends RefCounted
 	var name := "fake"
 	var fail_next := false
 	var fail_all := false
+	var queue: Array = []
+	var store_owned: Array = []
+	var bought: Array = []
 
-	func buy(product_id: String, tree: SceneTree) -> bool:
+	func buy(product_id: String, tree: SceneTree) -> String:
 		await tree.process_frame
-		var ok := not (fail_all or fail_next)
+		var result := "purchased"
+		if fail_all or fail_next:
+			result = "error"
+		elif not queue.is_empty():
+			result = str(queue.pop_front())
 		fail_next = false
-		return ok
+		if result == "purchased" and not store_owned.has(product_id):
+			store_owned.append(product_id)
+		bought.append({"product": product_id, "result": result})
+		return result
 
-	## Returns the non-consumable ids the store says the player owns.
+	## Non-consumable ids the store says the player owns (`owned`: the saved ones).
 	func restore(owned: Array, tree: SceneTree) -> Array:
 		await tree.process_frame
-		return owned.duplicate()
+		var out := owned.duplicate()
+		for id in store_owned:
+			if not out.has(id):
+				out.append(id)
+		return out
+
+	func price(_product_id: String) -> String:
+		return ""
 
 
 class FakeAnalytics:

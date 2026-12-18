@@ -2,59 +2,59 @@
   "schema": 1,
   "date": "2026-12-18",
   "reviewer": "independent agent: checklist, screenshots and events.md only",
-  "project_sha256": "27f128ffa420ebdee214c08c72f18f073530932fb7d5bead0b769af124d9f6e8",
+  "project_sha256": "bc1cf5f8d1e9a6fc80a3992f6d19a7a89c7730fa4b0aeeaac05c108ce4bf1cd2",
   "items": {
     "press_feedback": {
       "ok": true,
-      "note": "All 9 UI buttons are TapButton with tap sound, light haptic and a scale tween, and board taps play tap/pop sounds with haptics."
+      "note": "All 9 UI buttons use TapButton (light haptic, tap sound, scale tween) and board taps play a tap sound with haptic or shake."
     },
     "move_motion": {
       "ok": true,
-      "note": "A merge pops the target tile, squashes the source tile and emits a burst (level.gd:400-402), and undo bounces the cell (level.gd:454)."
+      "note": "A merge calls Feel.pop on the target tile and Feel.squash on the source, plus a burst (level.gd:400-402)."
     },
     "completion_burst": {
       "ok": true,
-      "note": "Filling a goal chip pops it, emits burst particles, plays success and fires a medium haptic (level.gd:408-411)."
+      "note": "Filling a goal chip triggers Feel.pop, a burst of particles, a medium haptic and the success sound (level.gd:408-411)."
     },
     "win_celebration": {
       "ok": true,
-      "note": "A win fires confetti, a heavy haptic and the success sound, and the result screen clearly shows 'Garden grown!', 3 stars that pop in, and a Next button."
+      "note": "A win fires confetti, a heavy haptic and the success sound, and the result screen shows 'Garden grown!' with three stars that pop in one at a time."
     },
     "fail_feedback": {
       "ok": true,
-      "note": "Wrong taps shake the cell with a tap sound and medium haptic (level.gd:366-374), and a loss plays screen_shake with the fail sound."
+      "note": "Wrong taps get Feel.shake with a tap sound and a medium haptic, and a loss gets screen_shake plus the fail sound, so the game is never silent."
     },
     "sound_events": {
       "ok": true,
-      "note": "Tap uses 'tap', a move uses 'pop', a win uses 'success' and a loss uses 'fail'."
+      "note": "Tap plays 'tap', a move plays 'pop', a win plays 'success' and a loss plays 'fail'."
     },
     "haptics": {
       "ok": true,
-      "note": "Light, medium and heavy haptics are tied to taps, merges, goal completion, win and loss."
+      "note": "Light, medium and heavy haptics are tied to taps, merges, goal completion, the win and the loss."
     },
     "reduce_motion": {
       "ok": true,
-      "note": "Shakes, bounces, pops and squashes all go through kit Feel calls; the only raw tween is the scale press in the kit's own tap_button.gd."
+      "note": "Shakes, bounces, pops and the screen shake all go through kit Feel calls; the only raw tween is the TapButton press scale, which is neither a shake nor a bounce."
     },
     "glanceable": {
       "ok": true,
-      "note": "The 2x2 board, goal chip (0/1 -> 1/1), water count and arrow pointer are large and easy to read at 390x844."
+      "note": "The 2x2 board, the goal chip with its 0/1 progress, the water count and the arrow pointer are all clear on the 390x844 shots."
     },
     "shape_coding": {
       "ok": true,
-      "note": "Seeds are dark ovals on cream tiles, sprouts are a plant icon on green tiles, and empty plots are bare soil, so items differ by shape and level number as well as color."
+      "note": "Seed tiles show a cream background with a seed icon while sprout tiles show a green background with a sprout icon, so each kind differs by icon shape as well as color, and a number marks its level."
     },
     "palette": {
       "ok": true,
-      "note": "Menu, level and result share the dark green dotted background, yellow rounded buttons and cream text."
+      "note": "Menu, level and result share the same dark green dotted background, cream text and yellow rounded buttons."
     },
     "clear_next": {
       "ok": true,
-      "note": "The menu has a prominent Play button, the level shows an arrow plus 'Tap what the arrow points at.', and the result screen has a Next button first."
+      "note": "The menu has a prominent Play button, the level shows 'Tap what the arrow points at' with an arrow, and the result has a Next button."
     },
     "idle_life": {
       "ok": true,
-      "note": "The queue tile and selected cell use Feel.breathe and the pointer arrow drifts (level.gd:294, 326, 391)."
+      "note": "Feel.breathe animates the queue and hinted tiles, and Feel.drift bobs the pointer arrow while the player waits."
     }
   }
 }

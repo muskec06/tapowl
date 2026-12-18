@@ -21,6 +21,7 @@ func _ready() -> void:
 	var lang := UI.button(tr("KIT_LANGUAGE") % tr("KIT_LANG_NAME"),
 			func(): I18n.set_locale(I18n.next_locale()))
 	box.add_child(lang)
+	_purchases(box)
 	if has_node("/root/Consent") and get_node("/root/Consent").privacy_options_required():
 		var privacy := UI.button(tr("KIT_PRIVACY_OPTIONS"),
 				func(): get_node("/root/Consent").open_privacy_options())
@@ -41,3 +42,36 @@ func _toggle(box: Container, key: String, get_on: Callable, set_on: Callable) ->
 
 func _motion_text(b: Button) -> void:
 	b.text = tr("KIT_MOTION_REDUCED" if Save.setting("reduce_motion") else "KIT_MOTION_FULL")
+
+
+## "Remove ads" (while not owned) and "Restore purchases", when a store is available.
+func _purchases(box: Container) -> void:
+	if not has_node("/root/Iap"):
+		return
+	var iap: Node = get_node("/root/Iap")
+	if not iap.store_available() or not iap.products.has("remove_ads"):
+		return
+	if iap.owns("remove_ads"):
+		box.add_child(UI.label(tr("KIT_ADS_REMOVED"), "body"))
+	else:
+		var buy := UI.button(tr("KIT_REMOVE_ADS") % iap.price_text("remove_ads"))
+		buy.name = "RemoveAds"
+		buy.pressed.connect(func():
+			buy.disabled = true
+			var ok: bool = await iap.buy("remove_ads")
+			if ok:
+				UI.toast(self, tr("KIT_ADS_REMOVED"), 1.5)
+				buy.text = tr("KIT_ADS_REMOVED")
+			else:
+				buy.disabled = false
+				if iap.last_result == "pending":
+					UI.toast(self, tr("KIT_PURCHASE_PENDING"), 1.5)
+				elif iap.last_result != "cancelled":
+					UI.toast(self, tr("KIT_PURCHASE_FAILED"), 1.5))
+		box.add_child(buy)
+	var restore := UI.button(tr("KIT_RESTORE_PURCHASES"))
+	restore.name = "RestorePurchases"
+	restore.pressed.connect(func():
+		await iap.restore()
+		UI.toast(self, tr("KIT_RESTORED"), 1.5))
+	box.add_child(restore)

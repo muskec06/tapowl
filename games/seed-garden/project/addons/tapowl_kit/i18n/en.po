@@ -21,6 +21,24 @@ msgstr "Language: %s"
 msgid "KIT_PRIVACY_OPTIONS"
 msgstr "Privacy options"
 
+msgid "KIT_REMOVE_ADS"
+msgstr "Remove ads (%s)"
+
+msgid "KIT_RESTORE_PURCHASES"
+msgstr "Restore purchases"
+
+msgid "KIT_ADS_REMOVED"
+msgstr "Ads removed"
+
+msgid "KIT_PURCHASE_PENDING"
+msgstr "Payment pending"
+
+msgid "KIT_PURCHASE_FAILED"
+msgstr "Purchase did not complete"
+
+msgid "KIT_RESTORED"
+msgstr "Purchases restored"
+
 msgid "KIT_SOUND_ON"
 msgstr "Sound: on"
 

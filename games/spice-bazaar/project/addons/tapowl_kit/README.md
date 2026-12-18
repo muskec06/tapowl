@@ -58,8 +58,13 @@ inside a scaffolded game (tools/test_kit.py).
     settings `tapowl/ads/*_unit`, Google test IDs by default) on store candidates, else
     `FakeAds`. `demo_mode()` (fake provider outside the editor: web demo, other games):
     rewarded placements are free without a popup and no interstitial runs (D-051).
-  - `Iap`: `products`, `await buy(id)`, `await restore()`, `owns(id)`, `is_payer()`,
-    signal `purchased(id)`. `Analytics`: `event()`, `level_start()`, `level_end()`.
+  - `Iap`: `products`, `await buy(id)` (true when owned now; `last_result` purchased,
+    pending, cancelled, owned or error), `await restore()`, `owns(id)`, `is_payer()`,
+    `store_available()`, `price_text(id)`, signals `purchased(id)`, `pending(id)`.
+    Provider: Play Billing (`money/play_billing_provider.gd`, plugin singleton,
+    acknowledges purchases, restores at start) on store candidates, else `FakeIap`
+    (scripted `queue`, `store_owned`). Settings offer "Remove ads" and "Restore
+    purchases" when a store is available (not in web demos). `Analytics`: `event()`, `level_start()`, `level_end()`.
     `Consent`: `await gather()` once per session (boot starts it; UMP form when
     required), `can_request_ads()`, `privacy_options_required()` (settings shows "Privacy
     options"), `await open_privacy_options()`, `state`. Ads refuses every request until

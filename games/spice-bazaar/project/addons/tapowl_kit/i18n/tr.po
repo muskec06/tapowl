@@ -21,6 +21,24 @@ msgstr "Dil: %s"
 msgid "KIT_PRIVACY_OPTIONS"
 msgstr "Gizlilik seçenekleri"
 
+msgid "KIT_REMOVE_ADS"
+msgstr "Reklamları kaldır (%s)"
+
+msgid "KIT_RESTORE_PURCHASES"
+msgstr "Satın alımları geri yükle"
+
+msgid "KIT_ADS_REMOVED"
+msgstr "Reklamlar kaldırıldı"
+
+msgid "KIT_PURCHASE_PENDING"
+msgstr "Ödeme bekleniyor"
+
+msgid "KIT_PURCHASE_FAILED"
+msgstr "Satın alma tamamlanmadı"
+
+msgid "KIT_RESTORED"
+msgstr "Satın alımlar geri yüklendi"
+
 msgid "KIT_SOUND_ON"
 msgstr "Ses: açık"
 

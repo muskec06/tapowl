@@ -2,59 +2,59 @@
   "schema": 1,
   "date": "2026-12-18",
   "reviewer": "independent agent: checklist, screenshots and events.md only",
-  "project_sha256": "a662b5edf1dc931bc854425426b484b74454b7974d45e6e2d1aca1e17238d74f",
+  "project_sha256": "ac083505a1439d52a218c652c81d111525f3be738b1586e3365be7b485191285",
   "items": {
     "press_feedback": {
       "ok": true,
-      "note": "All 9 UI.button controls use TapButton (tap sound, light haptic, scale tween), and pool taps play 'tap' with a light haptic (level.gd:298-299)."
+      "note": "All 9 UI buttons use TapButton (tap sound, light haptic, scale tween), and pool taps play 'tap' with a light haptic (level.gd:298-299)."
     },
     "move_motion": {
       "ok": true,
-      "note": "A move bounces the target pool (Feel.bounce at level.gd:363) and pops the selected pool (Feel.pop at level.gd:292)."
+      "note": "Moves animate the items they change with Feel.bounce on the target pool (level.gd:363), Feel.pop on items (level.gd:319) and Feel.squash (level.gd:351)."
     },
     "completion_burst": {
       "ok": true,
-      "note": "A completed pool pops its items, then fires Feel.particles('burst') at the pool centre with a 'pop' sound and a medium haptic (level.gd:315-324)."
+      "note": "A completed pool plays 'pop', pops each child and fires Feel.particles('burst') at the pool centre with a medium haptic (level.gd:315-324)."
     },
     "win_celebration": {
       "ok": true,
-      "note": "A win fires confetti, the success sound and a heavy haptic (level.gd:373-376), and the result screen shows 'Pools sorted!' with three stars that pop in."
+      "note": "A win fires confetti particles, a heavy haptic and the 'success' sound (level.gd:373-376); the result screen shows 'Pools sorted!', three stars that pop in, the move count and Next/Menu buttons."
     },
     "fail_feedback": {
       "ok": true,
-      "note": "A wrong tap shakes the pool and gives a medium haptic (Feel.shake at level.gd:309-310), so it is never silent."
+      "note": "An invalid tap shakes the pool through Feel.shake with a medium haptic (level.gd:309-310), and a level fail plays a screen shake and the 'fail' sound (level.gd:378-380)."
     },
     "sound_events": {
       "ok": true,
-      "note": "Tap ('tap'), move/complete ('pop'), win ('success') and fail ('fail' at level.gd:380) each play a sound."
+      "note": "Tap ('tap'), move/complete ('pop'), win ('success') and fail ('fail') each have an Audio.play call."
     },
     "haptics": {
       "ok": true,
-      "note": "Taps get light haptics, wrong moves and completed pools get medium, and win/fail get heavy."
+      "note": "Feel.haptic runs on taps (light), invalid moves and completions (medium), and win/fail (heavy)."
     },
     "reduce_motion": {
       "ok": true,
-      "note": "Shakes, bounces, squash, pops and screen shake all go through kit Feel calls; only the TapButton press scale is a direct tween, and it is kit code."
+      "note": "Shakes, bounces, pops and drifts all go through kit Feel calls; the only raw tween is the kit TapButton press scale."
     },
     "glanceable": {
       "ok": true,
-      "note": "At 390x844 the five pools with large, high-contrast pieces show the level state immediately."
+      "note": "The level shows five pools with large, high-contrast items, an arrow pointer and a one-line instruction, all readable at a glance."
     },
     "shape_coding": {
       "ok": true,
-      "note": "Each piece kind has its own icon (shell, spiral, star) as well as its own colour (red, blue, green)."
+      "note": "Item kinds carry distinct icons (shell, spiral, star) as well as distinct colours (red, blue, green)."
     },
     "palette": {
       "ok": true,
-      "note": "Menu, level and result share the dark teal background, peach buttons and coral accents."
+      "note": "Menu, level and result share the same dark teal background, peach buttons and coral accents."
     },
     "clear_next": {
       "ok": true,
-      "note": "The menu leads with Play, the level shows a hint line and an arrow over the pool to tap, and the result offers Next first."
+      "note": "The menu leads with Play, the level has an arrow pointer and a 'Tap the pool the arrow points at' hint, and the result offers Next first."
     },
     "idle_life": {
       "ok": true,
-      "note": "Background waves drift (level.gd:106) and the hint arrow bobs (level.gd:247) while the player waits."
+      "note": "Waves drift continuously and the pointer arrow bobs in the level (level.gd:106, 247); the menu and result screens are static."
     }
   }
 }
