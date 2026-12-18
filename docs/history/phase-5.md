@@ -1,3 +1,33 @@
+## Phase 5 — More templates (block, merge)
+
+Steps 08 and 09 are game steps (one stage per session; split into NNa.. as needed); theme
+proposals go to the user first. Carried over: phase-4/06-external-providers waits on the
+user (external/paid services) and runs when the user decides.
+
+| Step | Status | Commit |
+| --- | --- | --- |
+| [01-template-contract](steps/phase-5/01-template-contract.md) | done | 18bc766 |
+| [02-block-rules-solver](steps/phase-5/02-block-rules-solver.md) | done | 785e95c |
+| [03-block-generator](steps/phase-5/03-block-generator.md) | done | e4d586c |
+| [04-block-scenes](steps/phase-5/04-block-scenes.md) | done | c58717e |
+| [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | done | b7d0275 |
+| [06-merge-generator](steps/phase-5/06-merge-generator.md) | done | a54762d |
+| [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | done | f1a1c32 |
+| [08a-block-brief](steps/phase-5/08a-block-brief.md) | done | e43909c |
+| [08b-block-greybox](steps/phase-5/08b-block-greybox.md) | done | cf89bd9 |
+| [08c-block-content](steps/phase-5/08c-block-content.md) | done | 809980e |
+| [08d-block-polish](steps/phase-5/08d-block-polish.md) | done | 7fcd43c |
+| [08e-block-verified](steps/phase-5/08e-block-verified.md) | done | 2bd8949 |
+| [08f-block-demo](steps/phase-5/08f-block-demo.md) | done | 26ce6b6 |
+| [09a-merge-brief](steps/phase-5/09a-merge-brief.md) | done | f485e82 |
+| [09b-merge-greybox](steps/phase-5/09b-merge-greybox.md) | done | ab85e28 |
+| [09c-merge-content](steps/phase-5/09c-merge-content.md) | done | 6a974bd |
+| [09d-merge-polish](steps/phase-5/09d-merge-polish.md) | done | fa88de4 |
+| [09e-merge-verified](steps/phase-5/09e-merge-verified.md) | done | 1624a3a |
+| [09f-merge-demo](steps/phase-5/09f-merge-demo.md) | done | d4a2020 |
+| [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | done | HASH10 |
+
+## Handoff notes
 
 
 ### 02-block-rules-solver — done (785e95c)
@@ -114,3 +144,9 @@
   stage polish; interim report 4
 - Next step uses: tools/asset_add.py authored-svg + synth; tools/feel.py; design/style.json
 - Run: `python3 tools/stage.py seed-garden advance`
+
+### 09d-merge-polish — done (fa88de4)
+- Has: games/seed-garden plant art 1-9, soil/frame/stone/grass, palette/items/style.json,
+  OGG sounds, design/feel.json 13/13; stage verified
+- Next step uses: tools/store.py seed-garden init|shots|check; stage.py advance
+- Run: `python3 tools/verify.py seed-garden --stage`

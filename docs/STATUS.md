@@ -3,10 +3,10 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/10-phase-6-plan
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-17-phase-5-interim-4.md
-**Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
+**Next step:** phase-6/01-idea-check
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-18-phase-5-final.md
+**Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
 ## Phases
 
@@ -17,41 +17,38 @@ Rules: CLAUDE.md → "Session order".
 | 2 | First game end to end | done |
 | 3 | Android (build, emulator, size) | done |
 | 4 | Asset pipeline (audio, generated art) | done |
-| 5 | More templates (block, merge) | active |
-| 6 | Automation (idea queue, scheduled tasks) | pending |
+| 5 | More templates (block, merge) | done |
+| 6 | Automation (idea queue, scheduled tasks) | active |
 | 7 | Release (ads, billing, consent, closed test) | pending |
 | 8 | Scale (further templates, tuning, iOS) | pending |
 
-## Phase 5 — More templates (block, merge)
+## Phase 6 — Automation (idea queue, scheduled tasks)
 
-Steps 08 and 09 are game steps (one stage per session; split into NNa.. as needed); theme
-proposals go to the user first. Carried over: phase-4/06-external-providers waits on the
-user (external/paid services) and runs when the user decides.
+Ideas are checked and reviewed before they enter the queue; one command starts a game
+from an idea; the scheduled tasks are created only after dry runs and the user's approval
+(07). Carried over: phase-4/06-external-providers waits on the user.
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-template-contract](steps/phase-5/01-template-contract.md) | done | 18bc766 |
-| [02-block-rules-solver](steps/phase-5/02-block-rules-solver.md) | done | 785e95c |
-| [03-block-generator](steps/phase-5/03-block-generator.md) | done | e4d586c |
-| [04-block-scenes](steps/phase-5/04-block-scenes.md) | done | c58717e |
-| [05-merge-rules-solver](steps/phase-5/05-merge-rules-solver.md) | done | b7d0275 |
-| [06-merge-generator](steps/phase-5/06-merge-generator.md) | done | a54762d |
-| [07-merge-scenes](steps/phase-5/07-merge-scenes.md) | done | f1a1c32 |
-| [08a-block-brief](steps/phase-5/08a-block-brief.md) | done | e43909c |
-| [08b-block-greybox](steps/phase-5/08b-block-greybox.md) | done | cf89bd9 |
-| [08c-block-content](steps/phase-5/08c-block-content.md) | done | 809980e |
-| [08d-block-polish](steps/phase-5/08d-block-polish.md) | done | 7fcd43c |
-| [08e-block-verified](steps/phase-5/08e-block-verified.md) | done | 2bd8949 |
-| [08f-block-demo](steps/phase-5/08f-block-demo.md) | done | 26ce6b6 |
-| [09a-merge-brief](steps/phase-5/09a-merge-brief.md) | done | f485e82 |
-| [09b-merge-greybox](steps/phase-5/09b-merge-greybox.md) | done | ab85e28 |
-| [09c-merge-content](steps/phase-5/09c-merge-content.md) | done | 6a974bd |
-| [09d-merge-polish](steps/phase-5/09d-merge-polish.md) | done | fa88de4 |
-| [09e-merge-verified](steps/phase-5/09e-merge-verified.md) | done | 1624a3a |
-| [09f-merge-demo](steps/phase-5/09f-merge-demo.md) | done | d4a2020 |
-| [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
+| [01-idea-check](steps/phase-6/01-idea-check.md) | pending | |
+| [02-idea-review](steps/phase-6/02-idea-review.md) | pending | |
+| [03-idea-to-game](steps/phase-6/03-idea-to-game.md) | pending | |
+| [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | pending | |
+| [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | pending | |
+| [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | pending | |
+| [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | pending | |
+| [08-automation-health](steps/phase-6/08-automation-health.md) | pending | |
+| [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 10-phase-6-plan — done (HASH10)
+- Has: docs/steps/phase-6/01..09 (idea check, idea review, idea to game, stage runbook,
+  scout and advance dry runs, scheduled tasks, automation health, Phase 7 plan); Phase 5
+  table in docs/history/phase-5.md; docs/reports/2026-12-18-phase-5-final.md
+- Next step uses: ideas/README.md format, tools/registry.py (list_ideas, pick_next), manifest.TEMPLATES
+- Run: `python3 tools/progress.py`
+- Open/issue: 07 asks the user first (scheduled runs use plan quota, unattended push)
 
 ### 09f-merge-demo — done (d4a2020)
 - Has: seed-garden Pages demo (web_play --url won level 1) and Android CI green (APK/AAB,
@@ -64,12 +61,6 @@ user (external/paid services) and runs when the user decides.
 - Next step uses: Pages workflow (as patchwork 08f), android CI build + emulator smoke
 - Run: `python3 tools/store.py seed-garden check`
 - Open/issue: store shot 03 (level mid) shows level 1 already won, since it needs one merge
-
-### 09d-merge-polish — done (fa88de4)
-- Has: games/seed-garden plant art 1-9, soil/frame/stone/grass, palette/items/style.json,
-  OGG sounds, design/feel.json 13/13; stage verified
-- Next step uses: tools/store.py seed-garden init|shots|check; stage.py advance
-- Run: `python3 tools/verify.py seed-garden --stage`
 
 ## Tried and dropped
 
