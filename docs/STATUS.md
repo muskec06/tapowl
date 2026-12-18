@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-7/03-consent
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-7/04-ads-provider
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-7-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5, 6 (tables in docs/history/phase-0.md … phase-6.md; 4/06 open)
 
@@ -34,7 +34,7 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [02a-android-plugins-pin](steps/phase-7/02a-android-plugins-pin.md) | done | 5a4ca22 |
 | [02b-android-plugins-build](steps/phase-7/02b-android-plugins-build.md) | done | 7892c3b |
 | [02c-plugin-size](steps/phase-7/02c-plugin-size.md) | done | add0a74 |
-| [03-consent](steps/phase-7/03-consent.md) | pending | |
+| [03-consent](steps/phase-7/03-consent.md) | done | c77e36a |
 | [04-ads-provider](steps/phase-7/04-ads-provider.md) | pending | |
 | [05-billing-provider](steps/phase-7/05-billing-provider.md) | pending | |
 | [06-signing](steps/phase-7/06-signing.md) | pending | |
@@ -43,6 +43,13 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 03-consent — done (c77e36a)
+- Has: kit 0.9.9 money/consent.gd (gather, can_request_ads, privacy_options_required, open_privacy_options, reset), money/ump_provider.gd (AdMob plugin singletons, 15 s timeouts), FakeConsent (geography, answer, fail_update, fail_form); Ads._show refuses without consent; settings "Privacy options" (KIT_PRIVACY_OPTIONS EN/TR); boot starts gather
+- Next step uses: `await Consent.gather()` before any AdMob request; provider swap like ump_provider.create() (singleton check); export_android.emulator_consent
+- Run: `python3 -m unittest discover -s tools -p test_kit.py` (kit test_money/test_flow)
+- Emulator smoke: patchwork "consent not_required via ump", others via fake; feel reviews renewed (13/13 x3)
+- Decision: D-056
 
 ### 02c-plugin-size — done (add0a74)
 - Has: tools/size.py BUDGETS android_download 25 MB; patchwork game.json `size` (22.8 MB max ABI download, AAB 32.1 MB)
@@ -57,13 +64,6 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Sizes (arm64/v7 download): patchwork 11.9/13.0 -> 20.6/21.7 MB (APK 65.5 MB, x86_64 38.4 MB); others unchanged; emulator smoke PASS with plugins
 - Decision: D-054 (candidates only, gradle APK too, export copy only, AdMob public test app ID)
 - Open/issue: over the 20 MB android_download budget -> 02c; AdMob sample scene clashes with kit `Consent`, left out
-
-### 02a-android-plugins-pin — done (5a4ca22)
-- Has: tools/plugins.json (admob v5.1.0 + android-template-v4.8.0, billing 3.3.0; MIT, sha512), tools/plugins.py (problems, fetch, plan_entries, plan), tools/test_plugins.py
-- Next step uses: `plugins.fetch(names)` -> cached zips; `plugins.plan(name)` -> {"zip:entry": "addons/..."} to copy into the export copy
-- Run: `python3 tools/plugins.py check && python3 tools/plugins.py fetch`
-- Decision: D-053 (plugins and versions); 02 split into 02a/02b. Admob Android libs come from the plugin's own release (android-template-v<godot>.zip), only `ads/` is installed (no mediation adapters)
-- Open/issue: admob addon also ships editor assets (donate logos); 02b may add them to `skip`
 
 
 ## Tried and dropped

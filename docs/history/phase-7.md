@@ -17,3 +17,11 @@
 - Decision: D-052 first candidate patchwork (user); release only through the confirmed command
 - Open/issue: Play Console / AdMob accounts not confirmed yet (04-08 wait; 02, 03 can run)
 
+
+### 02a-android-plugins-pin — done (5a4ca22)
+- Has: tools/plugins.json (admob v5.1.0 + android-template-v4.8.0, billing 3.3.0; MIT, sha512), tools/plugins.py (problems, fetch, plan_entries, plan), tools/test_plugins.py
+- Next step uses: `plugins.fetch(names)` -> cached zips; `plugins.plan(name)` -> {"zip:entry": "addons/..."} to copy into the export copy
+- Run: `python3 tools/plugins.py check && python3 tools/plugins.py fetch`
+- Decision: D-053 (plugins and versions); 02 split into 02a/02b. Admob Android libs come from the plugin's own release (android-template-v<godot>.zip), only `ads/` is installed (no mediation adapters)
+- Open/issue: admob addon also ships editor assets (donate logos); 02b may add them to `skip`
+
