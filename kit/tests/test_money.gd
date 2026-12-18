@@ -4,6 +4,53 @@
 extends SceneTree
 
 const Fakes := preload("res://addons/tapowl_kit/money/fake_providers.gd")
+const Admob := preload("res://addons/tapowl_kit/money/admob_provider.gd")
+
+
+## Scripted stand-in for the AdMob plugin's Android singletons (same signal names).
+class MockCore:
+	extends Object
+	signal on_initialization_complete(status: Dictionary)
+	func initialize() -> void:
+		on_initialization_complete.emit.call_deferred({})
+
+
+class MockFormat:
+	extends Object
+	signal on_rewarded_ad_loaded(uid: int)
+	signal on_rewarded_ad_failed_to_load(uid: int, err: Dictionary)
+	signal on_rewarded_ad_dismissed_full_screen_content(uid: int)
+	signal on_rewarded_ad_failed_to_show_full_screen_content(uid: int, err: Dictionary)
+	signal on_rewarded_ad_user_earned_reward(uid: int, item: Dictionary)
+	signal on_interstitial_ad_loaded(uid: int)
+	signal on_interstitial_ad_failed_to_load(uid: int, err: Dictionary)
+	signal on_interstitial_ad_dismissed_full_screen_content(uid: int)
+	signal on_interstitial_ad_failed_to_show_full_screen_content(uid: int, err: Dictionary)
+	var kind := ""
+	var next := 0
+	var fail_load := false
+	var earn := true
+	var log: Array = []
+
+	func create() -> int:
+		next += 1
+		return next
+
+	func load(unit: String, request: Dictionary, _keywords: Array, uid: int) -> void:
+		log.append(["load", unit, request.get("google_request_agent", "")])
+		if fail_load:
+			emit_signal.call_deferred("on_%s_ad_failed_to_load" % kind, uid, {"message": "no fill"})
+		else:
+			emit_signal.call_deferred("on_%s_ad_loaded" % kind, uid)
+
+	func show(uid: int) -> void:
+		log.append(["show", uid])
+		if kind == "rewarded" and earn:
+			emit_signal.call_deferred("on_rewarded_ad_user_earned_reward", uid, {})
+		emit_signal.call_deferred("on_%s_ad_dismissed_full_screen_content" % kind, uid)
+
+	func destroy(uid: int) -> void:
+		log.append(["destroy", uid])
 
 var failures: Array[String] = []
 
@@ -119,6 +166,7 @@ func _run() -> void:
 	save.data.purchases.payer = true
 	check(ads.interstitial_block(20) == "payer", "payers see none")
 	host.queue_free()
+	await _admob_provider()
 
 	if failures.is_empty():
 		print("KIT MONEY PASS")
@@ -126,3 +174,33 @@ func _run() -> void:
 		for f in failures:
 			printerr("KIT MONEY FAIL: " + f)
 	quit(0 if failures.is_empty() else 1)
+
+
+func _admob_provider() -> void:
+	check(Admob.create() == null, "no AdMob provider without the plugin singletons")
+	var p = Admob.new()
+	var core := MockCore.new()
+	var rewarded := MockFormat.new()
+	rewarded.kind = "rewarded"
+	var inter := MockFormat.new()
+	inter.kind = "interstitial"
+	p._core = core
+	p._plugins = {"rewarded": rewarded, "interstitial": inter}
+	p.units = Admob.TEST_UNITS.duplicate()
+	check(await p.show("rewarded", "hint", self), "admob rewarded earns the reward")
+	check(rewarded.log[0] == ["load", Admob.TEST_UNITS.rewarded, Admob.REQUEST_AGENT]
+			and rewarded.log.has(["destroy", 1]), "admob loads the test unit and frees the ad")
+	for i in 5:
+		await process_frame
+	check(p._loaded.has("rewarded"), "admob preloads the next rewarded ad")
+	rewarded.earn = false
+	check(not await p.show("rewarded", "hint", self), "closing early earns nothing")
+	check(await p.show("interstitial", "level_end", self), "admob interstitial")
+	inter.fail_load = true
+	for i in 5:
+		await process_frame
+	p._loaded.erase("interstitial")
+	check(not await p.show("interstitial", "level_end", self), "no fill shows nothing")
+	check(not await p.show("banner", "x", self), "unknown format refused")
+	for o in [core, rewarded, inter]:
+		o.free()

@@ -44,13 +44,38 @@ class PresetTest(unittest.TestCase):
         with self.assertRaises(export_android.ExportError):
             export_android.parse_sizes("garbage")
 
-    def test_emulator_consent_setting(self):
+    def test_candidate_settings_test_ids_and_emulator(self):
         with tempfile.TemporaryDirectory() as tmp:
             pg = Path(tmp) / "project.godot"
-            pg.write_text("config_version=5\n")
-            export_android.emulator_consent(pg)
-            self.assertTrue(pg.read_text().endswith(
-                '[tapowl]\n\nconsent/debug_geography="not_eea"\n'))
+            pg.write_text('config_version=5\n\n[tapowl]\n\nx/y=1\n')
+            export_android.project_settings(pg, export_android.candidate_settings(
+                "patch-work", ["x86_64"]))
+            text = pg.read_text()
+            self.assertIn('consent/debug_geography="not_eea"', text)
+            self.assertIn('ads/rewarded_unit="ca-app-pub-3940256099942544/5224354917"', text)
+            self.assertIn('[admob]\n\ngeneral/android/app_id="ca-app-pub-3940256099942544~', text)
+            self.assertEqual(text.count("[tapowl]"), 1)
+            self.assertNotIn("debug_geography", str(export_android.candidate_settings(
+                "patch-work", ["arm64-v8a"])))
+
+    def test_store_ids_from_secrets_only(self):
+        names = export_android.secret_names("patch-work")
+        self.assertEqual(names["app_id"], "ADMOB_APP_ID_PATCH_WORK")
+        real = {names["app_id"]: "ca-app-pub-1234567890123456~1234567890",
+                names["interstitial"]: "ca-app-pub-1234567890123456/1111111111",
+                names["rewarded"]: "ca-app-pub-1234567890123456/2222222222"}
+        ids = export_android.ad_ids("patch-work", store=True, env=real)
+        self.assertEqual(ids["rewarded"], "ca-app-pub-1234567890123456/2222222222")
+        with self.assertRaisesRegex(export_android.ExportError, "needs GitHub Secrets"):
+            export_android.ad_ids("patch-work", store=True, env={})
+        test_env = dict(real, **{names["rewarded"]: export_android.TEST_ADS["rewarded"]})
+        with self.assertRaisesRegex(export_android.ExportError, "store build with AdMob test IDs"):
+            export_android.ad_ids("patch-work", store=True, env=test_env)
+        with self.assertRaisesRegex(export_android.ExportError, "non-store build with real"):
+            export_android.check_ad_ids({"app_id": real[names["app_id"]]}, store=False)
+        with self.assertRaisesRegex(export_android.ExportError, "malformed"):
+            export_android.check_ad_ids({"rewarded": "ca-app-pub-1234567890123456~1"}, store=True)
+        self.assertEqual(export_android.ad_ids("x"), export_android.TEST_ADS)
 
     def test_plugin_candidates_use_gradle_apk(self):
         self.assertFalse(export_android.uses_plugins(DATA))

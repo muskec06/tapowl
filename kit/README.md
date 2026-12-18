@@ -54,7 +54,9 @@ inside a scaffolded game (tools/test_kit.py).
     and `await on_level_end(level)`; rules from `res://monetization.json` (written from
     game.json by kit_sync): interstitial from level ≥ 5 / first_level, every `every_levels`,
     never for payers, not in the first 180 s of the first session; consent before any ad.
-    `demo_mode()` (fake provider outside the editor: web demo, Android before Phase 7):
+    Provider: AdMob (`money/admob_provider.gd`, plugin singletons, unit IDs from project
+    settings `tapowl/ads/*_unit`, Google test IDs by default) on store candidates, else
+    `FakeAds`. `demo_mode()` (fake provider outside the editor: web demo, other games):
     rewarded placements are free without a popup and no interstitial runs (D-051).
   - `Iap`: `products`, `await buy(id)`, `await restore()`, `owns(id)`, `is_payer()`,
     signal `purchased(id)`. `Analytics`: `event()`, `level_start()`, `level_end()`.

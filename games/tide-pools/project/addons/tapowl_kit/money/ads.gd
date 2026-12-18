@@ -7,11 +7,13 @@
 extends Node
 
 const Fakes := preload("res://addons/tapowl_kit/money/fake_providers.gd")
+const Admob := preload("res://addons/tapowl_kit/money/admob_provider.gd")
 const CONFIG := "res://monetization.json"
 const QUIET_SECONDS := 180.0
 const MIN_FIRST_LEVEL := 5
 
-var provider: Object = Fakes.FakeAds.new()
+## AdMob when the plugin's Android singletons exist (store candidates, D-054), else fake.
+var provider: Object = null
 var config := {}
 # Seconds since the session started; tests and the replay bridge replace it.
 var clock: Callable = func() -> float: return Time.get_ticks_msec() / 1000.0
@@ -20,6 +22,9 @@ var _last_interstitial_level := 0
 
 
 func _ready() -> void:
+	provider = Admob.create()
+	if provider == null:
+		provider = Fakes.FakeAds.new()
 	config = _load_config()
 	var save := get_node_or_null("/root/Save")
 	if save != null:

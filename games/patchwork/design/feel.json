@@ -2,55 +2,55 @@
   "schema": 1,
   "date": "2026-12-18",
   "reviewer": "independent agent: checklist, screenshots and events.md only",
-  "project_sha256": "74587400a64da5488f0fc137fc2d5a30e96e0989b1864e00b920d69c0f9cdf4b",
+  "project_sha256": "741a30e7b7dedc29cab3f14dbec9246e1f6a1144169abd752feb0d1ad7644f8a",
   "items": {
     "press_feedback": {
       "ok": true,
-      "note": "All 10 UI buttons use TapButton (tap sound, light haptic, scale tween), and board/piece taps call Audio.play(\"tap\") with Feel.haptic."
+      "note": "All 10 UI buttons use TapButton (tap sound, light haptic, scale tween), and board/piece taps play tap with haptics."
     },
     "move_motion": {
       "ok": true,
-      "note": "Moves call Feel.pop on the changed cells, Feel.squash on the selected piece or board, and Feel.bounce on placed cells."
+      "note": "Placing a piece calls Feel.squash on the piece and board, and Feel.bounce on the changed cells (level.gd:410-456)."
     },
     "completion_burst": {
       "ok": true,
-      "note": "level.gd:395-401 plays \"pop\", pops each completed cell and fires Feel.particles(\"burst\") at the board center."
+      "note": "Finishing a part pops the cells and fires Feel.particles(\"burst\") with a pop sound (level.gd:395-401)."
     },
     "win_celebration": {
       "ok": true,
-      "note": "A win fires confetti particles, a heavy haptic and the \"success\" sound; the result screen shows 'Square sewn!', three popping stars, the move count and Next/Menu buttons."
+      "note": "A win fires confetti, a success sound and a heavy haptic, then a clear 'Square sewn!' result screen with popping stars and Next/Menu."
     },
     "fail_feedback": {
       "ok": true,
-      "note": "Wrong actions call Feel.shake on the tray or cell with a tap sound and a medium haptic, and a failed level gets screen_shake plus the \"fail\" sound."
+      "note": "Wrong taps shake the tray or cell with a sound and a medium haptic, and a level fail plays the fail sound with a screen shake."
     },
     "sound_events": {
       "ok": true,
-      "note": "Tap uses \"tap\", a move or completed square uses \"tap\"/\"pop\", a win uses \"success\" and a failure uses \"fail\"."
+      "note": "Tap, move (tap/pop), win (success) and fail (fail) each call Audio.play."
     },
     "haptics": {
       "ok": true,
-      "note": "Light, medium and heavy Feel.haptic calls accompany taps, errors and the win/fail outcomes."
+      "note": "Light, medium and heavy Feel.haptic calls cover taps, errors, win and fail."
     },
     "reduce_motion": {
       "ok": true,
-      "note": "Every shake, bounce, pop, squash, breathe and drift goes through a kit Feel call; no raw tweens appear in the game scenes."
+      "note": "Shakes, bounces, pops and the screen shake all go through kit Feel calls; the only raw tween is the small button press scale in kit TapButton."
     },
     "glanceable": {
       "ok": true,
-      "note": "The 2x3 quilt board with dashed empty slots, the filled patches and the piece tray are clear and uncluttered at 390x844."
+      "note": "The 2x3 quilt board, filled patches, the pointer arrow and the remaining tray pieces are easy to read on the 390x844 shots."
     },
     "shape_coding": {
       "ok": true,
-      "note": "Pieces differ in footprint (1x2 vs 2x2) and in pattern (dotted red vs striped teal), not only in color."
+      "note": "The pieces differ in footprint (1x2 vs 2x2) and pattern (dots vs diagonal stitches) as well as color."
     },
     "palette": {
       "ok": true,
-      "note": "Menu, level and result share the cream linen background, rust-red buttons and dark brown text."
+      "note": "Menu, level and result share the cream linen background, rust buttons and dark-brown text."
     },
     "clear_next": {
       "ok": true,
-      "note": "The menu has a prominent Play button, the level has an arrow pointer with 'Tap what the arrow points at.', and the result has Next."
+      "note": "The menu has Play, the level shows an instruction line plus an arrow pointing at the next target, and the result has a prominent Next button."
     },
     "idle_life": {
       "ok": true,

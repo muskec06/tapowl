@@ -13,7 +13,9 @@ they hold only release builds, so slim exports are always release exports signed
 the debug key. --stock: the stock templates (debug unless --release).
 Store candidates (game.json release.android_plugins, D-054) get the pinned ad and billing
 plugins (tools/plugins.py install into the copy); they always use the gradle build,
-for APKs too.
+for APKs too, and Google's public AdMob test IDs.
+--store: AdMob IDs from the GitHub Secrets ADMOB_APP_ID_<GAME>, ADMOB_INTERSTITIAL_<GAME>,
+ADMOB_REWARDED_<GAME> (environment); fails on test IDs, and other builds fail on real ones.
 --aab: Android App Bundle through Godot's gradle build (android_source.zip installed into
 the temporary copy; Gradle and its libraries download from the network), then the pinned
 bundletool builds the device APK set from it and reports download sizes per ABI.
@@ -127,13 +129,79 @@ def uses_plugins(data):
 
 # UMP debug geography for emulator builds (the CI smoke runs "outside the EEA").
 DEBUG_GEOGRAPHY = "not_eea"
+# Google's public AdMob test IDs (Android); every build but a store build uses them.
+TEST_PUBLISHER = "ca-app-pub-3940256099942544"
+TEST_ADS = {"app_id": "ca-app-pub-3940256099942544~3347511713",
+            "interstitial": "ca-app-pub-3940256099942544/1033173712",
+            "rewarded": "ca-app-pub-3940256099942544/5224354917"}
+SECRET_NAMES = {"app_id": "ADMOB_APP_ID_{}", "interstitial": "ADMOB_INTERSTITIAL_{}",
+                "rewarded": "ADMOB_REWARDED_{}"}
 
 
-def emulator_consent(project_godot):
-    """Set the kit's UMP debug geography in a project copy (emulator builds only)."""
-    text = Path(project_godot).read_text(encoding="utf-8").rstrip("\n")
-    Path(project_godot).write_text(
-        f'{text}\n\n[tapowl]\n\nconsent/debug_geography="{DEBUG_GEOGRAPHY}"\n', encoding="utf-8")
+def secret_names(game_id):
+    """GitHub Secret (environment variable) names of a game's AdMob IDs (RELEASE.md)."""
+    key = re.sub(r"[^A-Z0-9]", "_", game_id.upper())
+    return {kind: name.format(key) for kind, name in SECRET_NAMES.items()}
+
+
+def check_ad_ids(ids, store):
+    """Store builds must ship real IDs, every other build Google's test IDs."""
+    is_test = {kind: value.startswith(TEST_PUBLISHER) for kind, value in ids.items()}
+    if store and any(is_test.values()):
+        raise ExportError("store build with AdMob test IDs: "
+                          + ", ".join(k for k, t in is_test.items() if t))
+    if not store and not all(is_test.values()):
+        raise ExportError("non-store build with real AdMob IDs: "
+                          + ", ".join(k for k, t in is_test.items() if not t))
+    pattern = re.compile(r"^ca-app-pub-\d{16}[~/]\d{10}$")
+    bad = [k for k, v in ids.items() if not pattern.match(v)
+           or (k == "app_id") != ("~" in v)]
+    if bad:
+        raise ExportError(f"malformed AdMob ID: {', '.join(bad)}")
+    return ids
+
+
+def ad_ids(game_id, store=False, env=None):
+    """AdMob IDs for a build: secrets from the environment for a store build, else test
+    IDs. Values are never printed (D-006)."""
+    if not store:
+        return check_ad_ids(dict(TEST_ADS), store)
+    env = os.environ if env is None else env
+    names = secret_names(game_id)
+    missing_names = [n for n in names.values() if not env.get(n)]
+    if missing_names:
+        raise ExportError(f"store build needs GitHub Secrets: {', '.join(missing_names)}")
+    return check_ad_ids({kind: env[n].strip() for kind, n in names.items()}, store)
+
+
+def project_settings(project_godot, values):
+    """Add {"section/key": value} settings to a project.godot copy (strings quoted)."""
+    path = Path(project_godot)
+    lines = path.read_text(encoding="utf-8").rstrip("\n").split("\n")
+    by_section = {}
+    for full, value in values.items():
+        section, key = full.split("/", 1)
+        by_section.setdefault(section, []).append(f"{key}={json.dumps(value)}")
+    for section, entries in by_section.items():
+        header = f"[{section}]"
+        if header in lines:
+            at = lines.index(header) + 1
+            lines[at:at] = ([""] if at < len(lines) and lines[at] != "" else []) + entries
+        else:
+            lines += ["", header, ""] + entries
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def candidate_settings(game_id, abis, store=False):
+    """Project settings a store candidate's export copy gets: AdMob IDs (test or store)
+    and, for emulator builds, the UMP debug geography."""
+    ids = ad_ids(game_id, store)
+    values = {"admob/general/android/app_id": ids["app_id"],
+              "tapowl/ads/interstitial_unit": ids["interstitial"],
+              "tapowl/ads/rewarded_unit": ids["rewarded"]}
+    if list(abis) == ["x86_64"]:
+        values["tapowl/consent/debug_geography"] = DEBUG_GEOGRAPHY
+    return values
 
 
 def preset_text(data, abis=DEFAULT_ABIS, aab=False, keystore=None, gradle=False):
@@ -247,7 +315,7 @@ def bundle_sizes(aab):
 
 
 def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=None,
-           aab=False, stock=False):
+           aab=False, stock=False, store=False):
     """Export games/<id> to out/<id>.apk (or .aab); return a size report dict."""
     try:
         template_env, kind = godot.template_env(stock)
@@ -261,6 +329,8 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
     game_dir = Path(root) / "games" / game_id
     data = manifest.load(game_dir / "game.json")
     gradle = aab or uses_plugins(data)
+    if store and not uses_plugins(data):
+        raise ExportError(f"{game_id} is not a store candidate (stage.py candidate)")
     problems = [] if aab or not gradle else missing(release, True, slim=kind == "slim")
     if problems:
         raise ExportError("; ".join(problems))
@@ -281,8 +351,7 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
                 installed = plugins.install(project, log=lambda _: None)
             except (plugins.PluginError, OSError) as exc:
                 raise ExportError(f"plugins: {exc}") from None
-            if list(abis) == ["x86_64"]:
-                emulator_consent(project / "project.godot")
+            project_settings(project / "project.godot", candidate_settings(game_id, abis, store))
         editor_settings(Path(tmp) / "config")
         env = {"XDG_CONFIG_HOME": str(Path(tmp) / "config"), **template_env}
         mode = "--export-release" if release else "--export-debug"
@@ -333,6 +402,8 @@ def main(argv=None):
     parser.add_argument("--release", action="store_true")
     parser.add_argument("--aab", action="store_true", help="App Bundle via the gradle build")
     parser.add_argument("--stock", action="store_true", help="stock templates, not the slim ones")
+    parser.add_argument("--store", action="store_true",
+                        help="store build: AdMob IDs from GitHub Secrets (never test IDs)")
     args = parser.parse_args(argv)
     if bool(args.id) == args.all:
         parser.error("give a game id or --all")
@@ -342,7 +413,7 @@ def main(argv=None):
         for game_id in ids:
             log = ROOT / "games" / game_id / "build" / "logs" / "android.log"
             report = export(game_id, args.out, abis=args.abi, release=args.release, log=log,
-                            aab=args.aab, stock=args.stock)
+                            aab=args.aab, stock=args.stock, store=args.store)
             reports.append(report)
             extra = "".join(f", {abi} download {n / 1048576:.1f} MB"
                             for abi, n in report.get("download", {}).items())

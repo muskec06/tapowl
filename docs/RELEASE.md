@@ -26,9 +26,22 @@ with all 14 gates passing. Nothing here publishes on its own.
 - `PLAY_SERVICE_ACCOUNT_JSON` (only if the user wants API uploads in 08)
 The repo holds only Google's public test ad unit IDs.
 
+### How the AdMob IDs reach a build (phase-7/04)
+- `<GAME>` is the game id in upper case with `-` as `_` (patchwork → `PATCHWORK`).
+- `python3 tools/export_android.py <id> --aab --store` reads the three secrets from the
+  environment (the release workflow of step 06 maps GitHub Secrets to env), checks their
+  format and writes them only into the temporary export copy: AdMob app ID as
+  `admob/general/android/app_id`, units as `tapowl/ads/{interstitial,rewarded}_unit`.
+- Without `--store` (debug, CI, emulator) the build always gets Google's test IDs; a
+  store build with a test ID, or any other build with a real ID, fails. Values are never
+  printed; errors name only the missing or wrong kind.
+- In the game, kit Ads uses the AdMob provider (money/admob_provider.gd) when the plugin
+  is present (store candidates) and the fake one everywhere else.
+
 ## Rules that stay true
-- Web demos and Android builds without a real provider run the fake providers: rewarded
-  placements are free and no ad shows (D-051).
+- Web demos and Android builds without the plugins run the fake providers: rewarded
+  placements are free and no ad shows (D-051). Store candidates show AdMob ads (test
+  ads until the store build), always behind the "watch a video?" question.
 - Release builds: rewarded video is always opt-in; interstitials only between levels,
   from game.json `first_level`, never in the first minutes, never for payers; consent
   before any ad request (PROJECT.md §8).
