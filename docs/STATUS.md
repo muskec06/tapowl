@@ -3,9 +3,9 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-6/04-stage-runbook
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-18-phase-5-final.md
+**Next step:** phase-6/05-scout-dry-run
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-18-phase-6-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
 ## Phases
@@ -33,7 +33,7 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [01-idea-check](steps/phase-6/01-idea-check.md) | done | c774465 |
 | [02-idea-review](steps/phase-6/02-idea-review.md) | done | 6d5f034 |
 | [03-idea-to-game](steps/phase-6/03-idea-to-game.md) | done | 8b3fd1d |
-| [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | pending | |
+| [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | done | f6bfbcb |
 | [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | pending | |
 | [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | pending | |
 | [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | pending | |
@@ -41,6 +41,13 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 04-stage-runbook — done (f6bfbcb)
+- Has: docs/GAME_STEPS.md (brief..demo sections, pitfalls); tools/stage.py checklist(stage),
+  todo(id, root, run_gates, out) and `stage.py <id> todo [--no-gates]`; advance prompt and
+  CLAUDE.md reading order name the runbook; interim report docs/reports/2026-12-18-phase-6-interim.md
+- Next step uses: docs/SCHEDULED.md scout prompt, docs/idea-rubric.md, ideas.py review/check
+- Run: `python3 tools/stage.py <id> todo`
 
 ### 03-idea-to-game — done (8b3fd1d)
 - Has: tools/ideas.py start(path, root, force, today), resolve("idea:<file>"), title_of;
@@ -56,14 +63,6 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 - Next step uses: ideas.check(paths), ideas.fields/template_of/slug_of, newgame.py, registry.build
 - Run: `python3 tools/ideas.py review ideas/<file> record '<json>'`
 - Decision: D-050 idea review gates the queue
-
-### 01-idea-check — done (c774465)
-- Has: tools/ideas.py (problems(name, text), check(paths), fields, template_of, idea_files,
-  GAME_TEMPLATES); registry.list_ideas(root, skipped) leaves failing ideas out, `next`
-  prints "skip idea <file>: ..." to stderr; CI tools job runs `ideas.py check`
-- Next step uses: ideas.check/fields; review.py brief_hash/record pattern for the idea review
-- Run: `python3 tools/ideas.py check`
-- Decision: an idea's Template must be a built template (sort, block, merge); README updated
 
 ## Tried and dropped
 
