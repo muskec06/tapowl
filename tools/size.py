@@ -25,8 +25,9 @@ import manifest
 
 ROOT = Path(__file__).resolve().parent.parent
 MB = 1024 * 1024
-# Download budgets (bytes) from the phase-3/04 baseline and the slim template target.
-BUDGETS = {"web_download": 8 * MB, "android_download": 20 * MB}
+# Download budgets (bytes) from the phase-3/04 baseline and the slim template target;
+# android_download raised to 25 MB for store builds with ad and billing plugins (D-055).
+BUDGETS = {"web_download": 8 * MB, "android_download": 25 * MB}
 WEB_FILES = ("index.wasm", "index.pck", "index.js", "index.html")
 
 

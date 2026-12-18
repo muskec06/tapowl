@@ -64,5 +64,12 @@
   },
   "release": {
     "android_plugins": true
+  },
+  "size": {
+    "measured": "2026-12-18",
+    "audio": 18895,
+    "apk": 68714029,
+    "aab": 33611204,
+    "android_download": 22795232
   }
 }

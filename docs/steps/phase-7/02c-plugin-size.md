@@ -18,3 +18,7 @@ budget (tools/size.py, D-038); games without plugins download 11.9–13.1 MB.
 within budget (or the user approved a new one); pushed.
 
 **Out of scope:** real ad or billing providers (03–05), signing (06).
+
+**Outcome (2026-12-18):** the user found the sizes reasonable and approved a wider
+budget: `android_download` is 25 MB (D-055); R8 shrinking was not needed. Patchwork's
+size is recorded in game.json (22.8 MB max ABI download).
