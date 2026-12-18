@@ -64,3 +64,4 @@ get only the named files, never the repository.
 - CI checks a changed game with the gates it already passed (verify.py --passed, D-049).
 - One-move level 1 makes the "level mid" store shot show a won level (cosmetic).
 - Keep build/ out of git; never commit an export.
+- A kit bump changes project/ and voids every polished game's feel review: run feel.py shots + a fresh review + record for each before pushing (CI games job fails otherwise).
