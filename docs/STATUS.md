@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-7/01-release-plan
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-7/02-android-plugins
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-6-final.md
 **Completed phases:** 0, 1, 2, 3, 4, 5, 6 (tables in docs/history/phase-0.md … phase-6.md; 4/06 open)
 
@@ -30,7 +30,7 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-release-plan](steps/phase-7/01-release-plan.md) | pending | |
+| [01-release-plan](steps/phase-7/01-release-plan.md) | done | 0ea4349 |
 | [02-android-plugins](steps/phase-7/02-android-plugins.md) | pending | |
 | [03-consent](steps/phase-7/03-consent.md) | pending | |
 | [04-ads-provider](steps/phase-7/04-ads-provider.md) | pending | |
@@ -41,6 +41,15 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 01-release-plan — done (0ea4349)
+- Has: docs/RELEASE.md (candidate, who does what, GitHub Secrets names, rules);
+  tools/stage.py release(id, root, confirmed, today) and `release --confirmed-by-user`
+  (demo only, all gates must pass); patchwork STATUS "Needs the user" for accounts
+- Next step uses: tools/export_android.py (gradle AAB build), tools/size.py, kit money
+- Run: `python3 tools/stage.py patchwork todo --no-gates`
+- Decision: D-052 first candidate patchwork (user); release only through the confirmed command
+- Open/issue: Play Console / AdMob accounts not confirmed yet (04-08 wait; 02, 03 can run)
 
 ### fix-demo-ads — done (eb9126a)
 - Has: kit 0.9.8 Ads.demo_mode() (fake provider outside the editor): offer_rewarded gives
@@ -56,14 +65,6 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Next step uses: PROJECT.md §4 (release stage) and §8; D-008, D-010, D-026; tools/stage.py
 - Run: `python3 tools/progress.py`
 - Open/issue: 01 asks the user for the release candidate and existing accounts
-
-### 08-automation-health — done (81bb17a)
-- Has: tools/health.py (classify(commit), git_commits, stage_changes, gh_runs,
-  report(commits, runs, advanced, queue, next, now) -> (lines, ok)); exit 1 on red main or
-  no game step for 3 days while work waits; tests in tools/test_health.py
-- Scheduled prompts (SCHEDULED.md and both tasks) run health.py first and end commits with
-  `Scheduled-Task: advance|scout`; nightly Android fired 2026-12-18 and builds verified+ only
-- Run: `python3 tools/health.py [--offline]`
 
 ## Tried and dropped
 
