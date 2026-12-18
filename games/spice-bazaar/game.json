@@ -1,0 +1,53 @@
+{
+  "schema": 1,
+  "id": "spice-bazaar",
+  "title": "Spice Bazaar",
+  "template": "sort",
+  "theme": "a lantern-lit caravan bazaar; each shelf is a merchant's stall, jars are spices with their own color and shape",
+  "stage": "greybox",
+  "state": "active",
+  "created": "2026-12-18",
+  "updated": "2026-12-18",
+  "version": "0.1.0",
+  "kit_version": "0.9.7",
+  "locales": [
+    "en",
+    "tr"
+  ],
+  "viewport": {
+    "width": 720,
+    "height": 1280,
+    "orientation": "portrait"
+  },
+  "playtest": {
+    "episodes": 10,
+    "max_steps": 200,
+    "seed": 1,
+    "levels": 30,
+    "difficulty": {
+      "random_max_win": 1.0,
+      "greedy_min_win": 1.0
+    }
+  },
+  "monetization": {
+    "rewarded": [
+      "hint",
+      "undo"
+    ],
+    "interstitial": {
+      "first_level": 5,
+      "every_levels": 3
+    },
+    "products": [
+      {
+        "id": "remove_ads",
+        "type": "non_consumable",
+        "price_usd": 2.99
+      }
+    ]
+  },
+  "gates": {
+    "brief": "pass",
+    "size": "pass"
+  }
+}

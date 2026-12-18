@@ -2,7 +2,8 @@
 
 One game step = one stage, then `python3 tools/stage.py <id> advance` (runs the stage's
 gates, moves the game on, updates REGISTRY). `python3 tools/stage.py <id> todo` prints
-the current stage's section and the gates that still fail. Set TAPOWL_CACHE for Godot.
+the current stage's section and the gates that still fail. Godot: `tools/setup_godot.sh --web --slim` (cache in
+$TAPOWL_CACHE, default ~/.cache/tapowl); every tool finds it there.
 A product decision (theme pick, license, paid asset, store) is never guessed: write
 "Needs the user: ..." in the game's STATUS.md and stop. Reviewers are fresh agents that
 get only the named files, never the repository.
@@ -10,9 +11,13 @@ get only the named files, never the repository.
 ## brief
 - New game from the queue: `python3 tools/ideas.py start idea:<file>` (design/idea.md
   holds the idea); by hand: `python3 tools/newgame.py <id> --title T --template X --theme "..."`.
+- Run `python3 tools/levels.py <id> --dump 30` first and write the level plan from what
+  the generator makes; name the template's knobs (e.g. sort: kinds, empty containers,
+  capacity) and promise no rule the generator does not produce.
 - Write design/brief.md (at most 60 lines) with sections Pitch, Core loop, Theme, Level
-  plan, Feel, Monetization, Risks; the level plan uses only the template's flags.
-- Reviewer gets docs/rubric.md and design/brief.md → `python3 tools/review.py <id> record '<json>'`.
+  plan, Feel, Monetization, Risks; stars and monetization as in rules.gd and game.json.
+- Reviewer gets docs/rubric.md and design/brief.md → `python3 tools/review.py <id> record '<json>'`;
+  fix a factual error the reviewer finds and review again (an edit voids the review).
 - Gates: brief, size.
 
 ## greybox
