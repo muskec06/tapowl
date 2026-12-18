@@ -5,6 +5,9 @@
                                one line per problem, exit 1 when any file fails
   review <file> record '<json>' store an independent reviewer's answer
                                (docs/idea-rubric.md) as the idea's "- Review:" line
+  start <file|idea:file> [--force]
+                               create games/<slug>/ from a passing idea (newgame.py),
+                               keep the idea as design/idea.md, delete the idea file
 
 The review line is bound to the idea text by a hash, so an edited idea needs a new review.
 """
@@ -177,8 +180,65 @@ def check(paths):
     return failed
 
 
+def resolve(arg, root=ROOT):
+    """An idea path from a path, a file name in ideas/ or `idea:<file>` (registry.py next)."""
+    if arg.startswith("idea:"):
+        arg = arg[len("idea:"):]
+    path = Path(arg)
+    if not path.is_file():
+        path = Path(root) / "ideas" / Path(arg).name
+    if not path.is_file():
+        raise IdeaError(f"idea not found: {arg}")
+    return path
+
+
+def title_of(text):
+    return text.splitlines()[0].lstrip("#").strip()
+
+
+def start(path, root=ROOT, force=False, today=None):
+    """Create the game for a passing idea; return its folder. Raise IdeaError."""
+    import newgame  # newgame imports registry, which imports this module
+    import registry
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    failed = check(idea_files(root) if path.parent == Path(root) / "ideas" else [path])
+    if path.name in failed:
+        raise IdeaError(f"{path.name}: {'; '.join(failed[path.name])}")
+    template = template_of(text)
+    games = registry.load_games(Path(root))
+    blocked = registry.blocked_template(games)
+    if template == blocked and not force:
+        raise IdeaError(f"the last {registry.MAX_SAME_TEMPLATE} games use {template} "
+                        "(D-016); take another idea or pass --force")
+    game_id = slug_of(path.name)
+    if (Path(root) / "games" / game_id).exists():
+        raise IdeaError(f"games/{game_id} already exists; rename the idea file")
+    values = fields(text)
+    try:
+        game_dir = newgame.create(game_id, title_of(text), template, values["Theme"],
+                                  root=root, today=today)
+    except (newgame.ScaffoldError, manifest.ManifestError) as exc:
+        raise IdeaError(str(exc)) from exc
+    (game_dir / "design" / "idea.md").write_text(text, encoding="utf-8")
+    gitkeep = game_dir / "design" / ".gitkeep"
+    if gitkeep.exists():
+        gitkeep.unlink()
+    path.unlink()
+    return game_dir
+
+
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if args and args[0] == "start" and len(args) in (2, 3) and args[2:] in ([], ["--force"]):
+        try:
+            game_dir = start(resolve(args[1]), force=len(args) == 3)
+        except (IdeaError, OSError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print(f"created games/{game_dir.name} (template {manifest.load(game_dir / 'game.json')['template']}); "
+              "idea moved to design/idea.md; registry updated")
+        return 0
     if len(args) == 4 and args[0] == "review" and args[2] == "record":
         try:
             line = record(Path(args[1]), args[3])

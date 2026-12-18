@@ -81,13 +81,18 @@ def pick_next(games, ideas):
     open_games = [g for g in games if g["state"] == "active" and _stage_rank(g) < demo]
     if open_games:
         return _first(open_games)["id"]
-    recent = [g["template"] for g in sorted(games, key=lambda g: (g["created"], g["id"]))]
-    recent = recent[-MAX_SAME_TEMPLATE:]
-    blocked = recent[0] if len(recent) == MAX_SAME_TEMPLATE and len(set(recent)) == 1 else None
+    blocked = blocked_template(games)
     for name, template in ideas:
         if template in manifest.TEMPLATES and template != blocked:
             return f"idea:{name}"
     return "none"
+
+
+def blocked_template(games):
+    """The template the next new game may not use (D-016), or None."""
+    recent = [g["template"] for g in sorted(games, key=lambda g: (g["created"], g["id"]))]
+    recent = recent[-MAX_SAME_TEMPLATE:]
+    return recent[0] if len(recent) == MAX_SAME_TEMPLATE and len(set(recent)) == 1 else None
 
 
 def _first(games):

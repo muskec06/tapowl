@@ -9,8 +9,10 @@ is complete on its own.
 > In muskec06/tapowl read CLAUDE.md, then do one game step: run
 > `python3 tools/registry.py next` to get the game id, read only that game's
 > game.json and STATUS.md, do the next step for its stage, run its gates, update its
-> STATUS.md, regenerate games/REGISTRY.md, commit and push to main. If no game is in
-> progress, start one from the oldest file in ideas/. Do one step only.
+> STATUS.md, regenerate games/REGISTRY.md, commit and push to main. When it prints
+> `idea:<file>`, run `python3 tools/ideas.py start idea:<file>` (creates the game,
+> keeps the idea as design/idea.md, deletes the idea file) and do the game's brief
+> step. Do one step only.
 
 Selection order (implemented by `tools/registry.py next`):
 1. a game marked "partial"

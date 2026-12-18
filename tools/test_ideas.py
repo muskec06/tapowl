@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 import ideas
+import manifest
+
+VALID = Path(__file__).resolve().parent / "fixtures" / "manifests" / "valid-game" / "game.json"
 
 GOOD = """# Lantern Ferry
 - Mechanic: sort lanterns by color onto ferries
@@ -135,6 +138,55 @@ class CheckTest(unittest.TestCase):
 
     def test_real_queue_passes(self):
         self.assertEqual(ideas.check(ideas.idea_files()), {})
+
+
+class StartTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "ideas").mkdir()
+        (self.root / "games").mkdir()
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, name, text=GOOD):
+        path = self.root / "ideas" / name
+        path.write_text(text)
+        return path
+
+    def test_start_creates_game_and_removes_idea(self):
+        path = self.write("0001-lantern-ferry.md")
+        self.assertEqual(ideas.resolve("idea:0001-lantern-ferry.md", self.root), path)
+        game_dir = ideas.start(path, self.root, today="2026-12-18")
+        data = manifest.load(game_dir / "game.json")
+        self.assertEqual((data["id"], data["title"], data["template"], data["theme"], data["stage"]),
+                         ("lantern-ferry", "Lantern Ferry", "sort", "a river town at dusk", "brief"))
+        self.assertEqual((game_dir / "design" / "idea.md").read_text(), GOOD)
+        self.assertFalse(path.exists())
+        self.assertIn("lantern-ferry", (self.root / "games" / "REGISTRY.md").read_text())
+        clash = self.write("0002-lantern-ferry.md")
+        with self.assertRaisesRegex(ideas.IdeaError, "already exists"):
+            ideas.start(clash, self.root)
+        self.assertTrue(clash.exists())
+
+    def test_refuses_unreviewed_idea(self):
+        path = self.write("0001-lantern-ferry.md", RAW)
+        with self.assertRaisesRegex(ideas.IdeaError, "not reviewed"):
+            ideas.start(path, self.root)
+        self.assertFalse((self.root / "games" / "lantern-ferry").exists())
+
+    def test_template_limit(self):
+        for gid, day in (("one-a", "2026-12-01"), ("one-b", "2026-12-02")):
+            folder = self.root / "games" / gid
+            folder.mkdir()
+            data = json.loads(VALID.read_text())
+            data.update(id=gid, created=day, updated=day, template="sort")
+            (folder / "game.json").write_text(json.dumps(data))
+        path = self.write("0001-lantern-ferry.md")
+        with self.assertRaisesRegex(ideas.IdeaError, "D-016"):
+            ideas.start(path, self.root)
+        self.assertEqual(ideas.start(path, self.root, force=True).name, "lantern-ferry")
 
 
 if __name__ == "__main__":

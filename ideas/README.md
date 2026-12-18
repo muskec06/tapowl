@@ -1,7 +1,9 @@
 # Idea queue
 
-One short file per idea: `NNNN-<slug>.md`, at most 15 lines. The advance task takes the
-oldest file, turns it into a game folder and deletes the idea file in the same commit.
+One short file per idea: `NNNN-<slug>.md`, at most 15 lines; the slug becomes the game id.
+The advance task takes the oldest passing idea (`registry.py next`) and runs
+`python3 tools/ideas.py start idea:<file>`: it creates games/<slug>/, keeps the idea as
+design/idea.md and deletes the idea file, all in the same commit.
 
 ```
 # <working title>
