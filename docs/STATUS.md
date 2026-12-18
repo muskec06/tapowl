@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-6/01-idea-check
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-6/02-idea-review
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-5-final.md
 **Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
@@ -30,7 +30,7 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-idea-check](steps/phase-6/01-idea-check.md) | pending | |
+| [01-idea-check](steps/phase-6/01-idea-check.md) | done | c774465 |
 | [02-idea-review](steps/phase-6/02-idea-review.md) | pending | |
 | [03-idea-to-game](steps/phase-6/03-idea-to-game.md) | pending | |
 | [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | pending | |
@@ -41,6 +41,14 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 01-idea-check — done (c774465)
+- Has: tools/ideas.py (problems(name, text), check(paths), fields, template_of, idea_files,
+  GAME_TEMPLATES); registry.list_ideas(root, skipped) leaves failing ideas out, `next`
+  prints "skip idea <file>: ..." to stderr; CI tools job runs `ideas.py check`
+- Next step uses: ideas.check/fields; review.py brief_hash/record pattern for the idea review
+- Run: `python3 tools/ideas.py check`
+- Decision: an idea's Template must be a built template (sort, block, merge); README updated
 
 ### 10-phase-6-plan — done (eaf117e)
 - Has: docs/steps/phase-6/01..09 (idea check, idea review, idea to game, stage runbook,
@@ -55,12 +63,6 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
   emulator level 1 won); no code change in this step
 - Next step uses: docs/steps/phase-5/10-phase-6-plan.md; PROJECT.md phase 6 section
 - Run: `python3 tools/web_play.py seed-garden --url https://muskec06.github.io/tapowl/seed-garden/`
-
-### 09e-merge-verified — done (1624a3a)
-- Has: games/seed-garden store/listing.json EN/TR, 4 store screenshots (0.33 MB); 14/14 gates; stage demo
-- Next step uses: Pages workflow (as patchwork 08f), android CI build + emulator smoke
-- Run: `python3 tools/store.py seed-garden check`
-- Open/issue: store shot 03 (level mid) shows level 1 already won, since it needs one merge
 
 ## Tried and dropped
 

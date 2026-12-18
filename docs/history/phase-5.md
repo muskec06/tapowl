@@ -150,3 +150,9 @@ user (external/paid services) and runs when the user decides.
   OGG sounds, design/feel.json 13/13; stage verified
 - Next step uses: tools/store.py seed-garden init|shots|check; stage.py advance
 - Run: `python3 tools/verify.py seed-garden --stage`
+
+### 09e-merge-verified — done (1624a3a)
+- Has: games/seed-garden store/listing.json EN/TR, 4 store screenshots (0.33 MB); 14/14 gates; stage demo
+- Next step uses: Pages workflow (as patchwork 08f), android CI build + emulator smoke
+- Run: `python3 tools/store.py seed-garden check`
+- Open/issue: store shot 03 (level mid) shows level 1 already won, since it needs one merge
