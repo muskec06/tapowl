@@ -286,6 +286,7 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
             errors = [e for e in godot.error_lines(text) if not any(k in e for k in BENIGN)]
             if code != 0 or errors:
                 if log:
+                    Path(log).parent.mkdir(parents=True, exist_ok=True)
                     Path(log).write_text("\n".join(texts))
                 tail = "\n".join(text.splitlines()[-25:])
                 raise ExportError(f"godot {' '.join(args[:2])} failed (code {code}): "
