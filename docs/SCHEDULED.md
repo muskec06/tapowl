@@ -23,13 +23,17 @@ Selection order (implemented by `tools/registry.py next`):
 ## scout (weekly)
 
 > In muskec06/tapowl read CLAUDE.md and ideas/README.md, then add 3 to 5 new idea
-> files to ideas/ based on public market data (store charts, public reports). Each
-> idea names the core mechanic, an original theme, which built template it uses (sort,
-> block or merge) and one risk. A fresh reviewer agent given only docs/idea-rubric.md
-> and the idea scores each one; record it with `python3 tools/ideas.py review <file>
-> record '<json>'` and commit only ideas that pass `python3 tools/ideas.py check`. Do not copy
-> names, art or level designs of existing games and do not write notes about specific
-> competitor games. Commit and push to main.
+> files to ideas/ based on public market data (store charts, public reports: which
+> puzzle subgenres and moods grow). Use only the built templates (sort, block, merge),
+> spread over at least two of them. Number files from the next number above the highest
+> in ideas/; the slug becomes the game id, so it must not match a folder in games/.
+> Each idea names the core mechanic, an original theme, its template and one risk.
+> For each idea start a fresh reviewer agent that reads only docs/idea-rubric.md and
+> that idea file and answers JSON; record it with `python3 tools/ideas.py review
+> <file> record '<json>'`; delete an idea that fails. `python3 tools/ideas.py check`
+> must pass. Do not copy names, art or level designs of existing games, do not name or
+> describe specific competitor games, and do not commit sources or market numbers.
+> Commit and push to main.
 
 ## Limits
 
