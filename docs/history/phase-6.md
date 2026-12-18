@@ -67,3 +67,11 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 - Decision: GAME_STEPS brief: dump levels first, plan only what the generator makes; Godot
   setup line; the advance prompt itself needed no change
 - Open/issue: sort levels add no new rule after level 4 (reviewers rate hook 4)
+
+### 07-scheduled-tasks — done (4313778)
+- Has: scheduled tasks "tapowl advance (daily)" 03:23 UTC and "tapowl scout (weekly)"
+  Mon 01:47 UTC (user approved; fresh session per run, repository muskec06/tapowl attached
+  by the user); prompts in docs/SCHEDULED.md
+- Proof: hand-fired advance pushed 4313778 (spice-bazaar greybox → content), CI green
+- Next step uses: git log of scheduled commits, gh api actions runs (read-only)
+- Decision: a scheduled task gets its repository in the task settings (only the user can set it)

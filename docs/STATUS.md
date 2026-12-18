@@ -42,6 +42,13 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 
 ## Latest handoff notes
 
+### fix-demo-ads — done (eb9126a)
+- Has: kit 0.9.8 Ads.demo_mode() (fake provider outside the editor): offer_rewarded gives
+  the reward at once without a popup, on_level_end shows nothing; synced to all 4 games
+- Why: the web demo asked "watch a short video?" and then showed none (user report)
+- Next step uses: phase-7/04 replaces the fake provider, which ends demo mode on Android
+- Decision: D-051; store builds keep opt-in rewarded video (D-008)
+
 ### 09-phase-7-plan — done (2cb3f78)
 - Has: docs/steps/phase-7/01..09 (release plan, Android plugins, UMP consent, AdMob and
   Play Billing providers, signing, privacy, closed test, Phase 8 plan); Phase 6 table in
@@ -57,14 +64,6 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Scheduled prompts (SCHEDULED.md and both tasks) run health.py first and end commits with
   `Scheduled-Task: advance|scout`; nightly Android fired 2026-12-18 and builds verified+ only
 - Run: `python3 tools/health.py [--offline]`
-
-### 07-scheduled-tasks — done (4313778)
-- Has: scheduled tasks "tapowl advance (daily)" 03:23 UTC and "tapowl scout (weekly)"
-  Mon 01:47 UTC (user approved; fresh session per run, repository muskec06/tapowl attached
-  by the user); prompts in docs/SCHEDULED.md
-- Proof: hand-fired advance pushed 4313778 (spice-bazaar greybox → content), CI green
-- Next step uses: git log of scheduled commits, gh api actions runs (read-only)
-- Decision: a scheduled task gets its repository in the task settings (only the user can set it)
 
 ## Tried and dropped
 
