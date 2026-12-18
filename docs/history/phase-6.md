@@ -15,3 +15,10 @@
 - Next step uses: ideas.check(paths), ideas.fields/template_of/slug_of, newgame.py, registry.build
 - Run: `python3 tools/ideas.py review ideas/<file> record '<json>'`
 - Decision: D-050 idea review gates the queue
+
+### 03-idea-to-game — done (8b3fd1d)
+- Has: tools/ideas.py start(path, root, force, today), resolve("idea:<file>"), title_of;
+  registry.blocked_template(games) (D-016, shared with pick_next); game gets
+  design/idea.md, idea file deleted, REGISTRY rebuilt; advance prompt and README updated
+- Next step uses: stage.py (STAGE_GATES via verify), docs/steps/phase-5/08a..09f for the runbook
+- Run: `python3 tools/ideas.py start idea:<file> [--force]`

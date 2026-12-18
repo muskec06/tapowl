@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-6/06-advance-dry-run
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-6/07-scheduled-tasks
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-6-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
@@ -35,12 +35,21 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [03-idea-to-game](steps/phase-6/03-idea-to-game.md) | done | 8b3fd1d |
 | [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | done | f6bfbcb |
 | [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | done | 9f30c72 |
-| [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | pending | |
+| [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | done | 59d8060 |
 | [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | pending | |
 | [08-automation-health](steps/phase-6/08-automation-health.md) | pending | |
 | [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 06-advance-dry-run — done (59d8060)
+- Has: games/spice-bazaar (sort) from ideas/0001 via registry next + ideas.py start; brief
+  28/30 (fresh reviewer, one fix + re-review); stage greybox; REGISTRY updated
+- Next step uses: docs/SCHEDULED.md prompts (advance, scout) as they are now
+- Run: `python3 tools/stage.py spice-bazaar todo`
+- Decision: GAME_STEPS brief: dump levels first, plan only what the generator makes; Godot
+  setup line; the advance prompt itself needed no change
+- Open/issue: sort levels add no new rule after level 4 (reviewers rate hook 4)
 
 ### 05-scout-dry-run — done (9f30c72)
 - Has: ideas/0001-spice-bazaar (sort, 27), 0002-moving-day (block, 25), 0003-star-garden
@@ -57,13 +66,6 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
   CLAUDE.md reading order name the runbook; interim report docs/reports/2026-12-18-phase-6-interim.md
 - Next step uses: docs/SCHEDULED.md scout prompt, docs/idea-rubric.md, ideas.py review/check
 - Run: `python3 tools/stage.py <id> todo`
-
-### 03-idea-to-game — done (8b3fd1d)
-- Has: tools/ideas.py start(path, root, force, today), resolve("idea:<file>"), title_of;
-  registry.blocked_template(games) (D-016, shared with pick_next); game gets
-  design/idea.md, idea file deleted, REGISTRY rebuilt; advance prompt and README updated
-- Next step uses: stage.py (STAGE_GATES via verify), docs/steps/phase-5/08a..09f for the runbook
-- Run: `python3 tools/ideas.py start idea:<file> [--force]`
 
 ## Tried and dropped
 

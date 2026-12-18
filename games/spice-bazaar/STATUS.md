@@ -14,7 +14,7 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 
 ## Latest handoff notes
 
-### brief — phase-6/06 advance dry run
+### brief — phase-6/06 advance dry run (59d8060)
 - Started from ideas/0001-spice-bazaar.md by `ideas.py start` (idea kept in design/idea.md);
   theme from the idea, no user question
 - design/brief.md: 30 levels as the sort generator makes them (3→7 spices, 2 empty shelves,
