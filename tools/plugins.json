@@ -12,7 +12,7 @@
           "url": "https://github.com/poingstudios/godot-admob-plugin/releases/download/v5.1.0/poing-godot-admob-v5.1.0.zip",
           "size": 2918625,
           "sha512": "13e85c2fc83100f830b67f35f17df323a61efd2cb0ba19740d4c7edcf453ffd386a6d0e6497fc85d6974391005c5f17c6fd8db3036f0432a44fcdb1bf0a8d273",
-          "install": {"from": "poing-godot-admob/addons/admob/", "to": "addons/admob/", "skip": ["skills/", "csharp/", "docs/", "ios/"]}
+          "install": {"from": "poing-godot-admob/addons/admob/", "to": "addons/admob/", "skip": ["skills/", "csharp/", "docs/", "ios/", "gdscript/sample/", "assets/donate/"]}
         },
         "android-template-v4.8.0.zip": {
           "url": "https://github.com/poingstudios/godot-admob-plugin/releases/download/v5.1.0/android-template-v4.8.0.zip",

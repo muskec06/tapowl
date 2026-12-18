@@ -12,7 +12,10 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import godot  # noqa: E402
 import plugins  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 class PinsTest(unittest.TestCase):
@@ -90,6 +93,38 @@ class InstallTest(unittest.TestCase):
             self.assertIn('"v1"', (project / "addons/admob/ios/bin/package.gd").read_text())
             self.assertTrue((project / "addons/admob/csharp/.gdignore").exists())
             self.assertIn("res://addons/admob/plugin.cfg", (project / "project.godot").read_text())
+
+
+class CandidateExportTest(unittest.TestCase):
+    """The installed plugins compile next to the kit (an Android .pck export runs every
+    export plugin and script without the Android SDK). Needs Godot and the network."""
+
+    def setUp(self):
+        if not godot.binary_path().exists():
+            if os.environ.get("TAPOWL_REQUIRE_GODOT") == "1":
+                self.fail(f"Godot missing at {godot.binary_path()}")
+            self.skipTest("Godot not installed; run tools/setup_godot.sh")
+
+    def test_patchwork_pck_has_no_script_errors(self):
+        import export_android
+        import manifest
+        import shutil
+        data = manifest.load(ROOT / "games" / "patchwork" / "game.json")
+        with tempfile.TemporaryDirectory() as tmp:
+            project = Path(tmp) / "project"
+            shutil.copytree(ROOT / "games" / "patchwork" / "project", project,
+                            ignore=shutil.ignore_patterns("build", "export_presets.cfg"))
+            (project / "export_presets.cfg").write_text(
+                export_android.preset_text(data, gradle=True))
+            plugins.install(project, log=lambda _: None)
+            code, text = godot.run(["--import"], project, timeout=600)
+            self.assertEqual(code, 0, text[-2000:])
+            code, text = godot.run(["--export-pack", "Android", str(Path(tmp) / "x.pck")],
+                                   project, timeout=600)
+            self.assertEqual(code, 0, text[-2000:])
+            errors = [e for e in godot.error_lines(text)
+                      if not any(k in e for k in export_android.BENIGN)]
+            self.assertEqual(errors, [], text[-2000:])
 
 
 class FetchTest(unittest.TestCase):
