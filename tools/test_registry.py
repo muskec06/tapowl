@@ -36,8 +36,11 @@ class RepoTest(unittest.TestCase):
         folder.mkdir()
         (folder / "game.json").write_text(json.dumps(data))
 
-    def idea(self, name, template):
-        (self.root / "ideas" / name).write_text(f"# x\n- Mechanic: m\n- Template: {template} (planned)\n")
+    def idea(self, name, template, extra=True):
+        text = f"# x\n- Mechanic: m\n- Template: {template}\n"
+        if extra:
+            text += "- Theme: t\n- Hook: h\n- Monetization fit: f\n- Risk: r\n"
+        (self.root / "ideas" / name).write_text(text)
 
 
 class BuildTest(RepoTest):
@@ -97,6 +100,15 @@ class NextTest(RepoTest):
 
     def test_none(self):
         self.assertEqual(self.pick(), "none")
+
+    def test_failing_idea_is_skipped(self):
+        self.idea("0001-broken.md", "sort", extra=False)
+        self.idea("0002-good.md", "block")
+        skipped = {}
+        queue = registry.list_ideas(self.root, skipped)
+        self.assertEqual([name for name, _ in queue], ["0002-good.md"])
+        self.assertIn("missing field: Theme", skipped["0001-broken.md"])
+        self.assertEqual(self.pick(), "idea:0002-good.md")
 
     def test_real_idea_queue_parses(self):
         for name, template in registry.list_ideas():

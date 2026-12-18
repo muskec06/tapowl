@@ -21,9 +21,10 @@ Selection order (implemented by `tools/registry.py next`):
 
 > In muskec06/tapowl read CLAUDE.md and ideas/README.md, then add 3 to 5 new idea
 > files to ideas/ based on public market data (store charts, public reports). Each
-> idea names the core mechanic, an original theme, why it fits an existing or planned
-> template and one risk. Do not copy names, art or level designs of existing games and
-> do not write notes about specific competitor games. Commit and push to main.
+> idea names the core mechanic, an original theme, which built template it uses (sort,
+> block or merge) and one risk; `python3 tools/ideas.py check` must pass. Do not copy
+> names, art or level designs of existing games and do not write notes about specific
+> competitor games. Commit and push to main.
 
 ## Limits
 
