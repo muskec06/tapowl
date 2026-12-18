@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-6/08-automation-health
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-6/09-phase-7-plan
+**Report counter:** 4 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-6-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
@@ -37,10 +37,18 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | done | 9f30c72 |
 | [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | done | 59d8060 |
 | [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | done | 4313778 |
-| [08-automation-health](steps/phase-6/08-automation-health.md) | pending | |
+| [08-automation-health](steps/phase-6/08-automation-health.md) | done | 81bb17a |
 | [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08-automation-health — done (81bb17a)
+- Has: tools/health.py (classify(commit), git_commits, stage_changes, gh_runs,
+  report(commits, runs, advanced, queue, next, now) -> (lines, ok)); exit 1 on red main or
+  no game step for 3 days while work waits; tests in tools/test_health.py
+- Scheduled prompts (SCHEDULED.md and both tasks) run health.py first and end commits with
+  `Scheduled-Task: advance|scout`; nightly Android fired 2026-12-18 and builds verified+ only
+- Run: `python3 tools/health.py [--offline]`
 
 ### 07-scheduled-tasks — done (4313778)
 - Has: scheduled tasks "tapowl advance (daily)" 03:23 UTC and "tapowl scout (weekly)"
@@ -58,15 +66,6 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 - Decision: GAME_STEPS brief: dump levels first, plan only what the generator makes; Godot
   setup line; the advance prompt itself needed no change
 - Open/issue: sort levels add no new rule after level 4 (reviewers rate hook 4)
-
-### 05-scout-dry-run — done (9f30c72)
-- Has: ideas/0001-spice-bazaar (sort, 27), 0002-moving-day (block, 25), 0003-star-garden
-  (merge, 25), 0004-paint-pots (sort, 27): each reviewed by a fresh agent, all pass check
-- Next step uses: `registry.py next` → idea:0001-spice-bazaar.md; ideas.py start; GAME_STEPS brief
-- Run: `python3 tools/ideas.py check`
-- Decision: scout prompt now says templates to use, numbering, slug vs games/, delete failing
-  ideas, no sources or market numbers in the repo (market data used only to pick moods)
-- Open/issue: reviewers flagged sort crowding and generic titles; check does not test slug vs games/
 
 ## Tried and dropped
 

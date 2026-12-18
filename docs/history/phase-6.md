@@ -29,3 +29,12 @@
   CLAUDE.md reading order name the runbook; interim report docs/reports/2026-12-18-phase-6-interim.md
 - Next step uses: docs/SCHEDULED.md scout prompt, docs/idea-rubric.md, ideas.py review/check
 - Run: `python3 tools/stage.py <id> todo`
+
+### 05-scout-dry-run — done (9f30c72)
+- Has: ideas/0001-spice-bazaar (sort, 27), 0002-moving-day (block, 25), 0003-star-garden
+  (merge, 25), 0004-paint-pots (sort, 27): each reviewed by a fresh agent, all pass check
+- Next step uses: `registry.py next` → idea:0001-spice-bazaar.md; ideas.py start; GAME_STEPS brief
+- Run: `python3 tools/ideas.py check`
+- Decision: scout prompt now says templates to use, numbering, slug vs games/, delete failing
+  ideas, no sources or market numbers in the repo (market data used only to pick moods)
+- Open/issue: reviewers flagged sort crowding and generic titles; check does not test slug vs games/
