@@ -7,7 +7,7 @@
   "stage": "demo",
   "state": "active",
   "created": "2026-12-16",
-  "updated": "2026-12-16",
+  "updated": "2026-12-18",
   "version": "0.1.0",
   "kit_version": "0.9.8",
   "locales": [
@@ -61,5 +61,8 @@
     "readability": "pass",
     "feel": "pass",
     "store": "pass"
+  },
+  "release": {
+    "android_plugins": true
   }
 }

@@ -11,6 +11,9 @@ Phase 7, D-006).
 Templates: the slim release templates when downloaded (setup_godot.sh --slim, D-038);
 they hold only release builds, so slim exports are always release exports signed with
 the debug key. --stock: the stock templates (debug unless --release).
+Store candidates (game.json release.android_plugins, D-054) get the pinned ad and billing
+plugins (tools/plugins.py install into the copy); they always use the gradle build,
+for APKs too.
 --aab: Android App Bundle through Godot's gradle build (android_source.zip installed into
 the temporary copy; Gradle and its libraries download from the network), then the pinned
 bundletool builds the device APK set from it and reports download sizes per ABI.
@@ -34,6 +37,7 @@ from pathlib import Path
 import godot
 import kit_sync
 import manifest
+import plugins
 import registry
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -116,9 +120,15 @@ def version_code(version):
     return major * 10000 + minor * 100 + patch
 
 
-def preset_text(data, abis=DEFAULT_ABIS, aab=False, keystore=None):
+def uses_plugins(data):
+    """True for a store candidate whose Android builds carry the pinned plugins."""
+    return (data.get("release") or {}).get("android_plugins") is True
+
+
+def preset_text(data, abis=DEFAULT_ABIS, aab=False, keystore=None, gradle=False):
     """export_presets.cfg with one Android preset for the game manifest `data`.
     aab: gradle build with the App Bundle format (export_format 1).
+    gradle: gradle build also for an APK (needed by Android plugins).
     keystore: release keystore path (the debug key until Phase 7)."""
     unknown = set(abis) - set(ABIS)
     if unknown or not abis:
@@ -130,7 +140,7 @@ def preset_text(data, abis=DEFAULT_ABIS, aab=False, keystore=None):
         'export_filter="all_resources"', 'include_filter=""',
         f'exclude_filter="{", ".join(kit_sync.EXPORT_EXCLUDE)}"',
         'export_path=""', "", "[preset.0.options]", "",
-        f"gradle_build/use_gradle_build={'true' if aab else 'false'}",
+        f"gradle_build/use_gradle_build={'true' if aab or gradle else 'false'}",
         f"gradle_build/export_format={1 if aab else 0}",
     ]
     lines += [f"architectures/{abi}={'true' if abi in abis else 'false'}" for abi in ABIS]
@@ -239,6 +249,10 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
         raise ExportError("; ".join(problems))
     game_dir = Path(root) / "games" / game_id
     data = manifest.load(game_dir / "game.json")
+    gradle = aab or uses_plugins(data)
+    problems = [] if aab or not gradle else missing(release, True, slim=kind == "slim")
+    if problems:
+        raise ExportError("; ".join(problems))
     out = Path(out or cache_dir() / "android").resolve()
     out.mkdir(parents=True, exist_ok=True)
     apk = out / f"{game_id}.{'aab' if aab else 'apk'}"
@@ -248,17 +262,24 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
         shutil.copytree(game_dir / "project", project,
                         ignore=shutil.ignore_patterns("build", "export_presets.cfg"))
         keystore = str(debug_keystore()) if release else None
-        (project / "export_presets.cfg").write_text(preset_text(data, abis, aab, keystore))
+        (project / "export_presets.cfg").write_text(
+            preset_text(data, abis, aab, keystore, gradle=gradle))
+        installed = []
+        if uses_plugins(data):
+            try:
+                installed = plugins.install(project, log=lambda _: None)
+            except (plugins.PluginError, OSError) as exc:
+                raise ExportError(f"plugins: {exc}") from None
         editor_settings(Path(tmp) / "config")
         env = {"XDG_CONFIG_HOME": str(Path(tmp) / "config"), **template_env}
         mode = "--export-release" if release else "--export-debug"
         export_args = [mode, "Android", str(apk)]
-        if aab:
+        if gradle:
             export_args = ["--install-android-build-template"] + export_args
         texts = []
         for args in (["--import"], export_args):
             code, text = godot.run(args, project, timeout=1800, env=env)
-            if aab and code != 0 and "could not resolve" in text.lower():
+            if gradle and code != 0 and "could not resolve" in text.lower():
                 # Gradle plugin/library downloads fail now and then: retry once.
                 code, text = godot.run(args, project, timeout=1800, env=env)
             texts.append(text)
@@ -276,7 +297,7 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
         raise ExportError(f"export produced no {apk.suffix[1:].upper()}")
     report = {"id": game_id, "apk": str(apk), "bytes": apk.stat().st_size,
               "abis": list(abis), "release": release, "format": apk.suffix[1:],
-              "templates": kind}
+              "templates": kind, "plugins": installed}
     if aab:
         report["download"] = bundle_sizes(apk)
     return report
@@ -311,6 +332,7 @@ def main(argv=None):
             reports.append(report)
             extra = "".join(f", {abi} download {n / 1048576:.1f} MB"
                             for abi, n in report.get("download", {}).items())
+            extra += f", plugins: {', '.join(report['plugins'])}" if report["plugins"] else ""
             print(f"{game_id}: {report['bytes'] / 1048576:.1f} MB {report['apk']}{extra}"
                   f" ({report['templates']} templates)")
     except (ExportError, manifest.ManifestError) as exc:

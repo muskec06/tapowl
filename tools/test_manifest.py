@@ -88,6 +88,16 @@ class ManifestTest(unittest.TestCase):
         del data["gates"], data["extra"]
         self.assertEqual(self.errors(data), [])
 
+    def test_release_field(self):
+        data = valid()
+        data["release"] = {"android_plugins": "yes", "ads": True}
+        self.assertEqual(self.errors(data), [
+            "g.json:release.android_plugins must be true or false",
+            "g.json:release.ads unknown field",
+        ])
+        data["release"] = {"android_plugins": True}
+        self.assertEqual(self.errors(data), [])
+
     def test_playtest_difficulty(self):
         data = valid()
         data["playtest"].update(levels=0, difficulty={"random_max_win": 1.5, "other": 1})

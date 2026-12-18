@@ -7,6 +7,7 @@ import os
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -49,6 +50,46 @@ class PlanTest(unittest.TestCase):
     def test_escaping_entry_fails(self):
         with self.assertRaises(plugins.PluginError):
             plugins.plan_entries(["x/../../evil.gd"], {"from": "x/", "to": "addons/x/"})
+
+
+class InstallTest(unittest.TestCase):
+    def test_enable_editor_plugins_adds_once(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pg = Path(tmp) / "project.godot"
+            pg.write_text('config_version=5\n\n[editor_plugins]\n\nenabled=PackedStringArray("res://addons/x/plugin.cfg")\n\n[other]\na=1\n')
+            plugins.enable_editor_plugins(pg, ["res://addons/admob/plugin.cfg"])
+            plugins.enable_editor_plugins(pg, ["res://addons/admob/plugin.cfg"])
+            text = pg.read_text()
+            self.assertIn('enabled=PackedStringArray("res://addons/x/plugin.cfg", '
+                          '"res://addons/admob/plugin.cfg")', text)
+            self.assertEqual(text.count("[editor_plugins]"), 1)
+            self.assertIn("[other]\na=1", text)
+            pg.write_text("config_version=5\n")
+            plugins.enable_editor_plugins(pg, ["res://addons/b/plugin.cfg"])
+            self.assertTrue(pg.read_text().endswith(
+                '[editor_plugins]\n\nenabled=PackedStringArray("res://addons/b/plugin.cfg")\n'))
+
+    def test_install_unpacks_markers_and_plugins(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            src = root / "a.zip"
+            with zipfile.ZipFile(src, "w") as z:
+                z.writestr("top/addons/admob/plugin.cfg", "[plugin]\n")
+                z.writestr("top/addons/admob/skills/S.md", "x")
+            pins = {"plugins": {"admob": {"version": "v1", "files": {"a.zip": {
+                "url": src.as_uri(), "sha512": plugins.sha512(src),
+                "install": {"from": "top/addons/admob/", "to": "addons/admob/",
+                            "skip": ["skills/"]}}}}}}
+            project = root / "project"
+            project.mkdir()
+            (project / "project.godot").write_text("config_version=5\n")
+            with mock.patch.dict(os.environ, {"TAPOWL_CACHE": str(root / "cache")}):
+                plugins.install(project, pins=pins, log=lambda _: None)
+            self.assertTrue((project / "addons/admob/plugin.cfg").exists())
+            self.assertFalse((project / "addons/admob/skills").exists())
+            self.assertIn('"v1"', (project / "addons/admob/ios/bin/package.gd").read_text())
+            self.assertTrue((project / "addons/admob/csharp/.gdignore").exists())
+            self.assertIn("res://addons/admob/plugin.cfg", (project / "project.godot").read_text())
 
 
 class FetchTest(unittest.TestCase):

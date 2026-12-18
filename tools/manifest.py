@@ -23,6 +23,8 @@ game.json v1 fields (all required unless marked optional):
                  interstitial: {first_level, every_levels},
                  products: [{id, type: consumable|non_consumable, price_usd}]}
   gates         optional {<gate>: pass|fail}; written by tools/verify
+  release       optional {android_plugins: bool}; true for a store candidate, set by
+                `tools/stage.py <id> candidate --confirmed-by-user` (D-054)
 Usage: python3 tools/manifest.py <game.json>...
 """
 
@@ -187,9 +189,17 @@ def validate(data, path="game.json", folder_id=None):
             elif isinstance(value, bool) or not isinstance(value, int) or value < 0:
                 c.err(f"size.{key}", "must be a byte count")
 
+    rel = c.get(data, "release", dict, "release", optional=True)
+    if rel is not None:
+        for key, value in rel.items():
+            if key != "android_plugins":
+                c.err(f"release.{key}", "unknown field")
+            elif not isinstance(value, bool):
+                c.err("release.android_plugins", "must be true or false")
+
     known = {"schema", "id", "title", "template", "theme", "stage", "state", "created",
              "updated", "version", "kit_version", "locales", "viewport", "playtest",
-             "monetization", "gates", "size"}
+             "monetization", "gates", "size", "release"}
     for key in data:
         if key not in known:
             c.err(key, "unknown field")

@@ -7,6 +7,11 @@ nothing is committed (D-014, D-015).
 Usage: python3 tools/plugins.py check             offline: pins well formed, licenses allowed
        python3 tools/plugins.py fetch [NAME ...]  download missing files, verify all
        python3 tools/plugins.py plan NAME         list archive entries -> project paths
+       python3 tools/plugins.py install DIR       install all plugins into a project copy
+
+install() is for the temporary export copy only (tools/export_android.py), never for
+games/<id>/project. It also writes the marker files that stop the AdMob editor plugin
+from downloading binaries by itself in headless mode, and enables the editor plugins.
 """
 
 import argparse
@@ -141,6 +146,61 @@ def plan(name, pins=None):
     return result
 
 
+# Files written next to the archives: the AdMob editor plugin downloads missing iOS
+# binaries in headless mode unless a package marker exists, and hides its C# folder by
+# writing a .gdignore into it.
+MARKERS = {
+    "admob": {
+        "addons/admob/ios/bin/package.gd":
+            "# Marker written by tools/plugins.py: no iOS binaries in Android builds.\n"
+            'const VERSION := "{version}"\n',
+        "addons/admob/csharp/.gdignore": "",
+    },
+}
+EDITOR_PLUGINS = {
+    "admob": "res://addons/admob/plugin.cfg",
+    "billing": "res://addons/GodotGooglePlayBilling/plugin.cfg",
+}
+
+
+def enable_editor_plugins(project_godot, paths):
+    """Add plugin.cfg paths to [editor_plugins] enabled= in project.godot text."""
+    text = Path(project_godot).read_text(encoding="utf-8")
+    found = re.search(r'(?m)^\[editor_plugins\]\s*\nenabled=PackedStringArray\((.*)\)$', text)
+    current = re.findall(r'"([^"]+)"', found.group(1)) if found else []
+    wanted = current + [p for p in paths if p not in current]
+    line = "enabled=PackedStringArray(" + ", ".join(f'"{p}"' for p in wanted) + ")"
+    if found:
+        text = text[:found.start()] + "[editor_plugins]\n\n" + line + text[found.end():]
+    else:
+        text = text.rstrip("\n") + "\n\n[editor_plugins]\n\n" + line + "\n"
+    Path(project_godot).write_text(text, encoding="utf-8")
+
+
+def install(project, names=None, pins=None, log=print):
+    """Fetch, verify and unpack the plugins into a project copy; return installed names."""
+    pins = pins or load()
+    names = names or list(pins["plugins"])
+    project = Path(project)
+    fetch(names, pins, log=lambda _: None)
+    count = 0
+    for name in names:
+        for fname, f in pins["plugins"][name]["files"].items():
+            with zipfile.ZipFile(file_path(name, fname, pins)) as z:
+                for entry, target in plan_entries(z.namelist(), f["install"]).items():
+                    dest = project / target
+                    dest.parent.mkdir(parents=True, exist_ok=True)
+                    dest.write_bytes(z.read(entry))
+                    count += 1
+        for rel, text in MARKERS.get(name, {}).items():
+            dest = project / rel
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_text(text.replace("{version}", pins["plugins"][name]["version"]))
+    enable_editor_plugins(project / "project.godot", [EDITOR_PLUGINS[n] for n in names])
+    log(f"plugins installed: {', '.join(names)} ({count} files)")
+    return names
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -149,6 +209,8 @@ def main(argv=None):
     f.add_argument("names", nargs="*")
     pl = sub.add_parser("plan")
     pl.add_argument("name")
+    ins = sub.add_parser("install")
+    ins.add_argument("project")
     args = ap.parse_args(argv)
     pins = load()
     try:
@@ -162,6 +224,9 @@ def main(argv=None):
             return 1 if bad else 0
         if args.cmd == "fetch":
             fetch(args.names, pins)
+            return 0
+        if args.cmd == "install":
+            install(args.project, pins=pins)
             return 0
         for entry, target in sorted(plan(args.name, pins).items()):
             print(f"{entry} -> {target}")

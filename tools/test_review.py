@@ -132,6 +132,20 @@ class TodoTest(unittest.TestCase):
             stage.release("todo-game", root=self.root, confirmed=True)
         self.assertEqual(manifest.load(self.game / "game.json")["stage"], "brief")
 
+    def test_candidate_needs_user_and_demo(self):
+        with self.assertRaisesRegex(stage.StageError, "user's choice"):
+            stage.candidate("todo-game", root=self.root)
+        with self.assertRaisesRegex(stage.StageError, "only demo or release"):
+            stage.candidate("todo-game", root=self.root, confirmed=True)
+        path = self.game / "game.json"
+        data = json.loads(path.read_text())
+        data["stage"] = "demo"
+        path.write_text(json.dumps(data))
+        stage.candidate("todo-game", root=self.root, confirmed=True, today="2026-12-19")
+        data = manifest.load(path)
+        self.assertEqual(data["release"], {"android_plugins": True})
+        self.assertEqual(data["updated"], "2026-12-19")
+
     def test_todo_at_each_stage_checklist_only(self):
         path = self.game / "game.json"
         for name in ("greybox", "content", "polish", "verified", "demo"):

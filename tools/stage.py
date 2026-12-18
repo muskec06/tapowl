@@ -68,6 +68,26 @@ def release(game_id, root=ROOT, confirmed=False, today=None, out=sys.stdout):
     return "release"
 
 
+def candidate(game_id, root=ROOT, confirmed=False, today=None):
+    """Mark a demo or release game as a store candidate: its Android builds carry the
+    pinned ad and billing plugins (D-054). The user chooses candidates (D-052)."""
+    if not confirmed:
+        raise StageError("store candidates are the user's choice (D-052); pass "
+                         "--confirmed-by-user only after the user chose this game")
+    root = Path(root)
+    path = root / "games" / game_id / "game.json"
+    data = manifest.load(path)
+    if data["stage"] not in ("demo", "release"):
+        raise StageError(f"{game_id} is at {data['stage']}; only demo or release games")
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    raw["release"] = {"android_plugins": True}
+    raw["updated"] = today or datetime.date.today().isoformat()
+    path.write_text(json.dumps(raw, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    manifest.load(path)
+    registry.build(root)
+    return "candidate"
+
+
 def _move(root, game_id, stage, nxt, today):
     game_dir = root / "games" / game_id
     path = game_dir / "game.json"
@@ -115,10 +135,10 @@ def todo(game_id, root=ROOT, run_gates=True, out=sys.stdout):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("id")
-    parser.add_argument("action", choices=("advance", "todo", "release"))
+    parser.add_argument("action", choices=("advance", "todo", "release", "candidate"))
     parser.add_argument("--no-gates", action="store_true", help="todo: checklist only")
     parser.add_argument("--confirmed-by-user", action="store_true",
-                        help="release: the user chose this game for the stores")
+                        help="release, candidate: the user chose this game for the stores")
     args = parser.parse_args(argv)
     try:
         if args.action == "todo":
@@ -126,6 +146,8 @@ def main(argv=None):
             return 0
         if args.action == "release":
             nxt = release(args.id, confirmed=args.confirmed_by_user)
+        elif args.action == "candidate":
+            nxt = candidate(args.id, confirmed=args.confirmed_by_user)
         else:
             nxt = advance(args.id)
     except (StageError, manifest.ManifestError, OSError) as exc:
