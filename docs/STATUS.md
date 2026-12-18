@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-6/02-idea-review
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-6/03-idea-to-game
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-5-final.md
 **Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
@@ -31,7 +31,7 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-idea-check](steps/phase-6/01-idea-check.md) | done | c774465 |
-| [02-idea-review](steps/phase-6/02-idea-review.md) | pending | |
+| [02-idea-review](steps/phase-6/02-idea-review.md) | done | 6d5f034 |
 | [03-idea-to-game](steps/phase-6/03-idea-to-game.md) | pending | |
 | [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | pending | |
 | [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | pending | |
@@ -41,6 +41,14 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 02-idea-review — done (6d5f034)
+- Has: docs/idea-rubric.md (6 criteria, pass >= 22, none < 3, store_safety >= 4);
+  tools/ideas.py review_line/record/review_problems/idea_hash; check() now needs a
+  passing, current "- Review:" line; README and SCHEDULED scout prompt name the review
+- Next step uses: ideas.check(paths), ideas.fields/template_of/slug_of, newgame.py, registry.build
+- Run: `python3 tools/ideas.py review ideas/<file> record '<json>'`
+- Decision: D-050 idea review gates the queue
 
 ### 01-idea-check — done (c774465)
 - Has: tools/ideas.py (problems(name, text), check(paths), fields, template_of, idea_files,
@@ -57,12 +65,6 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 - Next step uses: ideas/README.md format, tools/registry.py (list_ideas, pick_next), manifest.TEMPLATES
 - Run: `python3 tools/progress.py`
 - Open/issue: 07 asks the user first (scheduled runs use plan quota, unattended push)
-
-### 09f-merge-demo — done (d4a2020)
-- Has: seed-garden Pages demo (web_play --url won level 1) and Android CI green (APK/AAB,
-  emulator level 1 won); no code change in this step
-- Next step uses: docs/steps/phase-5/10-phase-6-plan.md; PROJECT.md phase 6 section
-- Run: `python3 tools/web_play.py seed-garden --url https://muskec06.github.io/tapowl/seed-garden/`
 
 ## Tried and dropped
 

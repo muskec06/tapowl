@@ -156,3 +156,9 @@ user (external/paid services) and runs when the user decides.
 - Next step uses: Pages workflow (as patchwork 08f), android CI build + emulator smoke
 - Run: `python3 tools/store.py seed-garden check`
 - Open/issue: store shot 03 (level mid) shows level 1 already won, since it needs one merge
+
+### 09f-merge-demo — done (d4a2020)
+- Has: seed-garden Pages demo (web_play --url won level 1) and Android CI green (APK/AAB,
+  emulator level 1 won); no code change in this step
+- Next step uses: docs/steps/phase-5/10-phase-6-plan.md; PROJECT.md phase 6 section
+- Run: `python3 tools/web_play.py seed-garden --url https://muskec06.github.io/tapowl/seed-garden/`
