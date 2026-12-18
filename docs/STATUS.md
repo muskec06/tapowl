@@ -4,8 +4,8 @@ Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
 **Next step:** phase-6/09-phase-7-plan
-**Report counter:** 4 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-18-phase-6-interim.md
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-18-phase-6-interim-2.md
 **Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
 ## Phases
