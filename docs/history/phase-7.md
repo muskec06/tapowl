@@ -25,3 +25,12 @@
 - Decision: D-053 (plugins and versions); 02 split into 02a/02b. Admob Android libs come from the plugin's own release (android-template-v<godot>.zip), only `ads/` is installed (no mediation adapters)
 - Open/issue: admob addon also ships editor assets (donate logos); 02b may add them to `skip`
 
+
+### 02b-android-plugins-build — done (7892c3b, f12e834)
+- Has: export_android.py (uses_plugins, preset_text gradle=), plugins.py (install, enable_editor_plugins, MARKERS), stage.py candidate, manifest `release.android_plugins`; patchwork is the candidate; test_plugins CandidateExportTest (.pck export, no SDK)
+- Next step uses: `export_android.export(id, aab=True)` report["download"]; plugins.json install `skip`; AdMob setting `enable_r8_optimization`
+- Run: `python3 tools/export_android.py patchwork --aab --out aab` (CI android job)
+- Sizes (arm64/v7 download): patchwork 11.9/13.0 -> 20.6/21.7 MB (APK 65.5 MB, x86_64 38.4 MB); others unchanged; emulator smoke PASS with plugins
+- Decision: D-054 (candidates only, gradle APK too, export copy only, AdMob public test app ID)
+- Open/issue: over the 20 MB android_download budget -> 02c; AdMob sample scene clashes with kit `Consent`, left out
+
