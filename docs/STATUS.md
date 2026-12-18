@@ -36,11 +36,19 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | done | f6bfbcb |
 | [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | done | 9f30c72 |
 | [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | done | 59d8060 |
-| [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | pending | |
+| [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | partial | a8683eb |
 | [08-automation-health](steps/phase-6/08-automation-health.md) | pending | |
 | [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 07-scheduled-tasks — partial (a8683eb)
+- Has: scheduled tasks "tapowl advance (daily)" 03:23 UTC and "tapowl scout (weekly)"
+  Mon 01:47 UTC (user approved; fresh session per run); prompts recorded in docs/SCHEDULED.md
+- Open/issue: the test fire of advance got no repository access (push 403, no GitHub API);
+  the scheduled task needs muskec06/tapowl added as its repository, which only the user can do
+- Remaining: user adds the repository to both scheduled tasks; fire advance again; check
+  its commit and CI; mark 07 done
 
 ### 06-advance-dry-run — done (59d8060)
 - Has: games/spice-bazaar (sort) from ideas/0001 via registry next + ideas.py start; brief
@@ -59,13 +67,6 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 - Decision: scout prompt now says templates to use, numbering, slug vs games/, delete failing
   ideas, no sources or market numbers in the repo (market data used only to pick moods)
 - Open/issue: reviewers flagged sort crowding and generic titles; check does not test slug vs games/
-
-### 04-stage-runbook — done (f6bfbcb)
-- Has: docs/GAME_STEPS.md (brief..demo sections, pitfalls); tools/stage.py checklist(stage),
-  todo(id, root, run_gates, out) and `stage.py <id> todo [--no-gates]`; advance prompt and
-  CLAUDE.md reading order name the runbook; interim report docs/reports/2026-12-18-phase-6-interim.md
-- Next step uses: docs/SCHEDULED.md scout prompt, docs/idea-rubric.md, ideas.py review/check
-- Run: `python3 tools/stage.py <id> todo`
 
 ## Tried and dropped
 

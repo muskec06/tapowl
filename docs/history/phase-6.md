@@ -22,3 +22,10 @@
   design/idea.md, idea file deleted, REGISTRY rebuilt; advance prompt and README updated
 - Next step uses: stage.py (STAGE_GATES via verify), docs/steps/phase-5/08a..09f for the runbook
 - Run: `python3 tools/ideas.py start idea:<file> [--force]`
+
+### 04-stage-runbook — done (f6bfbcb)
+- Has: docs/GAME_STEPS.md (brief..demo sections, pitfalls); tools/stage.py checklist(stage),
+  todo(id, root, run_gates, out) and `stage.py <id> todo [--no-gates]`; advance prompt and
+  CLAUDE.md reading order name the runbook; interim report docs/reports/2026-12-18-phase-6-interim.md
+- Next step uses: docs/SCHEDULED.md scout prompt, docs/idea-rubric.md, ideas.py review/check
+- Run: `python3 tools/stage.py <id> todo`
