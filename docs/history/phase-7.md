@@ -41,3 +41,9 @@
 - Run: `python3 tools/size.py patchwork --android apk/sizes.json aab/sizes.json --record` (sizes.json from CI artifacts)
 - Decision: D-055 (user approved the wider budget; no R8 for now)
 
+### 03-consent — done (c77e36a)
+- Has: kit 0.9.9 money/consent.gd (gather, can_request_ads, privacy_options_required, open_privacy_options, reset), money/ump_provider.gd (AdMob plugin singletons, 15 s timeouts), FakeConsent (geography, answer, fail_update, fail_form); Ads._show refuses without consent; settings "Privacy options" (KIT_PRIVACY_OPTIONS EN/TR); boot starts gather
+- Next step uses: `await Consent.gather()` before any AdMob request; provider swap like ump_provider.create() (singleton check); export_android.emulator_consent
+- Run: `python3 -m unittest discover -s tools -p test_kit.py` (kit test_money/test_flow)
+- Emulator smoke: patchwork "consent not_required via ump", others via fake; feel reviews renewed (13/13 x3)
+- Decision: D-056

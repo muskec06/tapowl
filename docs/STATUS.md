@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-7/06-signing
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-7/07-privacy
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-7-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5, 6 (tables in docs/history/phase-0.md … phase-6.md; 4/06 open)
 
@@ -37,12 +37,19 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [03-consent](steps/phase-7/03-consent.md) | done | c77e36a |
 | [04-ads-provider](steps/phase-7/04-ads-provider.md) | done (test IDs) | f7b88fc |
 | [05-billing-provider](steps/phase-7/05-billing-provider.md) | done (no account) | 236583d |
-| [06-signing](steps/phase-7/06-signing.md) | pending | |
+| [06-signing](steps/phase-7/06-signing.md) | done (dry run pending approval) | 5127e07 |
 | [07-privacy](steps/phase-7/07-privacy.md) | pending | |
 | [08-closed-test](steps/phase-7/08-closed-test.md) | pending | |
 | [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 06-signing — done, store run waits for keystore (5127e07)
+- Has: .github/workflows/release.yml (dispatch: game, dry_run), tools/release_check.py (problems), export_android `--upload-key` (upload_key, signing_env, check_signed), tools/test_signing.py
+- Next step uses: RELEASE.md secrets list; game.json version → version_code; store/releases.json for used codes
+- Run: `gh api -X POST repos/muskec06/tapowl/actions/workflows/release.yml/dispatches -f ref=main -f "inputs[game]=patchwork" -F "inputs[dry_run]=true"`
+- Decision: D-059; report docs/reports/2026-12-18-phase-7-interim-2.md
+- Open/issue: dry-run run 50388980133 is "action_required" (owner approval in Actions); signing not yet seen end to end (no local Android SDK)
 
 ### 05-billing-provider — done without account (236583d)
 - Has: kit 0.11.0 money/play_billing_provider.gd (buy, restore, price; acknowledges), Iap (last_result, pending signal, store_available, price_text; restores at start with Play), FakeIap (queue, store_owned), settings "Remove ads"/"Restore purchases" (6 EN/TR keys); kit test MockBilling
@@ -57,14 +64,6 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Run: `python3 tools/export_android.py patchwork --aab --out aab` (test IDs); `--store` needs ADMOB_*_PATCHWORK env
 - Decision: D-057; secret wiring in RELEASE.md; feel reviews renewed (13/13 x3)
 - Open/issue: real IDs wait for the user's AdMob account; emulator smoke does not reach an ad (level 1 only); store build workflow comes with 06
-
-### 03-consent — done (c77e36a)
-- Has: kit 0.9.9 money/consent.gd (gather, can_request_ads, privacy_options_required, open_privacy_options, reset), money/ump_provider.gd (AdMob plugin singletons, 15 s timeouts), FakeConsent (geography, answer, fail_update, fail_form); Ads._show refuses without consent; settings "Privacy options" (KIT_PRIVACY_OPTIONS EN/TR); boot starts gather
-- Next step uses: `await Consent.gather()` before any AdMob request; provider swap like ump_provider.create() (singleton check); export_android.emulator_consent
-- Run: `python3 -m unittest discover -s tools -p test_kit.py` (kit test_money/test_flow)
-- Emulator smoke: patchwork "consent not_required via ump", others via fake; feel reviews renewed (13/13 x3)
-- Decision: D-056
-
 
 ## Tried and dropped
 
