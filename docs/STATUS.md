@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-7/02-android-plugins
-**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-7/02b-android-plugins-build
+**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-6-final.md
 **Completed phases:** 0, 1, 2, 3, 4, 5, 6 (tables in docs/history/phase-0.md … phase-6.md; 4/06 open)
 
@@ -31,7 +31,8 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | Step | Status | Commit |
 | --- | --- | --- |
 | [01-release-plan](steps/phase-7/01-release-plan.md) | done | 0ea4349 |
-| [02-android-plugins](steps/phase-7/02-android-plugins.md) | pending | |
+| [02a-android-plugins-pin](steps/phase-7/02a-android-plugins-pin.md) | done | 5a4ca22 |
+| [02b-android-plugins-build](steps/phase-7/02b-android-plugins-build.md) | pending | |
 | [03-consent](steps/phase-7/03-consent.md) | pending | |
 | [04-ads-provider](steps/phase-7/04-ads-provider.md) | pending | |
 | [05-billing-provider](steps/phase-7/05-billing-provider.md) | pending | |
@@ -41,6 +42,13 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 02a-android-plugins-pin — done (5a4ca22)
+- Has: tools/plugins.json (admob v5.1.0 + android-template-v4.8.0, billing 3.3.0; MIT, sha512), tools/plugins.py (problems, fetch, plan_entries, plan), tools/test_plugins.py
+- Next step uses: `plugins.fetch(names)` -> cached zips; `plugins.plan(name)` -> {"zip:entry": "addons/..."} to copy into the export copy
+- Run: `python3 tools/plugins.py check && python3 tools/plugins.py fetch`
+- Decision: D-053 (plugins and versions); 02 split into 02a/02b. Admob Android libs come from the plugin's own release (android-template-v<godot>.zip), only `ads/` is installed (no mediation adapters)
+- Open/issue: admob addon also ships editor assets (donate logos); 02b may add them to `skip`
 
 ### 01-release-plan — done (0ea4349)
 - Has: docs/RELEASE.md (candidate, who does what, GitHub Secrets names, rules);
@@ -58,13 +66,6 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Next step uses: phase-7/04 replaces the fake provider, which ends demo mode on Android
 - Decision: D-051; store builds keep opt-in rewarded video (D-008)
 
-### 09-phase-7-plan — done (2cb3f78)
-- Has: docs/steps/phase-7/01..09 (release plan, Android plugins, UMP consent, AdMob and
-  Play Billing providers, signing, privacy, closed test, Phase 8 plan); Phase 6 table in
-  docs/history/phase-6.md; docs/reports/2026-12-18-phase-6-final.md
-- Next step uses: PROJECT.md §4 (release stage) and §8; D-008, D-010, D-026; tools/stage.py
-- Run: `python3 tools/progress.py`
-- Open/issue: 01 asks the user for the release candidate and existing accounts
 
 ## Tried and dropped
 
