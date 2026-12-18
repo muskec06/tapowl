@@ -3,10 +3,10 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-6/09-phase-7-plan
+**Next step:** phase-7/01-release-plan
 **Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-18-phase-6-interim-2.md
-**Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
+**Last report:** docs/reports/2026-12-18-phase-6-final.md
+**Completed phases:** 0, 1, 2, 3, 4, 5, 6 (tables in docs/history/phase-0.md … phase-6.md; 4/06 open)
 
 ## Phases
 
@@ -18,29 +18,37 @@ Rules: CLAUDE.md → "Session order".
 | 3 | Android (build, emulator, size) | done |
 | 4 | Asset pipeline (audio, generated art) | done |
 | 5 | More templates (block, merge) | done |
-| 6 | Automation (idea queue, scheduled tasks) | active |
-| 7 | Release (ads, billing, consent, closed test) | pending |
+| 6 | Automation (idea queue, scheduled tasks) | done |
+| 7 | Release (ads, billing, consent, closed test) | active |
 | 8 | Scale (further templates, tuning, iOS) | pending |
 
-## Phase 6 — Automation (idea queue, scheduled tasks)
+## Phase 7 — Release (ads, billing, consent, closed test)
 
-Ideas are checked and reviewed before they enter the queue; one command starts a game
-from an idea; the scheduled tasks are created only after dry runs and the user's approval
-(07). Carried over: phase-4/06-external-providers waits on the user.
+Most steps start with a question to the user (accounts, keys, license, store; marked
+"Asks the user first" in each step file). The scheduled advance task keeps working on
+games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 
 | Step | Status | Commit |
 | --- | --- | --- |
-| [01-idea-check](steps/phase-6/01-idea-check.md) | done | c774465 |
-| [02-idea-review](steps/phase-6/02-idea-review.md) | done | 6d5f034 |
-| [03-idea-to-game](steps/phase-6/03-idea-to-game.md) | done | 8b3fd1d |
-| [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | done | f6bfbcb |
-| [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | done | 9f30c72 |
-| [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | done | 59d8060 |
-| [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | done | 4313778 |
-| [08-automation-health](steps/phase-6/08-automation-health.md) | done | 81bb17a |
-| [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
+| [01-release-plan](steps/phase-7/01-release-plan.md) | pending | |
+| [02-android-plugins](steps/phase-7/02-android-plugins.md) | pending | |
+| [03-consent](steps/phase-7/03-consent.md) | pending | |
+| [04-ads-provider](steps/phase-7/04-ads-provider.md) | pending | |
+| [05-billing-provider](steps/phase-7/05-billing-provider.md) | pending | |
+| [06-signing](steps/phase-7/06-signing.md) | pending | |
+| [07-privacy](steps/phase-7/07-privacy.md) | pending | |
+| [08-closed-test](steps/phase-7/08-closed-test.md) | pending | |
+| [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 09-phase-7-plan — done (HASH9)
+- Has: docs/steps/phase-7/01..09 (release plan, Android plugins, UMP consent, AdMob and
+  Play Billing providers, signing, privacy, closed test, Phase 8 plan); Phase 6 table in
+  docs/history/phase-6.md; docs/reports/2026-12-18-phase-6-final.md
+- Next step uses: PROJECT.md §4 (release stage) and §8; D-008, D-010, D-026; tools/stage.py
+- Run: `python3 tools/progress.py`
+- Open/issue: 01 asks the user for the release candidate and existing accounts
 
 ### 08-automation-health — done (81bb17a)
 - Has: tools/health.py (classify(commit), git_commits, stage_changes, gh_runs,
@@ -57,15 +65,6 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 - Proof: hand-fired advance pushed 4313778 (spice-bazaar greybox → content), CI green
 - Next step uses: git log of scheduled commits, gh api actions runs (read-only)
 - Decision: a scheduled task gets its repository in the task settings (only the user can set it)
-
-### 06-advance-dry-run — done (59d8060)
-- Has: games/spice-bazaar (sort) from ideas/0001 via registry next + ideas.py start; brief
-  28/30 (fresh reviewer, one fix + re-review); stage greybox; REGISTRY updated
-- Next step uses: docs/SCHEDULED.md prompts (advance, scout) as they are now
-- Run: `python3 tools/stage.py spice-bazaar todo`
-- Decision: GAME_STEPS brief: dump levels first, plan only what the generator makes; Godot
-  setup line; the advance prompt itself needed no change
-- Open/issue: sort levels add no new rule after level 4 (reviewers rate hook 4)
 
 ## Tried and dropped
 
