@@ -1,0 +1,39 @@
+# Release path (Phase 7)
+
+A game reaches the stores only by the user's decision (D-010) and only from stage demo
+with all 14 gates passing. Nothing here publishes on its own.
+
+## Candidate
+- First candidate: **patchwork** (block template), chosen by the user on 2026-12-18.
+- It moves to stage `release` with `python3 tools/stage.py patchwork release
+  --confirmed-by-user` once its AAB is in a closed test track (step 08).
+
+## Steps and who does what
+| Step | Claude (in the repo / CI) | The user (accounts, consoles) |
+| --- | --- | --- |
+| 02 plugins | pin Godot Android plugins for ads (with UMP) and Play Billing; CI builds them | approve a plugin only if its license is unclear |
+| 03 consent | UMP provider behind kit Consent; settings entry | — |
+| 04 ads | AdMob provider behind kit Ads; test IDs in CI | AdMob account, app and ad unit IDs → GitHub Secrets |
+| 05 billing | Play Billing provider behind kit Iap; restore purchases | Play Console product remove_ads, price, license testers |
+| 06 signing | manual release workflow, signed AAB artifact | upload keystore + passwords → GitHub Secrets; Play App Signing |
+| 07 privacy | privacy page per game on Pages; data safety answers | publisher name, contact, final wording |
+| 08 closed test | listing from store/listing.json; optional API upload | create the app, content rating, testers, start the closed test |
+
+## Secrets (GitHub Secrets only, never in the repo or logs, D-006)
+- `ANDROID_UPLOAD_KEYSTORE` (base64), `ANDROID_UPLOAD_KEYSTORE_PASSWORD`,
+  `ANDROID_UPLOAD_KEY_ALIAS`, `ANDROID_UPLOAD_KEY_PASSWORD`
+- `ADMOB_APP_ID_<GAME>`, `ADMOB_REWARDED_<GAME>`, `ADMOB_INTERSTITIAL_<GAME>`
+- `PLAY_SERVICE_ACCOUNT_JSON` (only if the user wants API uploads in 08)
+The repo holds only Google's public test ad unit IDs.
+
+## Rules that stay true
+- Web demos and Android builds without a real provider run the fake providers: rewarded
+  placements are free and no ad shows (D-051).
+- Release builds: rewarded video is always opt-in; interstitials only between levels,
+  from game.json `first_level`, never in the first minutes, never for payers; consent
+  before any ad request (PROJECT.md §8).
+- A release build fails if it would ship test ad IDs, and debug builds never use real ones.
+
+## Status
+- Accounts: unknown yet (asked 2026-12-18): Google Play Console developer account, AdMob
+  account. Steps 04-08 wait for them; 02 and 03 can run without accounts.

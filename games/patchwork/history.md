@@ -28,3 +28,11 @@
 - Gates: content set pass (difficulty 40 levels, i18n 52 texts fit, monetization, assets);
   input/readability/onboarding also pass; stage polish
 - Next step: polish (08d): fabric prints, hoop/linen art, palette, style.json, OGG, feel
+
+### polish — phase-5/08d (7fcd43c)
+- Art (authored-svg): prints shape_0..7 (cream on fabric colors + stitch), block, cell,
+  hoop (NinePatchRect, edge 22), button (hole cells), linen (tiled, level.gd add_linen)
+- Palette: linen bg #efe6d8, terracotta buttons, 8 fabric colors; style.json 4 contrast pairs
+- Sounds: tap/pop/success/fail OGG (synth), invalid taps play tap; result unearned stars muted
+- Feel review 13/13 (design/feel.json); stage verified; size gate pass (1.2 MB folder)
+- Next step: verified (08e): store listing EN/TR + 9:16 screenshots, 14/14 gates

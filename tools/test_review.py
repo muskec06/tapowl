@@ -125,6 +125,13 @@ class TodoTest(unittest.TestCase):
         review.record(self.game, GOOD)
         self.assertEqual(stage.todo("todo-game", root=self.root, out=io.StringIO()), [])
 
+    def test_release_needs_user_and_demo(self):
+        with self.assertRaisesRegex(stage.StageError, "user's decision"):
+            stage.release("todo-game", root=self.root)
+        with self.assertRaisesRegex(stage.StageError, "only a demo game"):
+            stage.release("todo-game", root=self.root, confirmed=True)
+        self.assertEqual(manifest.load(self.game / "game.json")["stage"], "brief")
+
     def test_todo_at_each_stage_checklist_only(self):
         path = self.game / "game.json"
         for name in ("greybox", "content", "polish", "verified", "demo"):

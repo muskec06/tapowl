@@ -3,11 +3,14 @@
 
 Usage: python3 tools/stage.py <id> advance
        python3 tools/stage.py <id> todo [--no-gates]
+       python3 tools/stage.py <id> release --confirmed-by-user
 Runs verify with the gates of the current stage (recording results in game.json); on
 success sets the next stage and updated date, marks the stage done in the game's
 STATUS.md and regenerates games/REGISTRY.md. demo → release is the user's decision
 and is never done here. `todo` prints the current stage's section of docs/GAME_STEPS.md
-and the gates the next advance would fail, changing nothing.
+and the gates the next advance would fail, changing nothing. `release` moves a game from
+demo to release only when the user confirmed it (D-010, docs/RELEASE.md) and all its
+gates pass.
 """
 import argparse
 import datetime
@@ -44,6 +47,29 @@ def advance(game_id, root=ROOT, today=None, out=sys.stdout):
     if failed:
         raise StageError(f"{game_id} stays at {stage}: {', '.join(failed)} failed")
     nxt = manifest.STAGES[manifest.STAGES.index(stage) + 1]
+    _move(root, game_id, stage, nxt, today)
+    return nxt
+
+
+def release(game_id, root=ROOT, confirmed=False, today=None, out=sys.stdout):
+    """demo -> release, only with the user's confirmation and all gates passing."""
+    if not confirmed:
+        raise StageError("release is the user's decision (D-010); pass --confirmed-by-user "
+                         "only after the user chose this game")
+    root = Path(root)
+    data = manifest.load(root / "games" / game_id / "game.json")
+    if data["stage"] != "demo":
+        raise StageError(f"{game_id} is at {data['stage']}; only a demo game can be released")
+    results = verify.verify(game_id, verify.STAGE_GATES["demo"], root=root, record=True, out=out)
+    failed = [g for g, r in results.items() if r != "pass"]
+    if failed:
+        raise StageError(f"{game_id} stays at demo: {', '.join(failed)} failed")
+    _move(root, game_id, "demo", "release", today)
+    return "release"
+
+
+def _move(root, game_id, stage, nxt, today):
+    game_dir = root / "games" / game_id
     path = game_dir / "game.json"
     data = json.loads(path.read_text(encoding="utf-8"))
     data["stage"] = nxt
@@ -56,7 +82,6 @@ def advance(game_id, root=ROOT, today=None, out=sys.stdout):
         status.write_text(text.replace(f"| {stage} | pending |", f"| {stage} | done |", 1),
                           encoding="utf-8")
     registry.build(root)
-    return nxt
 
 
 def checklist(stage, root=ROOT):
@@ -90,14 +115,19 @@ def todo(game_id, root=ROOT, run_gates=True, out=sys.stdout):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("id")
-    parser.add_argument("action", choices=("advance", "todo"))
+    parser.add_argument("action", choices=("advance", "todo", "release"))
     parser.add_argument("--no-gates", action="store_true", help="todo: checklist only")
+    parser.add_argument("--confirmed-by-user", action="store_true",
+                        help="release: the user chose this game for the stores")
     args = parser.parse_args(argv)
     try:
         if args.action == "todo":
             todo(args.id, run_gates=not args.no_gates)
             return 0
-        nxt = advance(args.id)
+        if args.action == "release":
+            nxt = release(args.id, confirmed=args.confirmed_by_user)
+        else:
+            nxt = advance(args.id)
     except (StageError, manifest.ManifestError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
