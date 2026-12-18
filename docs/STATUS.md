@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-7/05-billing-provider
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-7/06-signing
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-7-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5, 6 (tables in docs/history/phase-0.md … phase-6.md; 4/06 open)
 
@@ -36,13 +36,20 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [02c-plugin-size](steps/phase-7/02c-plugin-size.md) | done | add0a74 |
 | [03-consent](steps/phase-7/03-consent.md) | done | c77e36a |
 | [04-ads-provider](steps/phase-7/04-ads-provider.md) | done (test IDs) | f7b88fc |
-| [05-billing-provider](steps/phase-7/05-billing-provider.md) | pending | |
+| [05-billing-provider](steps/phase-7/05-billing-provider.md) | done (no account) | 236583d |
 | [06-signing](steps/phase-7/06-signing.md) | pending | |
 | [07-privacy](steps/phase-7/07-privacy.md) | pending | |
 | [08-closed-test](steps/phase-7/08-closed-test.md) | pending | |
 | [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 05-billing-provider — done without account (236583d)
+- Has: kit 0.11.0 money/play_billing_provider.gd (buy, restore, price; acknowledges), Iap (last_result, pending signal, store_available, price_text; restores at start with Play), FakeIap (queue, store_owned), settings "Remove ads"/"Restore purchases" (6 EN/TR keys); kit test MockBilling
+- Next step uses: export_android `--store` (signing joins it), RELEASE.md secrets list
+- Run: `python3 -m unittest discover -s tools -p test_kit.py`
+- Decision: D-058; feel reviews renewed (13/13 x3)
+- Open/issue: real purchase test with a license tester waits for Play Console (user); emulator smoke does not open settings
 
 ### 04-ads-provider — done with test IDs (f7b88fc)
 - Has: kit 0.10.0 money/admob_provider.gd (create, show, _load, _warm; TEST_UNITS), Ads picks it when plugin singletons exist; export_android.py ad_ids/check_ad_ids/secret_names/project_settings/candidate_settings, `--store`; kit test_money MockCore/MockFormat
@@ -57,12 +64,6 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Run: `python3 -m unittest discover -s tools -p test_kit.py` (kit test_money/test_flow)
 - Emulator smoke: patchwork "consent not_required via ump", others via fake; feel reviews renewed (13/13 x3)
 - Decision: D-056
-
-### 02c-plugin-size — done (add0a74)
-- Has: tools/size.py BUDGETS android_download 25 MB; patchwork game.json `size` (22.8 MB max ABI download, AAB 32.1 MB)
-- Next step uses: kit money interfaces (consent.gd) and the AdMob plugin's UMP API, still behind fake providers
-- Run: `python3 tools/size.py patchwork --android apk/sizes.json aab/sizes.json --record` (sizes.json from CI artifacts)
-- Decision: D-055 (user approved the wider budget; no R8 for now)
 
 
 ## Tried and dropped

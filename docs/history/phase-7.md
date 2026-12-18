@@ -34,3 +34,10 @@
 - Decision: D-054 (candidates only, gradle APK too, export copy only, AdMob public test app ID)
 - Open/issue: over the 20 MB android_download budget -> 02c; AdMob sample scene clashes with kit `Consent`, left out
 
+
+### 02c-plugin-size — done (add0a74)
+- Has: tools/size.py BUDGETS android_download 25 MB; patchwork game.json `size` (22.8 MB max ABI download, AAB 32.1 MB)
+- Next step uses: kit money interfaces (consent.gd) and the AdMob plugin's UMP API, still behind fake providers
+- Run: `python3 tools/size.py patchwork --android apk/sizes.json aab/sizes.json --record` (sizes.json from CI artifacts)
+- Decision: D-055 (user approved the wider budget; no R8 for now)
+
