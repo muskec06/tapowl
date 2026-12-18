@@ -1,7 +1,10 @@
 # Scheduled tasks
 
-Prompts for the scheduled sessions. They are created in Phase 6; until then this file
-is the specification. Each run starts a fresh session with no memory, so each prompt
+Prompts for the scheduled sessions (created in phase-6/07 with the user's approval; each
+fires a fresh cloud session on this repository, no connectors):
+- "tapowl advance (daily)": every day at 03:23 UTC.
+- "tapowl scout (weekly)": Mondays at 01:47 UTC.
+A change to a prompt here must also be made in the scheduled task itself. Each run starts a fresh session with no memory, so each prompt
 is complete on its own.
 
 ## advance (daily)
@@ -13,7 +16,12 @@ is complete on its own.
 > advance`, update its STATUS.md, regenerate games/REGISTRY.md, commit and push to main. When it prints
 > `idea:<file>`, run `python3 tools/ideas.py start idea:<file>` (creates the game,
 > keeps the idea as design/idea.md, deletes the idea file) and do the game's brief
-> step. Do one step only.
+> step. When it prints `none`, stop without changes. Do one step only.
+>
+> This run is unattended: nobody answers questions. When a step needs a product
+> decision, write "Needs the user: ..." in the game's STATUS.md, commit and push that,
+> and stop (see Limits). If main is red before you start, do not add work: write the
+> failing check into a short docs/STATUS.md note and stop.
 
 Selection order (implemented by `tools/registry.py next`):
 1. a game marked "partial"
@@ -33,7 +41,7 @@ Selection order (implemented by `tools/registry.py next`):
 > <file> record '<json>'`; delete an idea that fails. `python3 tools/ideas.py check`
 > must pass. Do not copy names, art or level designs of existing games, do not name or
 > describe specific competitor games, and do not commit sources or market numbers.
-> Commit and push to main.
+> If ideas/ already holds 8 or more ideas, add none and stop. Commit and push to main.
 
 ## Limits
 
