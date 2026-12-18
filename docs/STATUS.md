@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-6/05-scout-dry-run
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-6/06-advance-dry-run
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-6-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
@@ -34,13 +34,22 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [02-idea-review](steps/phase-6/02-idea-review.md) | done | 6d5f034 |
 | [03-idea-to-game](steps/phase-6/03-idea-to-game.md) | done | 8b3fd1d |
 | [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | done | f6bfbcb |
-| [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | pending | |
+| [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | done | 9f30c72 |
 | [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | pending | |
 | [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | pending | |
 | [08-automation-health](steps/phase-6/08-automation-health.md) | pending | |
 | [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 05-scout-dry-run — done (9f30c72)
+- Has: ideas/0001-spice-bazaar (sort, 27), 0002-moving-day (block, 25), 0003-star-garden
+  (merge, 25), 0004-paint-pots (sort, 27): each reviewed by a fresh agent, all pass check
+- Next step uses: `registry.py next` → idea:0001-spice-bazaar.md; ideas.py start; GAME_STEPS brief
+- Run: `python3 tools/ideas.py check`
+- Decision: scout prompt now says templates to use, numbering, slug vs games/, delete failing
+  ideas, no sources or market numbers in the repo (market data used only to pick moods)
+- Open/issue: reviewers flagged sort crowding and generic titles; check does not test slug vs games/
 
 ### 04-stage-runbook — done (f6bfbcb)
 - Has: docs/GAME_STEPS.md (brief..demo sections, pitfalls); tools/stage.py checklist(stage),
@@ -55,14 +64,6 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
   design/idea.md, idea file deleted, REGISTRY rebuilt; advance prompt and README updated
 - Next step uses: stage.py (STAGE_GATES via verify), docs/steps/phase-5/08a..09f for the runbook
 - Run: `python3 tools/ideas.py start idea:<file> [--force]`
-
-### 02-idea-review — done (6d5f034)
-- Has: docs/idea-rubric.md (6 criteria, pass >= 22, none < 3, store_safety >= 4);
-  tools/ideas.py review_line/record/review_problems/idea_hash; check() now needs a
-  passing, current "- Review:" line; README and SCHEDULED scout prompt name the review
-- Next step uses: ideas.check(paths), ideas.fields/template_of/slug_of, newgame.py, registry.build
-- Run: `python3 tools/ideas.py review ideas/<file> record '<json>'`
-- Decision: D-050 idea review gates the queue
 
 ## Tried and dropped
 

@@ -7,3 +7,11 @@
 - Next step uses: ideas.check/fields; review.py brief_hash/record pattern for the idea review
 - Run: `python3 tools/ideas.py check`
 - Decision: an idea's Template must be a built template (sort, block, merge); README updated
+
+### 02-idea-review — done (6d5f034)
+- Has: docs/idea-rubric.md (6 criteria, pass >= 22, none < 3, store_safety >= 4);
+  tools/ideas.py review_line/record/review_problems/idea_hash; check() now needs a
+  passing, current "- Review:" line; README and SCHEDULED scout prompt name the review
+- Next step uses: ideas.check(paths), ideas.fields/template_of/slug_of, newgame.py, registry.build
+- Run: `python3 tools/ideas.py review ideas/<file> record '<json>'`
+- Decision: D-050 idea review gates the queue
