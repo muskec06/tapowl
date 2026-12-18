@@ -1,0 +1,40 @@
+{
+  "note": "Pinned Godot Android plugins (D-015, D-053). Binaries are downloaded to $TAPOWL_CACHE/plugins and checked by sha512; never committed. Upgrade only as an explicit step.",
+  "godot": "4.8-stable",
+  "plugins": {
+    "admob": {
+      "name": "Poing Studios Godot AdMob plugin (Google Mobile Ads with UMP consent)",
+      "version": "v5.1.0",
+      "license": "MIT",
+      "source": "https://github.com/poingstudios/godot-admob-plugin",
+      "files": {
+        "poing-godot-admob-v5.1.0.zip": {
+          "url": "https://github.com/poingstudios/godot-admob-plugin/releases/download/v5.1.0/poing-godot-admob-v5.1.0.zip",
+          "size": 2918625,
+          "sha512": "13e85c2fc83100f830b67f35f17df323a61efd2cb0ba19740d4c7edcf453ffd386a6d0e6497fc85d6974391005c5f17c6fd8db3036f0432a44fcdb1bf0a8d273",
+          "install": {"from": "poing-godot-admob/addons/admob/", "to": "addons/admob/", "skip": ["skills/", "csharp/", "docs/", "ios/"]}
+        },
+        "android-template-v4.8.0.zip": {
+          "url": "https://github.com/poingstudios/godot-admob-plugin/releases/download/v5.1.0/android-template-v4.8.0.zip",
+          "size": 359197,
+          "sha512": "d45bbfb804658da9edeecd901cb21cd774bfb4cfbe818cb9897b2e708adb5b623e582841ca7be6dc240991f99d0f87cf1525b1694788d585fe66890abe034ed1",
+          "install": {"from": "", "to": "addons/admob/android/bin/", "only": ["package.gd", "ads/"]}
+        }
+      }
+    },
+    "billing": {
+      "name": "Godot Google Play Billing plugin",
+      "version": "3.3.0",
+      "license": "MIT",
+      "source": "https://github.com/godot-sdk-integrations/godot-google-play-billing",
+      "files": {
+        "godot-google-play-billing.zip": {
+          "url": "https://github.com/godot-sdk-integrations/godot-google-play-billing/releases/download/3.3.0/godot-google-play-billing.zip",
+          "size": 43050,
+          "sha512": "68bfe3f4bc438a2b774615d6e7bf29d742b6867c1c88d9a7720bffd24eefe54288f15276bbe507dec2f363c3398a15ad5003d19fa53dcb8b8e8daf8d34fe60d8",
+          "install": {"from": "GodotGooglePlayBilling/", "to": "addons/GodotGooglePlayBilling/", "skip": []}
+        }
+      }
+    }
+  }
+}

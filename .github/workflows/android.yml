@@ -46,6 +46,8 @@ jobs:
           key: godot-android-${{ hashFiles('tools/godot-version.json') }}
       - name: Setup Godot and Android templates
         run: tools/setup_godot.sh --android --slim
+      - name: Fetch and verify pinned Android plugins
+        run: python3 tools/plugins.py fetch
       - name: Pinned build-tools and platform (SDK from the runner image)
         run: |
           pin() { python3 -c "import json,sys; print(json.load(open('tools/godot-version.json'))['android'][sys.argv[1]])" "$1"; }
