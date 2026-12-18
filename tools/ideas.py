@@ -1,15 +1,22 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 """Idea queue tools (ideas/README.md).
 
-  check [file...]   check idea files (default: every NNNN-*.md in ideas/); one line per
-                    problem, exit 1 when any file fails
+  check [file...]              check idea files (default: every NNNN-*.md in ideas/);
+                               one line per problem, exit 1 when any file fails
+  review <file> record '<json>' store an independent reviewer's answer
+                               (docs/idea-rubric.md) as the idea's "- Review:" line
+
+The review line is bound to the idea text by a hash, so an edited idea needs a new review.
 """
 
+import datetime
+import json
 import re
 import sys
 from pathlib import Path
 
 import manifest
+from review import brief_hash
 
 ROOT = Path(__file__).resolve().parent.parent
 MAX_LINES = 15
@@ -20,6 +27,84 @@ FIELD = re.compile(r"^-\s*([A-Za-z ]+?):\s*(.*?)\s*$")
 TEMPLATE_WORD = re.compile(r"^([a-z][a-z0-9-]*)")
 # Templates a game can be started from; blank is for pipeline tests only.
 GAME_TEMPLATES = tuple(t for t in manifest.TEMPLATES if t != "blank")
+CRITERIA = ("originality", "template_fit", "hook", "monetization", "scope", "store_safety")
+PASS_TOTAL = 22
+PASS_MIN = 3
+SAFETY_MIN = 4
+REVIEW = re.compile(r"^-\s*Review:\s*(pass|fail) (\d+)/30 \S+ ([0-9a-f]{12})\b.*$", re.M)
+REVIEW_LINE = re.compile(r"^-\s*Review:.*\n?", re.M)
+
+
+class IdeaError(Exception):
+    pass
+
+
+def idea_hash(text):
+    """Hash of the idea without its review line (first 12 hex chars)."""
+    return brief_hash(REVIEW_LINE.sub("", text))[:12]
+
+
+def score_problems(scores):
+    """Missing or out-of-range scores, or a review below the pass line."""
+    missing = [c for c in CRITERIA if c not in scores]
+    if missing:
+        return [f"review misses criteria: {', '.join(missing)}"]
+    bad = [c for c in CRITERIA if not isinstance(scores[c], int) or isinstance(scores[c], bool)
+           or not 1 <= scores[c] <= 5]
+    if bad:
+        return [f"scores must be integers 1..5: {', '.join(bad)}"]
+    out = []
+    total = sum(scores[c] for c in CRITERIA)
+    if total < PASS_TOTAL:
+        out.append(f"score {total}/30 < {PASS_TOTAL}")
+    low = [c for c in CRITERIA if scores[c] < PASS_MIN]
+    if low:
+        out.append(f"below {PASS_MIN}: {', '.join(low)}")
+    if scores["store_safety"] < SAFETY_MIN and "store_safety" not in low:
+        out.append(f"store_safety below {SAFETY_MIN}")
+    return out
+
+
+def review_line(answer, text, today=None):
+    """The "- Review:" line for a reviewer answer (dict or JSON text) on this idea text."""
+    if isinstance(answer, str):
+        try:
+            answer = json.loads(answer)
+        except json.JSONDecodeError as exc:
+            raise IdeaError(f"reviewer answer is not JSON: {exc}") from exc
+    if not isinstance(answer, dict) or not isinstance(answer.get("scores"), dict):
+        raise IdeaError('reviewer answer needs {"scores": {...}, "note": "..."}')
+    scores = answer["scores"]
+    found = score_problems(scores)
+    if found and found[0].startswith(("review misses", "scores must")):
+        raise IdeaError(found[0])
+    total = sum(scores[c] for c in CRITERIA)
+    verdict = "fail" if found else "pass"
+    detail = " ".join(f"{c}={scores[c]}" for c in CRITERIA)
+    date = today or datetime.date.today().isoformat()
+    return f"- Review: {verdict} {total}/30 {date} {idea_hash(text)} ({detail})"
+
+
+def record(path, answer, today=None):
+    """Write (or replace) the review line of an idea file; return the line."""
+    path = Path(path)
+    text = path.read_text(encoding="utf-8")
+    line = review_line(answer, text, today)
+    body = REVIEW_LINE.sub("", text).rstrip("\n")
+    path.write_text(body + "\n" + line + "\n", encoding="utf-8")
+    return line
+
+
+def review_problems(text):
+    """[] when the idea has a passing review that matches its text."""
+    found = REVIEW.search(text)
+    if not found:
+        return ["not reviewed (docs/idea-rubric.md, then ideas.py review <file> record)"]
+    if found.group(3) != idea_hash(text):
+        return ["idea changed after the review; review again"]
+    if found.group(1) != "pass":
+        return [f"review failed ({found.group(2)}/30)"]
+    return []
 
 
 def idea_files(root=ROOT):
@@ -69,6 +154,8 @@ def problems(name, text):
         template = template_of(text)
         if template not in GAME_TEMPLATES:
             out.append(f"template '{template}' is not one of {', '.join(GAME_TEMPLATES)}")
+    if not out:
+        out += review_problems(text)
     return out
 
 
@@ -92,6 +179,14 @@ def check(paths):
 
 def main(argv=None):
     args = sys.argv[1:] if argv is None else argv
+    if len(args) == 4 and args[0] == "review" and args[2] == "record":
+        try:
+            line = record(Path(args[1]), args[3])
+        except (IdeaError, OSError) as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 1
+        print(line)
+        args = ["check", args[1]]
     if not args or args[0] != "check":
         print(__doc__, file=sys.stderr)
         return 2

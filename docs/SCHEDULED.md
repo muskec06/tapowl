@@ -22,7 +22,9 @@ Selection order (implemented by `tools/registry.py next`):
 > In muskec06/tapowl read CLAUDE.md and ideas/README.md, then add 3 to 5 new idea
 > files to ideas/ based on public market data (store charts, public reports). Each
 > idea names the core mechanic, an original theme, which built template it uses (sort,
-> block or merge) and one risk; `python3 tools/ideas.py check` must pass. Do not copy
+> block or merge) and one risk. A fresh reviewer agent given only docs/idea-rubric.md
+> and the idea scores each one; record it with `python3 tools/ideas.py review <file>
+> record '<json>'` and commit only ideas that pass `python3 tools/ideas.py check`. Do not copy
 > names, art or level designs of existing games and do not write notes about specific
 > competitor games. Commit and push to main.
 

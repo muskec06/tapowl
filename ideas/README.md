@@ -11,10 +11,14 @@ oldest file, turns it into a game folder and deletes the idea file in the same c
 - Hook: <why a player keeps going>
 - Monetization fit: <where rewarded video and purchases sit naturally>
 - Risk: <one line>
+- Review: <written by tools/ideas.py review; never by hand>
 ```
 
-`python3 tools/ideas.py check` checks the format (CI runs it; `registry.py next` skips a
-failing idea and says why).
+Before an idea is committed, a fresh reviewer agent that gets only docs/idea-rubric.md
+and the idea file scores it; `python3 tools/ideas.py review <file> record '<json>'`
+writes the Review line, bound to the idea text (edit it and it needs a new review).
+`python3 tools/ideas.py check` checks the format and a passing review (CI runs it;
+`registry.py next` skips a failing idea and says why). Delete an idea that fails review.
 
 Ideas describe mechanics and original themes only. Notes about specific competitor
 games do not belong in this repository (D-006).

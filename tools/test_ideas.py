@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 import contextlib
 import io
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -15,11 +16,26 @@ GOOD = """# Lantern Ferry
 - Monetization fit: rewarded hint when a ferry is stuck
 - Risk: color-only play needs shapes too
 """
+SCORES = {"originality": 4, "template_fit": 5, "hook": 4, "monetization": 4, "scope": 5,
+          "store_safety": 5}
+
+
+def reviewed(text, **scores):
+    line = ideas.review_line({"scores": dict(SCORES, **scores)}, text, "2026-12-18")
+    return text + line + "\n"
+
+
+RAW = GOOD
+GOOD = reviewed(RAW)
 
 
 class ProblemsTest(unittest.TestCase):
     def test_good_idea(self):
         self.assertEqual(ideas.problems("0001-lantern-ferry.md", GOOD), [])
+
+    def test_unreviewed_idea(self):
+        self.assertEqual(ideas.problems("0001-a-b.md", RAW), [
+            "not reviewed (docs/idea-rubric.md, then ideas.py review <file> record)"])
 
     def test_bad_name_and_slug(self):
         self.assertIn("name is not NNNN-<slug>.md", ideas.problems("lantern.md", GOOD))
@@ -29,23 +45,58 @@ class ProblemsTest(unittest.TestCase):
     def test_each_field(self):
         for field in ideas.FIELDS:
             line = next(l for l in GOOD.splitlines() if l.startswith(f"- {field}:"))
-            missing = GOOD.replace(line + "\n", "")
+            missing = RAW.replace(line + "\n", "")
             self.assertIn(f"missing field: {field}", ideas.problems("0001-a-b.md", missing))
-            empty = GOOD.replace(line, f"- {field}:")
+            empty = RAW.replace(line, f"- {field}:")
             self.assertIn(f"empty field: {field}", ideas.problems("0001-a-b.md", empty))
 
     def test_template(self):
         for word in ("racing", "blank"):
             found = ideas.problems("0001-a-b.md", GOOD.replace("Template: sort", f"Template: {word}"))
             self.assertTrue(any(f"template '{word}'" in p for p in found), found)
-        self.assertEqual(ideas.problems("0001-a-b.md", GOOD.replace("Template: sort", "Template: merge (built)")), [])
+        merge = reviewed(RAW.replace("Template: sort", "Template: merge (built)"))
+        self.assertEqual(ideas.problems("0001-a-b.md", merge), [])
         self.assertEqual(ideas.template_of(GOOD), "sort")
 
     def test_title_and_length(self):
         self.assertIn("first line is not '# <working title>'",
                       ideas.problems("0001-a-b.md", GOOD.replace("# Lantern Ferry", "Lantern Ferry")))
         long = GOOD + "".join(f"note {n}\n" for n in range(10))
-        self.assertTrue(any(p.startswith("17 lines") for p in ideas.problems("0001-a-b.md", long)))
+        self.assertTrue(any(p.startswith("18 lines") for p in ideas.problems("0001-a-b.md", long)))
+
+
+class ReviewTest(unittest.TestCase):
+    def test_pass_line(self):
+        self.assertEqual(ideas.score_problems(SCORES), [])
+        self.assertIn("score 21/30 < 22", ideas.score_problems(dict(SCORES, originality=3, template_fit=3, scope=3, store_safety=4)))
+        self.assertIn("below 3: hook", ideas.score_problems(dict(SCORES, hook=2)))
+        self.assertIn("store_safety below 4", ideas.score_problems(dict(SCORES, store_safety=3)))
+
+    def test_failed_review_is_recorded_and_fails_check(self):
+        text = reviewed(RAW, hook=2)
+        self.assertIn("- Review: fail", text)
+        self.assertTrue(ideas.problems("0001-a-b.md", text)[0].startswith("review failed"))
+
+    def test_edit_after_review(self):
+        edited = GOOD.replace("a river town at dusk", "a harbor town at dawn")
+        self.assertEqual(ideas.problems("0001-a-b.md", edited),
+                         ["idea changed after the review; review again"])
+
+    def test_bad_answers(self):
+        for answer in ("not json", "{}", '{"scores": {"hook": 4}}',
+                       '{"scores": {"originality": 9, "template_fit": 5, "hook": 4, '
+                       '"monetization": 4, "scope": 5, "store_safety": 5}}'):
+            with self.assertRaises(ideas.IdeaError):
+                ideas.review_line(answer, RAW)
+
+    def test_record_replaces_line(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "0001-lantern-ferry.md"
+            path.write_text(reviewed(RAW, hook=2))
+            ideas.record(path, {"scores": SCORES}, "2026-12-19")
+            text = path.read_text()
+            self.assertEqual(text.count("- Review:"), 1)
+            self.assertEqual(ideas.problems(path.name, text), [])
 
 
 class CheckTest(unittest.TestCase):
@@ -73,11 +124,14 @@ class CheckTest(unittest.TestCase):
     def test_cli(self):
         good = self.write("0002-good.md")
         bad = self.write("0003-bad.md", "# x\n")
+        raw = self.write("0004-raw.md", RAW)
         out = io.StringIO()
         with contextlib.redirect_stdout(out):
             self.assertEqual(ideas.main(["check", str(good)]), 0)
             self.assertEqual(ideas.main(["check", str(good), str(bad)]), 1)
+            self.assertEqual(ideas.main(["review", str(raw), "record", json.dumps({"scores": SCORES})]), 0)
         self.assertIn("FAIL idea 0003-bad.md: missing field: Mechanic", out.getvalue())
+        self.assertIn("- Review: pass 27/30", raw.read_text())
 
     def test_real_queue_passes(self):
         self.assertEqual(ideas.check(ideas.idea_files()), {})

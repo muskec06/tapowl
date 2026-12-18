@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import ideas
 import manifest
 import registry
 
@@ -40,6 +41,8 @@ class RepoTest(unittest.TestCase):
         text = f"# x\n- Mechanic: m\n- Template: {template}\n"
         if extra:
             text += "- Theme: t\n- Hook: h\n- Monetization fit: f\n- Risk: r\n"
+            scores = dict.fromkeys(ideas.CRITERIA, 4)
+            text += ideas.review_line({"scores": scores}, text, "2026-12-18") + "\n"
         (self.root / "ideas" / name).write_text(text)
 
 
