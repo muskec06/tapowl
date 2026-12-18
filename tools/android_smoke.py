@@ -92,6 +92,12 @@ def problems(log, package, expect_win=True):
     return out
 
 
+def consent_line(log):
+    """The kit's consent result from logcat ("not_required via ump"), or ""."""
+    found = re.findall(r"tapowl-consent: (.+?)\s*$", log, re.M)
+    return found[-1] if found else ""
+
+
 def godot_errors(log):
     """Godot error/warning lines from logcat, minus the known emulator-only ones."""
     lines = [l for l in log.splitlines() if re.search(r"/godot\s*\(", l)]
@@ -188,7 +194,7 @@ def run(game_id, apk, out=None, play=True, root=ROOT):
         found.append("app is not running at the end of the run")
     if plan:
         found += back_problems(log, quit_ok)
-    return {"problems": found,
+    return {"problems": found, "consent": consent_line(log),
             "shots": shots, "screen": [w, h, density]}
 
 
@@ -216,6 +222,8 @@ def main(argv=None):
         status = "FAIL" if result["problems"] else "PASS"
         failed |= bool(result["problems"])
         ok = "started" if args.no_play else "started, level 1 won"
+        if result.get("consent"):
+            ok += f", consent {result['consent']}"
         lines.append(f"{status} android {game_id} {result.get('screen', '')} "
                      f"{'; '.join(result['problems']) or ok}")
         print(lines[-1])

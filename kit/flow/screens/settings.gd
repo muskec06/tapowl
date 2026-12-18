@@ -21,6 +21,11 @@ func _ready() -> void:
 	var lang := UI.button(tr("KIT_LANGUAGE") % tr("KIT_LANG_NAME"),
 			func(): I18n.set_locale(I18n.next_locale()))
 	box.add_child(lang)
+	if has_node("/root/Consent") and get_node("/root/Consent").privacy_options_required():
+		var privacy := UI.button(tr("KIT_PRIVACY_OPTIONS"),
+				func(): get_node("/root/Consent").open_privacy_options())
+		privacy.name = "PrivacyOptions"
+		box.add_child(privacy)
 	box.add_child(UI.button(tr("KIT_BACK"), func(): Flow.back()))
 
 

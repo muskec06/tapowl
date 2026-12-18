@@ -3,6 +3,8 @@
 # godot --headless --path <game project> --script res://addons/tapowl_kit/tests/test_money.gd
 extends SceneTree
 
+const Fakes := preload("res://addons/tapowl_kit/money/fake_providers.gd")
+
 var failures: Array[String] = []
 
 
@@ -27,12 +29,50 @@ func _run() -> void:
 	save.data = save.defaults()
 	save.data.stats.sessions = 1
 
-	check(consent.status() == "unknown", "consent starts unknown")
-	consent.provider.answer = "denied"
-	check(await consent.request() == "denied" and save.data.consent == "denied", "consent saved")
-	check(not consent.personalized(), "denied is not personalized")
-	save.data.consent = "unknown"
-	consent.provider.answer = "granted"
+	consent.reset()
+	check(consent.state == "unknown" and not consent.can_request_ads(), "consent starts unknown")
+	# Not required (outside the EEA): no form, ads allowed, no privacy entry.
+	check(await consent.gather() and consent.state == "not_required", "not required allows ads")
+	check(consent.provider.forms_shown == 0 and not consent.privacy_options_required(),
+			"no form and no privacy options when not required")
+	# Required: the form shows once; the answer is saved; privacy options are offered.
+	var fake: Object = Fakes.FakeConsent.new()
+	fake.geography = "eea"
+	consent.provider = fake
+	consent.reset()
+	check(await consent.gather() and consent.state == "obtained" and fake.forms_shown == 1,
+			"required shows the form once")
+	check(save.data.consent == "obtained" and consent.privacy_options_required(), "saved, privacy")
+	consent.gathered = false
+	check(await consent.gather() and fake.forms_shown == 1, "answered form is not shown again")
+	# Dismissed form: ads stay refused.
+	fake = Fakes.FakeConsent.new()
+	fake.geography = "eea"
+	fake.answer = "required"
+	consent.provider = fake
+	consent.reset()
+	check(not await consent.gather() and consent.state == "required", "dismissed form refuses ads")
+	var before: int = ads.history.size()
+	check(not await ads._show("interstitial", "level_end", 9), "ads refuse without consent")
+	check(ads.history.size() == before + 1 and ads.history.back().get("refused") == "consent"
+			and ads.provider.shown.is_empty(), "no ad request was made")
+	fake.answer = "obtained"
+	check(await consent.open_privacy_options() and consent.state == "obtained"
+			and fake.privacy_opened == 1, "privacy options update the answer")
+	# Errors: a failed update keeps the last saved answer; a failed form refuses.
+	fake.fail_update = true
+	consent.gathered = false
+	check(await consent.gather() and consent.last_error != "", "failed update keeps saved answer")
+	consent.reset()
+	check(not await consent.gather(), "failed update with nothing saved refuses")
+	fake = Fakes.FakeConsent.new()
+	fake.geography = "eea"
+	fake.fail_form = true
+	consent.provider = fake
+	consent.reset()
+	check(not await consent.gather() and consent.last_error == "fake form error", "form error refuses")
+	consent.provider = Fakes.FakeConsent.new()
+	consent.reset()
 
 	analytics.level_start(3)
 	analytics.level_end(3, true, 7)
@@ -60,7 +100,7 @@ func _run() -> void:
 	popup.find_children("*", "Button", true, false)[0].pressed.emit()
 	for i in 4:
 		await process_frame
-	check(rewards == [1] and consent.status() == "granted", "accepted offer rewards once after consent")
+	check(rewards == [1] and consent.state == "not_required", "accepted offer rewards once after consent")
 	ads.provider.fail_next = true
 	popup = ads.offer_rewarded(host, "hint", func(): rewards.append(1))
 	popup.find_children("*", "Button", true, false)[0].pressed.emit()

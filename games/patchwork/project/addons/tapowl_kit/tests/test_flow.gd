@@ -37,8 +37,13 @@ func _run() -> void:
 	check(flow.history == ["menu"], "history after back: %s" % [flow.history])
 	check(flow.back_action() == "quit", "back button in menu quits")
 	if flow.has_screen("settings"):
+		var consent: Node = root.get_node("Consent")
+		consent.privacy_options = true
 		check(await flow.goto("settings"), "goto settings")
 		check(flow.back_action() == "back", "back button in settings goes back")
+		check(current_scene.find_child("PrivacyOptions", true, false) != null,
+				"privacy options entry when UMP requires it")
+		consent.privacy_options = false
 		flow.go_back()
 		while flow.busy or flow.current != "menu":
 			await process_frame

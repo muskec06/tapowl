@@ -50,10 +50,42 @@ class FakeAnalytics:
 
 
 class FakeConsent:
+	## Scripted UMP: geography "not_eea" (no form) or "eea" (form until answered).
+	## answer: the status the form leaves ("obtained", or "required" when dismissed).
 	extends RefCounted
 	var name := "fake"
-	var answer := "granted"
+	var geography := "not_eea"
+	var answer := "obtained"
+	var fail_update := false
+	var fail_form := false
+	var forms_shown := 0
+	var privacy_opened := 0
+	var _answered := ""
 
-	func request(tree: SceneTree) -> String:
+	func status() -> String:
+		if geography != "eea":
+			return "not_required"
+		return _answered if _answered != "" else "required"
+
+	func privacy_options_required() -> bool:
+		return geography == "eea"
+
+	func update(tree: SceneTree) -> Dictionary:
 		await tree.process_frame
-		return answer
+		if fail_update:
+			return {"ok": false, "error": "fake update error"}
+		return {"ok": true, "status": status()}
+
+	func show_form(tree: SceneTree) -> Dictionary:
+		await tree.process_frame
+		forms_shown += 1
+		if fail_form:
+			return {"ok": false, "error": "fake form error", "status": status()}
+		_answered = answer
+		return {"ok": true, "status": status()}
+
+	func show_privacy_options(tree: SceneTree) -> bool:
+		await tree.process_frame
+		privacy_opened += 1
+		_answered = answer
+		return true

@@ -125,6 +125,17 @@ def uses_plugins(data):
     return (data.get("release") or {}).get("android_plugins") is True
 
 
+# UMP debug geography for emulator builds (the CI smoke runs "outside the EEA").
+DEBUG_GEOGRAPHY = "not_eea"
+
+
+def emulator_consent(project_godot):
+    """Set the kit's UMP debug geography in a project copy (emulator builds only)."""
+    text = Path(project_godot).read_text(encoding="utf-8").rstrip("\n")
+    Path(project_godot).write_text(
+        f'{text}\n\n[tapowl]\n\nconsent/debug_geography="{DEBUG_GEOGRAPHY}"\n', encoding="utf-8")
+
+
 def preset_text(data, abis=DEFAULT_ABIS, aab=False, keystore=None, gradle=False):
     """export_presets.cfg with one Android preset for the game manifest `data`.
     aab: gradle build with the App Bundle format (export_format 1).
@@ -270,6 +281,8 @@ def export(game_id, out=None, root=ROOT, abis=DEFAULT_ABIS, release=False, log=N
                 installed = plugins.install(project, log=lambda _: None)
             except (plugins.PluginError, OSError) as exc:
                 raise ExportError(f"plugins: {exc}") from None
+            if list(abis) == ["x86_64"]:
+                emulator_consent(project / "project.godot")
         editor_settings(Path(tmp) / "config")
         env = {"XDG_CONFIG_HOME": str(Path(tmp) / "config"), **template_env}
         mode = "--export-release" if release else "--export-debug"

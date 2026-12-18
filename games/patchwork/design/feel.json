@@ -2,59 +2,59 @@
   "schema": 1,
   "date": "2026-12-18",
   "reviewer": "independent agent: checklist, screenshots and events.md only",
-  "project_sha256": "0287c450a973fb33d89ec978d14c6ed093a5b8152ae941812d69f96c65c80414",
+  "project_sha256": "74587400a64da5488f0fc137fc2d5a30e96e0989b1864e00b920d69c0f9cdf4b",
   "items": {
     "press_feedback": {
       "ok": true,
-      "note": "All 10 UI buttons use TapButton (tap sound, light haptic, scale tween) and piece/cell taps play tap with a light haptic."
+      "note": "All 10 UI buttons use TapButton (tap sound, light haptic, scale tween), and board/piece taps call Audio.play(\"tap\") with Feel.haptic."
     },
     "move_motion": {
       "ok": true,
-      "note": "Placing a piece pops the changed cells (Feel.pop), squashes the selected piece and bounces cells on undo/hint."
+      "note": "Moves call Feel.pop on the changed cells, Feel.squash on the selected piece or board, and Feel.bounce on placed cells."
     },
     "completion_burst": {
       "ok": true,
-      "note": "Filling the square plays pop, pops each cell and fires a Feel.particles burst at the board center."
+      "note": "level.gd:395-401 plays \"pop\", pops each completed cell and fires Feel.particles(\"burst\") at the board center."
     },
     "win_celebration": {
       "ok": true,
-      "note": "Win fires confetti, heavy haptic and a success sound, then a result screen 'Square sewn!' with three popping stars and a move count."
+      "note": "A win fires confetti particles, a heavy haptic and the \"success\" sound; the result screen shows 'Square sewn!', three popping stars, the move count and Next/Menu buttons."
     },
     "fail_feedback": {
       "ok": true,
-      "note": "Wrong taps shake the tray or target cell with a soft tap sound and medium haptic, and a failed level gets a screen shake and fail sound."
+      "note": "Wrong actions call Feel.shake on the tray or cell with a tap sound and a medium haptic, and a failed level gets screen_shake plus the \"fail\" sound."
     },
     "sound_events": {
       "ok": true,
-      "note": "Tap uses 'tap', a move uses 'tap'/'pop', a win uses 'success' and a fail uses 'fail'."
+      "note": "Tap uses \"tap\", a move or completed square uses \"tap\"/\"pop\", a win uses \"success\" and a failure uses \"fail\"."
     },
     "haptics": {
       "ok": true,
-      "note": "Light haptics on taps and placements, medium on wrong actions and heavy on win and fail."
+      "note": "Light, medium and heavy Feel.haptic calls accompany taps, errors and the win/fail outcomes."
     },
     "reduce_motion": {
       "ok": true,
-      "note": "Every shake, bounce, pop, squash, drift and breathe goes through kit Feel calls; only TapButton's small press-scale tween lives outside Feel, and that is kit code."
+      "note": "Every shake, bounce, pop, squash, breathe and drift goes through a kit Feel call; no raw tweens appear in the game scenes."
     },
     "glanceable": {
       "ok": true,
-      "note": "The 3x2 board with dashed empty slots, the filled patches, the tray pieces and the arrow are all readable at 390x844, though the tray pieces are small."
+      "note": "The 2x3 quilt board with dashed empty slots, the filled patches and the piece tray are clear and uncluttered at 390x844."
     },
     "shape_coding": {
       "ok": true,
-      "note": "The pieces differ in footprint (a 1x2 strip vs a 2x2 block) and in pattern (dots vs diagonal hatching), not only in red vs teal."
+      "note": "Pieces differ in footprint (1x2 vs 2x2) and in pattern (dotted red vs striped teal), not only in color."
     },
     "palette": {
       "ok": true,
-      "note": "The menu, level and result screens share the cream linen background, rust buttons, brown text and amber accents."
+      "note": "Menu, level and result share the cream linen background, rust-red buttons and dark brown text."
     },
     "clear_next": {
       "ok": true,
-      "note": "The menu has a prominent Play button, the level has an instruction line plus a pointing arrow, and the result screen leads with Next."
+      "note": "The menu has a prominent Play button, the level has an arrow pointer with 'Tap what the arrow points at.', and the result has Next."
     },
     "idle_life": {
       "ok": true,
-      "note": "The hint arrow drifts and the suggested piece breathes while the player waits."
+      "note": "The hint pointer drifts (Feel.drift) and the selectable piece breathes (Feel.breathe) while the player waits."
     }
   }
 }

@@ -44,6 +44,14 @@ class PresetTest(unittest.TestCase):
         with self.assertRaises(export_android.ExportError):
             export_android.parse_sizes("garbage")
 
+    def test_emulator_consent_setting(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pg = Path(tmp) / "project.godot"
+            pg.write_text("config_version=5\n")
+            export_android.emulator_consent(pg)
+            self.assertTrue(pg.read_text().endswith(
+                '[tapowl]\n\nconsent/debug_geography="not_eea"\n'))
+
     def test_plugin_candidates_use_gradle_apk(self):
         self.assertFalse(export_android.uses_plugins(DATA))
         self.assertTrue(export_android.uses_plugins({**DATA, "release": {"android_plugins": True}}))

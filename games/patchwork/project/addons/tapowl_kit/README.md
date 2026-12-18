@@ -58,7 +58,11 @@ inside a scaffolded game (tools/test_kit.py).
     rewarded placements are free without a popup and no interstitial runs (D-051).
   - `Iap`: `products`, `await buy(id)`, `await restore()`, `owns(id)`, `is_payer()`,
     signal `purchased(id)`. `Analytics`: `event()`, `level_start()`, `level_end()`.
-    `Consent`: `status()`, `await request()`, `personalized()`.
+    `Consent`: `await gather()` once per session (boot starts it; UMP form when
+    required), `can_request_ads()`, `privacy_options_required()` (settings shows "Privacy
+    options"), `await open_privacy_options()`, `state`. Ads refuses every request until
+    consent allows it. Provider: UMP (`money/ump_provider.gd`) when the AdMob plugin's
+    Android singletons exist (store candidates), else the scripted `FakeConsent`.
 - `bridge/ads_replay.gd`: 30-level first-session replay printing the ad history (monetization gate).
 - `ui/safe_area.gd`: MarginContainer from `DisplayServer.get_display_safe_area()`.
 

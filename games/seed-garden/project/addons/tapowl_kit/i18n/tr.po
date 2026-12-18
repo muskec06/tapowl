@@ -18,6 +18,9 @@ msgstr "Türkçe"
 msgid "KIT_LANGUAGE"
 msgstr "Dil: %s"
 
+msgid "KIT_PRIVACY_OPTIONS"
+msgstr "Gizlilik seçenekleri"
+
 msgid "KIT_SOUND_ON"
 msgstr "Ses: açık"
 

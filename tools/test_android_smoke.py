@@ -49,6 +49,12 @@ class SmokeTest(unittest.TestCase):
         self.assertIn("did not start", smoke.problems("", PKG, expect_win=False)[0])
 
 
+    def test_consent_line(self):
+        log = ("I/godot   ( 1): tapowl-consent: unknown via ump (error: timed out)\n"
+               "I/godot   ( 1): tapowl-consent: not_required via ump\n")
+        self.assertEqual(smoke.consent_line(log), "not_required via ump")
+        self.assertEqual(smoke.consent_line("nothing"), "")
+
     def test_back_problems(self):
         log = "I/godot ( 1): TAPOWL back menu\nI/godot ( 1): TAPOWL back quit\n"
         self.assertEqual(smoke.back_problems(log, True), [])

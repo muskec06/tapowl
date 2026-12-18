@@ -18,6 +18,9 @@ msgstr "English"
 msgid "KIT_LANGUAGE"
 msgstr "Language: %s"
 
+msgid "KIT_PRIVACY_OPTIONS"
+msgstr "Privacy options"
+
 msgid "KIT_SOUND_ON"
 msgstr "Sound: on"
 

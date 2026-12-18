@@ -94,8 +94,12 @@ func _rewarded(placement: String, on_reward: Callable) -> void:
 
 func _show(kind: String, placement: String, level: int) -> bool:
 	var consent := get_node_or_null("/root/Consent")
-	if consent != null:
-		await consent.request()
+	if consent != null and not await consent.gather():
+		# No ad request without consent where it is required (PROJECT.md §8).
+		history.append({"kind": kind, "placement": placement, "level": level,
+				"t": snappedf(clock.call(), 0.1), "ok": false, "payer": false,
+				"refused": "consent"})
+		return false
 	var ok: bool = await provider.show(kind, placement, get_tree())
 	history.append({"kind": kind, "placement": placement, "level": level,
 			"t": snappedf(clock.call(), 0.1), "ok": ok,
