@@ -31,11 +31,24 @@ func rewarded_placements() -> Array:
 	return config.get("rewarded", [])
 
 
+## Demo builds (web demo, Android before a real provider) run the fake provider outside
+## the editor: no ad can be shown, so rewarded placements are free and nothing asks
+## "watch a video?" (D-051). Tests and bots run in the editor and keep the popup.
+func demo_mode() -> bool:
+	return provider.name == "fake" and not OS.has_feature("editor")
+
+
 ## Asks "watch a video?" in a popup; on Watch shows a rewarded ad and calls on_reward
-## when it completes. Returns the popup (null if the placement is not configured).
+## when it completes. Returns the popup (null if the placement is not configured, or in
+## demo mode, where the reward is given at once).
 func offer_rewarded(parent: Node, placement: String, on_reward: Callable) -> Control:
 	if not rewarded_placements().has(placement):
 		push_warning("ads: rewarded placement %s not in monetization.json" % placement)
+		return null
+	if demo_mode():
+		history.append({"kind": "rewarded", "placement": placement, "level": -1,
+				"t": snappedf(clock.call(), 0.1), "ok": true, "payer": false, "demo": true})
+		on_reward.call_deferred()
 		return null
 	var ui := get_node("/root/UI")
 	return ui.popup(parent, tr("KIT_AD_OFFER"), tr("KIT_AD_REWARD_" + placement.to_upper()), [
@@ -46,6 +59,8 @@ func offer_rewarded(parent: Node, placement: String, on_reward: Callable) -> Con
 
 ## Call when a level ends; shows an interstitial when the rules allow. Returns shown.
 func on_level_end(level: int) -> bool:
+	if demo_mode():
+		return false
 	var reason := interstitial_block(level)
 	if reason != "":
 		return false
