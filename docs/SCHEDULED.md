@@ -1,7 +1,8 @@
 # Scheduled tasks
 
 Prompts for the scheduled sessions (created in phase-6/07 with the user's approval; each
-fires a fresh cloud session on this repository, no connectors):
+fires a fresh cloud session, no connectors; the repository muskec06/tapowl must be
+attached in each task's settings, or the run cannot push):
 - "tapowl advance (daily)": every day at 03:23 UTC.
 - "tapowl scout (weekly)": Mondays at 01:47 UTC.
 A change to a prompt here must also be made in the scheduled task itself. Each run starts a fresh session with no memory, so each prompt

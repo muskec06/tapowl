@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-6/07-scheduled-tasks
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-6/08-automation-health
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-6-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
@@ -36,19 +36,19 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | done | f6bfbcb |
 | [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | done | 9f30c72 |
 | [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | done | 59d8060 |
-| [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | partial | a8683eb |
+| [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | done | 4313778 |
 | [08-automation-health](steps/phase-6/08-automation-health.md) | pending | |
 | [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
 
-### 07-scheduled-tasks — partial (a8683eb)
+### 07-scheduled-tasks — done (4313778)
 - Has: scheduled tasks "tapowl advance (daily)" 03:23 UTC and "tapowl scout (weekly)"
-  Mon 01:47 UTC (user approved; fresh session per run); prompts recorded in docs/SCHEDULED.md
-- Open/issue: the test fire of advance got no repository access (push 403, no GitHub API);
-  the scheduled task needs muskec06/tapowl added as its repository, which only the user can do
-- Remaining: user adds the repository to both scheduled tasks; fire advance again; check
-  its commit and CI; mark 07 done
+  Mon 01:47 UTC (user approved; fresh session per run, repository muskec06/tapowl attached
+  by the user); prompts in docs/SCHEDULED.md
+- Proof: hand-fired advance pushed 4313778 (spice-bazaar greybox → content), CI green
+- Next step uses: git log of scheduled commits, gh api actions runs (read-only)
+- Decision: a scheduled task gets its repository in the task settings (only the user can set it)
 
 ### 06-advance-dry-run — done (59d8060)
 - Has: games/spice-bazaar (sort) from ideas/0001 via registry next + ideas.py start; brief
