@@ -3,9 +3,9 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-7/02c-plugin-size
-**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-18-phase-6-final.md
+**Next step:** phase-7/03-consent
+**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-18-phase-7-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5, 6 (tables in docs/history/phase-0.md … phase-6.md; 4/06 open)
 
 ## Phases
@@ -33,7 +33,7 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [01-release-plan](steps/phase-7/01-release-plan.md) | done | 0ea4349 |
 | [02a-android-plugins-pin](steps/phase-7/02a-android-plugins-pin.md) | done | 5a4ca22 |
 | [02b-android-plugins-build](steps/phase-7/02b-android-plugins-build.md) | done | 7892c3b |
-| [02c-plugin-size](steps/phase-7/02c-plugin-size.md) | pending | |
+| [02c-plugin-size](steps/phase-7/02c-plugin-size.md) | done | add0a74 |
 | [03-consent](steps/phase-7/03-consent.md) | pending | |
 | [04-ads-provider](steps/phase-7/04-ads-provider.md) | pending | |
 | [05-billing-provider](steps/phase-7/05-billing-provider.md) | pending | |
@@ -43,6 +43,12 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 02c-plugin-size — done (add0a74)
+- Has: tools/size.py BUDGETS android_download 25 MB; patchwork game.json `size` (22.8 MB max ABI download, AAB 32.1 MB)
+- Next step uses: kit money interfaces (consent.gd) and the AdMob plugin's UMP API, still behind fake providers
+- Run: `python3 tools/size.py patchwork --android apk/sizes.json aab/sizes.json --record` (sizes.json from CI artifacts)
+- Decision: D-055 (user approved the wider budget; no R8 for now)
 
 ### 02b-android-plugins-build — done (7892c3b, f12e834)
 - Has: export_android.py (uses_plugins, preset_text gradle=), plugins.py (install, enable_editor_plugins, MARKERS), stage.py candidate, manifest `release.android_plugins`; patchwork is the candidate; test_plugins CandidateExportTest (.pck export, no SDK)
@@ -58,15 +64,6 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Run: `python3 tools/plugins.py check && python3 tools/plugins.py fetch`
 - Decision: D-053 (plugins and versions); 02 split into 02a/02b. Admob Android libs come from the plugin's own release (android-template-v<godot>.zip), only `ads/` is installed (no mediation adapters)
 - Open/issue: admob addon also ships editor assets (donate logos); 02b may add them to `skip`
-
-### 01-release-plan — done (0ea4349)
-- Has: docs/RELEASE.md (candidate, who does what, GitHub Secrets names, rules);
-  tools/stage.py release(id, root, confirmed, today) and `release --confirmed-by-user`
-  (demo only, all gates must pass); patchwork STATUS "Needs the user" for accounts
-- Next step uses: tools/export_android.py (gradle AAB build), tools/size.py, kit money
-- Run: `python3 tools/stage.py patchwork todo --no-gates`
-- Decision: D-052 first candidate patchwork (user); release only through the confirmed command
-- Open/issue: Play Console / AdMob accounts not confirmed yet (04-08 wait; 02, 03 can run)
 
 
 ## Tried and dropped
