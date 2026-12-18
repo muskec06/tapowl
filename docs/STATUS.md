@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-5/09f-merge-demo
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-5/10-phase-6-plan
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-17-phase-5-interim-4.md
 **Completed phases:** 0, 1, 2, 3, 4 (tables in docs/history/phase-0.md … phase-4.md; 4/06 open)
 
@@ -48,10 +48,16 @@ user (external/paid services) and runs when the user decides.
 | [09c-merge-content](steps/phase-5/09c-merge-content.md) | done | 6a974bd |
 | [09d-merge-polish](steps/phase-5/09d-merge-polish.md) | done | fa88de4 |
 | [09e-merge-verified](steps/phase-5/09e-merge-verified.md) | done | 1624a3a |
-| [09f-merge-demo](steps/phase-5/09f-merge-demo.md) | pending |  |
+| [09f-merge-demo](steps/phase-5/09f-merge-demo.md) | done | d4a2020 |
 | [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 09f-merge-demo — done (d4a2020)
+- Has: seed-garden Pages demo (web_play --url won level 1) and Android CI green (APK/AAB,
+  emulator level 1 won); no code change in this step
+- Next step uses: docs/steps/phase-5/10-phase-6-plan.md; PROJECT.md phase 6 section
+- Run: `python3 tools/web_play.py seed-garden --url https://muskec06.github.io/tapowl/seed-garden/`
 
 ### 09e-merge-verified — done (1624a3a)
 - Has: games/seed-garden store/listing.json EN/TR, 4 store screenshots (0.33 MB); 14/14 gates; stage demo
@@ -64,12 +70,6 @@ user (external/paid services) and runs when the user decides.
   OGG sounds, design/feel.json 13/13; stage verified
 - Next step uses: tools/store.py seed-garden init|shots|check; stage.py advance
 - Run: `python3 tools/verify.py seed-garden --stage`
-
-### 09c-merge-content — done (6a974bd)
-- Has: games/seed-garden themed EN/TR, intro_key(level), menu garden row (rules/garden.gd);
-  stage polish; interim report 4
-- Next step uses: tools/asset_add.py authored-svg + synth; tools/feel.py; design/style.json
-- Run: `python3 tools/stage.py seed-garden advance`
 
 ## Tried and dropped
 

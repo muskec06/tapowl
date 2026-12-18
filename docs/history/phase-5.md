@@ -108,3 +108,9 @@
 - Next step uses: level.gd intro line (as patchwork intro_key), menu meta view (as patchwork menu.gd)
 - Run: `python3 tools/levels.py seed-garden --dump 30`
 - Open/issue: goals reach stage 5 only; stages 6-9 are a bonus beyond the goal
+
+### 09c-merge-content — done (6a974bd)
+- Has: games/seed-garden themed EN/TR, intro_key(level), menu garden row (rules/garden.gd);
+  stage polish; interim report 4
+- Next step uses: tools/asset_add.py authored-svg + synth; tools/feel.py; design/style.json
+- Run: `python3 tools/stage.py seed-garden advance`

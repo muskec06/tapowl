@@ -22,3 +22,12 @@
 - Next step: content (09c): themed EN/TR, intro lines, garden meta on the menu
 
 ## Tried and dropped
+
+### content — phase-5/09c (6a974bd)
+- Text: EN/TR themed (plants, water, seed bag), TR title "Tohum Bahçesi"; intro lines
+  TUTORIAL (1), BAG_INTRO (3), STONES_INTRO (10), TIGHT_INTRO (26) via level.gd intro_key()
+- Menu: garden row of 10 plots, a won level shows its goal plant (rules/garden.gd
+  GOAL_STAGES, checked against the generator in tests/test_rules.gd); "Rows in bloom: n"
+- level.gd: static make_tile/paint/load_colors shared with the menu
+- Gates: content set pass; input/readability/onboarding also pass; stage polish
+- Next step: polish (09d): plant art 1-9, soil/frame/stone art, palette, OGG, feel review
