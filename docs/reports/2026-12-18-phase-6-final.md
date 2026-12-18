@@ -10,7 +10,7 @@ Phase 7 (release) is planned in 9 steps; most start with a question to the user.
 ## Done since the last report
 | Step | Result | Commit |
 | --- | --- | --- |
-| 09-phase-7-plan | docs/steps/phase-7/01..09, Phase 7 table, this report | HASH9 |
+| 09-phase-7-plan | docs/steps/phase-7/01..09, Phase 7 table, this report | 2cb3f78 |
 
 ## Numbers
 - Steps: 9/9 in phase 6 (07 needed the user to attach the repository to the tasks)

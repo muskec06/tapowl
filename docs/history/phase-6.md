@@ -16,7 +16,7 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | done | 59d8060 |
 | [07-scheduled-tasks](steps/phase-6/07-scheduled-tasks.md) | done | 4313778 |
 | [08-automation-health](steps/phase-6/08-automation-health.md) | done | 81bb17a |
-| [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | done | HASH9 |
+| [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | done | 2cb3f78 |
 
 ## Handoff notes
 

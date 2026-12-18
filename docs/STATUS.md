@@ -42,7 +42,7 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 
 ## Latest handoff notes
 
-### 09-phase-7-plan — done (HASH9)
+### 09-phase-7-plan — done (2cb3f78)
 - Has: docs/steps/phase-7/01..09 (release plan, Android plugins, UMP consent, AdMob and
   Play Billing providers, signing, privacy, closed test, Phase 8 plan); Phase 6 table in
   docs/history/phase-6.md; docs/reports/2026-12-18-phase-6-final.md
