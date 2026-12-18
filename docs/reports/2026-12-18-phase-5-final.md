@@ -12,7 +12,7 @@ Phase 6 (automation) is planned in 9 steps.
 | 09d-merge-polish | plant art 1-9, soil/frame/stone/grass, OGG sounds, feel 13/13 | fa88de4 |
 | 09e-merge-verified | store listing EN/TR, 4 screenshots, 14/14 gates, stage demo | 1624a3a |
 | 09f-merge-demo | Pages demo won by web_play; APK/AAB and emulator green | d4a2020 |
-| 10-phase-6-plan | docs/steps/phase-6/01..09, Phase 6 table, this report | (this push) |
+| 10-phase-6-plan | docs/steps/phase-6/01..09, Phase 6 table, this report | eaf117e |
 
 ## Numbers
 - Steps: 20/20 in phase 5 (08 and 09 split into a..f, one stage per session)

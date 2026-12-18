@@ -42,7 +42,7 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 
 ## Latest handoff notes
 
-### 10-phase-6-plan — done (HASH10)
+### 10-phase-6-plan — done (eaf117e)
 - Has: docs/steps/phase-6/01..09 (idea check, idea review, idea to game, stage runbook,
   scout and advance dry runs, scheduled tasks, automation health, Phase 7 plan); Phase 5
   table in docs/history/phase-5.md; docs/reports/2026-12-18-phase-5-final.md

@@ -25,7 +25,7 @@ user (external/paid services) and runs when the user decides.
 | [09d-merge-polish](steps/phase-5/09d-merge-polish.md) | done | fa88de4 |
 | [09e-merge-verified](steps/phase-5/09e-merge-verified.md) | done | 1624a3a |
 | [09f-merge-demo](steps/phase-5/09f-merge-demo.md) | done | d4a2020 |
-| [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | done | HASH10 |
+| [10-phase-6-plan](steps/phase-5/10-phase-6-plan.md) | done | eaf117e |
 
 ## Handoff notes
 
