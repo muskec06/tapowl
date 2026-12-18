@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-6/03-idea-to-game
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-6/04-stage-runbook
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-5-final.md
 **Completed phases:** 0, 1, 2, 3, 4, 5 (tables in docs/history/phase-0.md … phase-5.md; 4/06 open)
 
@@ -32,7 +32,7 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | --- | --- | --- |
 | [01-idea-check](steps/phase-6/01-idea-check.md) | done | c774465 |
 | [02-idea-review](steps/phase-6/02-idea-review.md) | done | 6d5f034 |
-| [03-idea-to-game](steps/phase-6/03-idea-to-game.md) | pending | |
+| [03-idea-to-game](steps/phase-6/03-idea-to-game.md) | done | 8b3fd1d |
 | [04-stage-runbook](steps/phase-6/04-stage-runbook.md) | pending | |
 | [05-scout-dry-run](steps/phase-6/05-scout-dry-run.md) | pending | |
 | [06-advance-dry-run](steps/phase-6/06-advance-dry-run.md) | pending | |
@@ -41,6 +41,13 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 | [09-phase-7-plan](steps/phase-6/09-phase-7-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 03-idea-to-game — done (8b3fd1d)
+- Has: tools/ideas.py start(path, root, force, today), resolve("idea:<file>"), title_of;
+  registry.blocked_template(games) (D-016, shared with pick_next); game gets
+  design/idea.md, idea file deleted, REGISTRY rebuilt; advance prompt and README updated
+- Next step uses: stage.py (STAGE_GATES via verify), docs/steps/phase-5/08a..09f for the runbook
+- Run: `python3 tools/ideas.py start idea:<file> [--force]`
 
 ### 02-idea-review — done (6d5f034)
 - Has: docs/idea-rubric.md (6 criteria, pass >= 22, none < 3, store_safety >= 4);
@@ -57,14 +64,6 @@ from an idea; the scheduled tasks are created only after dry runs and the user's
 - Next step uses: ideas.check/fields; review.py brief_hash/record pattern for the idea review
 - Run: `python3 tools/ideas.py check`
 - Decision: an idea's Template must be a built template (sort, block, merge); README updated
-
-### 10-phase-6-plan — done (eaf117e)
-- Has: docs/steps/phase-6/01..09 (idea check, idea review, idea to game, stage runbook,
-  scout and advance dry runs, scheduled tasks, automation health, Phase 7 plan); Phase 5
-  table in docs/history/phase-5.md; docs/reports/2026-12-18-phase-5-final.md
-- Next step uses: ideas/README.md format, tools/registry.py (list_ideas, pick_next), manifest.TEMPLATES
-- Run: `python3 tools/progress.py`
-- Open/issue: 07 asks the user first (scheduled runs use plan quota, unattended push)
 
 ## Tried and dropped
 

@@ -162,3 +162,11 @@ user (external/paid services) and runs when the user decides.
   emulator level 1 won); no code change in this step
 - Next step uses: docs/steps/phase-5/10-phase-6-plan.md; PROJECT.md phase 6 section
 - Run: `python3 tools/web_play.py seed-garden --url https://muskec06.github.io/tapowl/seed-garden/`
+
+### 10-phase-6-plan — done (eaf117e)
+- Has: docs/steps/phase-6/01..09 (idea check, idea review, idea to game, stage runbook,
+  scout and advance dry runs, scheduled tasks, automation health, Phase 7 plan); Phase 5
+  table in docs/history/phase-5.md; docs/reports/2026-12-18-phase-5-final.md
+- Next step uses: ideas/README.md format, tools/registry.py (list_ideas, pick_next), manifest.TEMPLATES
+- Run: `python3 tools/progress.py`
+- Open/issue: 07 asks the user first (scheduled runs use plan quota, unattended push)
