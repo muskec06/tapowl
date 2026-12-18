@@ -2,14 +2,17 @@
 """Advance a game to its next stage when the current stage's gates pass.
 
 Usage: python3 tools/stage.py <id> advance
+       python3 tools/stage.py <id> todo [--no-gates]
 Runs verify with the gates of the current stage (recording results in game.json); on
 success sets the next stage and updated date, marks the stage done in the game's
 STATUS.md and regenerates games/REGISTRY.md. demo → release is the user's decision
-and is never done here.
+and is never done here. `todo` prints the current stage's section of docs/GAME_STEPS.md
+and the gates the next advance would fail, changing nothing.
 """
 import argparse
 import datetime
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -19,6 +22,7 @@ import verify
 
 ROOT = Path(__file__).resolve().parent.parent
 MANUAL = {"demo"}  # leaving these stages needs the user (store release)
+RUNBOOK = Path("docs") / "GAME_STEPS.md"
 
 
 class StageError(Exception):
@@ -55,12 +59,44 @@ def advance(game_id, root=ROOT, today=None, out=sys.stdout):
     return nxt
 
 
+def checklist(stage, root=ROOT):
+    """The `## <stage>` section of docs/GAME_STEPS.md (without its heading)."""
+    text = (Path(root) / RUNBOOK).read_text(encoding="utf-8")
+    found = re.search(rf"^## {re.escape(stage)}\s*\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+    if not found:
+        raise StageError(f"{RUNBOOK} has no section for stage {stage}")
+    return found.group(1).strip()
+
+
+def todo(game_id, root=ROOT, run_gates=True, out=sys.stdout):
+    """Print the stage checklist and, when run_gates, the failing gates; return them."""
+    root = Path(root)
+    data = manifest.load(root / "games" / game_id / "game.json")
+    stage = data["stage"]
+    print(f"{game_id}: stage {stage}, state {data['state']}", file=out)
+    print(checklist(stage, ROOT if not (root / RUNBOOK).exists() else root), file=out)
+    if not run_gates:
+        return []
+    if stage in MANUAL or stage == manifest.STAGES[-1]:
+        print(f"{stage}: next stage is the user's decision; no gates to run", file=out)
+        return []
+    print(f"gates for advance: {', '.join(verify.STAGE_GATES[stage])}", file=out)
+    results = verify.verify(game_id, verify.STAGE_GATES[stage], root=root, record=False, out=out)
+    failed = [g for g, r in results.items() if r != "pass"]
+    print(f"still failing: {', '.join(failed) or 'none (ready to advance)'}", file=out)
+    return failed
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("id")
-    parser.add_argument("action", choices=("advance",))
+    parser.add_argument("action", choices=("advance", "todo"))
+    parser.add_argument("--no-gates", action="store_true", help="todo: checklist only")
     args = parser.parse_args(argv)
     try:
+        if args.action == "todo":
+            todo(args.id, run_gates=not args.no_gates)
+            return 0
         nxt = advance(args.id)
     except (StageError, manifest.ManifestError, OSError) as exc:
         print(f"error: {exc}", file=sys.stderr)

@@ -94,5 +94,48 @@ class ReviewTest(unittest.TestCase):
         self.assertIn("user's decision", str(ctx.exception))
 
 
+class TodoTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.root = Path(self.tmp.name)
+        (self.root / "games").mkdir()
+        self.game = newgame.create("todo-game", "Todo Game", "blank", root=self.root,
+                                   today="2026-12-18")
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def test_runbook_has_every_stage(self):
+        for name in manifest.STAGES[:manifest.STAGES.index("demo") + 1]:
+            self.assertTrue(stage.checklist(name), name)
+        with self.assertRaises(stage.StageError):
+            stage.checklist("release")
+
+    def test_todo_lists_failing_gates_without_changes(self):
+        before = (self.game / "game.json").read_text()
+        out = io.StringIO()
+        failed = stage.todo("todo-game", root=self.root, out=out)
+        self.assertEqual(failed, ["brief"])
+        text = out.getvalue()
+        self.assertIn("todo-game: stage brief", text)
+        self.assertIn("design/brief.md", text)
+        self.assertIn("still failing: brief", text)
+        self.assertEqual((self.game / "game.json").read_text(), before)
+        fill_brief(self.game)
+        review.record(self.game, GOOD)
+        self.assertEqual(stage.todo("todo-game", root=self.root, out=io.StringIO()), [])
+
+    def test_todo_at_each_stage_checklist_only(self):
+        path = self.game / "game.json"
+        for name in ("greybox", "content", "polish", "verified", "demo"):
+            data = json.loads(path.read_text())
+            data["stage"] = name
+            path.write_text(json.dumps(data))
+            out = io.StringIO()
+            self.assertEqual(stage.todo("todo-game", root=self.root, run_gates=False, out=out), [])
+            self.assertIn(f"stage {name}", out.getvalue())
+            self.assertIn("Gates:" if name != "demo" else "user's decision", out.getvalue())
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -43,7 +43,7 @@ end to end, see below).
 1. docs/STATUS.md — next step and latest handoff notes
 2. docs/DECISIONS.md — lasting decisions
 3. docs/steps/<phase>/<NN>-*.md — the step definition (platform step), or
-   games/<id>/STATUS.md (game step)
+   games/<id>/STATUS.md plus docs/GAME_STEPS.md (game step)
 4. Code files named in the handoff note and the files you will touch
 Do not read docs/PROJECT.md end to end; grep the section you need. Do not scan the repo.
 Do not read other games' folders.
