@@ -29,6 +29,8 @@ jobs:
         run: python3 tools/ideas.py check
       - name: Plugin pins check
         run: python3 tools/plugins.py check
+      - name: Privacy pages and data safety check
+        run: python3 tools/privacy.py check
 
   godot:
     runs-on: ubuntu-latest

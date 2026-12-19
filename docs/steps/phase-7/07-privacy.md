@@ -15,4 +15,8 @@ match what the build actually does.
 
 **Done when:** pages live for the candidate; store gate updated; tests green; pushed.
 
+**Done (2026-12-19):** tools/privacy.py (render, write, problems, DATA_SAFETY), pages in
+build_site and linked from the index, store gate + CI check, RELEASE.md data safety table.
+Publisher and contact chosen by the user; wording still open for the user's review.
+
 **Out of scope:** store upload (08).

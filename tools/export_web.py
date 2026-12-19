@@ -22,6 +22,7 @@ from pathlib import Path
 import godot
 import manifest
 import newgame
+import privacy
 import registry
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -85,7 +86,9 @@ def index_page(entries):
     """entries: list of dicts with id, title, stage, template."""
     rows = "\n".join(
         f'<li><a href="{html.escape(e["id"])}/">{html.escape(e["title"])}</a>'
-        f' <small>{html.escape(e["template"])} · {html.escape(e["stage"])}</small></li>'
+        f' <small>{html.escape(e["template"])} · {html.escape(e["stage"])}'
+        + (f' · <a href="{html.escape(e["id"])}/privacy/">privacy</a>' if e.get("privacy") else "")
+        + '</small></li>'
         for e in entries) or "<li>No demos yet.</li>"
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -117,6 +120,10 @@ def build_site(site, root=ROOT, fixture=False, stock=False):
     entries, reports = [], []
     for g in games:
         reports.append(export(g["id"], site / g["id"], root, stock=stock))
+        if privacy.candidate(g):
+            # Store candidates: the privacy policy URL for Play Console (phase-7/07).
+            privacy.write(Path(root) / "games" / g["id"], site / g["id"] / "privacy", root)
+            g = {**g, "privacy": True}
         entries.append(g)
     if fixture:
         with tempfile.TemporaryDirectory() as tmp:
