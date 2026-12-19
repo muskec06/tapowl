@@ -4,37 +4,37 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 
 msgid "TITLE"
-msgstr "Spice Bazaar"
+msgstr "Baharat Pazarı"
 
 msgid "WON"
-msgstr "Çözüldü!"
+msgstr "Tezgâh düzenli!"
 
 msgid "LOST"
-msgstr "Fazla gittin!"
+msgstr "Hamle kalmadı"
 
 msgid "PLAY"
-msgstr "Oyna"
+msgstr "Pazara gir"
 
 msgid "NEXT"
-msgstr "Sonraki"
+msgstr "Sonraki tezgâh"
 
 msgid "RETRY"
-msgstr "Tekrar"
+msgstr "Tekrar dene"
 
 msgid "MENU"
 msgstr "Menü"
 
 msgid "GOAL"
-msgstr "Her rengi kendi tüpüne ayır."
+msgstr "Her baharatı kendi rafına koy."
 
 msgid "HELP"
 msgstr "Nasıl oynanır"
 
 msgid "HOW"
-msgstr "Bir tüpe, sonra başka birine dokun. Üstteki renk boş tüpe ya da aynı rengin üstüne geçer. Her tüpü tek renkle doldur."
+msgstr "Bir rafa, sonra başka birine dokun. Üstteki aynı baharat kapları boş rafa ya da aynı baharatın üstüne geçer. Her rafı tek baharatla doldur."
 
 msgid "LEVEL_N"
-msgstr "Seviye %d"
+msgstr "Tezgâh %d"
 
 msgid "STEPS_ONE"
 msgstr "{n} hamle"
@@ -46,7 +46,7 @@ msgid "HINT"
 msgstr "İpucu"
 
 msgid "HINT_TEXT"
-msgstr "%d. tüpten %d. tüpe taşı"
+msgstr "%d. raftan %d. rafa taşı"
 
 msgid "UNDO_N"
 msgstr "Geri al (%d)"
@@ -58,4 +58,16 @@ msgid "STARS"
 msgstr "Yıldız: %d / 3"
 
 msgid "TUTORIAL"
-msgstr "Okun gösterdiği tüpe dokun."
+msgstr "Kaplarını taşımak için okun gösterdiği rafa dokun."
+
+msgid "INTRO_4"
+msgstr "Tezgâha yeni bir baharat geldi. Her kapta baharatının simgesi var."
+
+msgid "INTRO_16"
+msgstr "Artık altı baharat var: iki hamle ilerisini düşün, bir rafı boş tut."
+
+msgid "MAP"
+msgstr "Pazar haritası"
+
+msgid "STREET_N"
+msgstr "%d. sokak: 10 fenerden %d"

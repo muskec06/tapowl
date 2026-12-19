@@ -7,34 +7,34 @@ msgid "TITLE"
 msgstr "Spice Bazaar"
 
 msgid "WON"
-msgstr "Solved!"
+msgstr "Stall tidy!"
 
 msgid "LOST"
-msgstr "Too far!"
+msgstr "No moves left"
 
 msgid "PLAY"
-msgstr "Play"
+msgstr "Open the bazaar"
 
 msgid "NEXT"
-msgstr "Next"
+msgstr "Next stall"
 
 msgid "RETRY"
-msgstr "Retry"
+msgstr "Try again"
 
 msgid "MENU"
 msgstr "Menu"
 
 msgid "GOAL"
-msgstr "Sort every color into its own tube."
+msgstr "Give every spice its own shelf."
 
 msgid "HELP"
 msgstr "How to play"
 
 msgid "HOW"
-msgstr "Tap a tube, then another. The top color moves onto an empty tube or the same color. Fill each tube with one color."
+msgstr "Tap a shelf, then another. The top pots of one spice move onto an empty shelf or onto the same spice. Fill each shelf with one spice."
 
 msgid "LEVEL_N"
-msgstr "Level %d"
+msgstr "Stall %d"
 
 msgid "STEPS_ONE"
 msgstr "{n} move"
@@ -46,7 +46,7 @@ msgid "HINT"
 msgstr "Hint"
 
 msgid "HINT_TEXT"
-msgstr "Move tube %d to tube %d"
+msgstr "Move shelf %d to shelf %d"
 
 msgid "UNDO_N"
 msgstr "Undo (%d)"
@@ -58,4 +58,16 @@ msgid "STARS"
 msgstr "Stars: %d of 3"
 
 msgid "TUTORIAL"
-msgstr "Tap the tube the arrow points at."
+msgstr "Tap the shelf the arrow points at to move its pots."
+
+msgid "INTRO_4"
+msgstr "A new spice joins the stall. Every pot shows its spice's symbol."
+
+msgid "INTRO_16"
+msgstr "Six spices now: plan two moves ahead and keep a shelf free."
+
+msgid "MAP"
+msgstr "Bazaar map"
+
+msgid "STREET_N"
+msgstr "Street %d: %d of 10 lanterns"

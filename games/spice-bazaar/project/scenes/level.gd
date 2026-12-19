@@ -32,6 +32,11 @@ var pointer_tween: Tween
 var pointer_base := Vector2.INF
 
 
+# One intro line when something new appears (design/brief.md level plan).
+static func intro_key(n: int) -> String:
+	return {1: "TUTORIAL", 4: "INTRO_4", 16: "INTRO_16"}.get(n, "GOAL")
+
+
 func _ready() -> void:
 	level = int(Flow.params.get("level", 1))
 	state = rules.new_game(level, level)
@@ -51,7 +56,7 @@ func _ready() -> void:
 		UI.popup(self, tr("HELP"), tr("HOW"), [[tr("KIT_OK"), null]]))
 	help.custom_minimum_size.x = UI.min_touch
 	top.add_child(help)
-	var goal := UI.label(tr("TUTORIAL" if level == 1 else "GOAL"), "body", true)
+	var goal := UI.label(tr(intro_key(level)), "body", true)
 	goal.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(goal)
 	grid = VBoxContainer.new()
