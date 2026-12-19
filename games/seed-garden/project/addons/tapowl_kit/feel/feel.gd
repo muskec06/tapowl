@@ -2,6 +2,8 @@
 # Feel (autoload): tween presets, hit-stop, screen shake, particle presets, haptics.
 # Tween presets return the Tween, or null when "reduce motion" is on (node unchanged).
 # Works on Control and Node2D (anything with position, scale and rotation).
+# A one-shot preset started while another one-shot still moves the same property of the
+# same node stops it and keeps its rest value, so repeated taps never make a node creep.
 extends Node
 
 const HAPTIC_MS := {"light": 12, "medium": 25, "heavy": 45}
@@ -28,63 +30,63 @@ func pop(node: CanvasItem, amount := 0.15, time := 0.18) -> Tween:
 	if reduce_motion():
 		return null
 	_center_pivot(node)
-	var base: Vector2 = node.scale
+	var base := _rest(node, "scale")
 	var t := node.create_tween()
 	t.tween_property(node, "scale", base * (1.0 + amount), time * 0.4) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_property(node, "scale", base, time * 0.6).set_trans(Tween.TRANS_BACK) \
 			.set_ease(Tween.EASE_OUT)
-	return t
+	return _track(node, "scale", t, base)
 
 
 func squash(node: CanvasItem, amount := 0.2, time := 0.22) -> Tween:
 	if reduce_motion():
 		return null
 	_center_pivot(node)
-	var base: Vector2 = node.scale
+	var base := _rest(node, "scale")
 	var t := node.create_tween()
 	t.tween_property(node, "scale", base * Vector2(1 + amount, 1 - amount), time * 0.3)
 	t.tween_property(node, "scale", base * Vector2(1 - amount * 0.5, 1 + amount * 0.5), time * 0.3)
 	t.tween_property(node, "scale", base, time * 0.4).set_trans(Tween.TRANS_ELASTIC) \
 			.set_ease(Tween.EASE_OUT)
-	return t
+	return _track(node, "scale", t, base)
 
 
 ## Moves the node from position + offset to its current position.
 func slide_in(node: CanvasItem, offset := Vector2(0, 80), time := 0.3) -> Tween:
 	if reduce_motion():
 		return null
-	var target: Vector2 = node.position
+	var target := _rest(node, "position")
 	node.position = target + offset
 	var t := node.create_tween()
 	t.tween_property(node, "position", target, time).set_trans(Tween.TRANS_CUBIC) \
 			.set_ease(Tween.EASE_OUT)
-	return t
+	return _track(node, "position", t, target)
 
 
 func shake(node: CanvasItem, strength := 12.0, time := 0.3, steps := 6) -> Tween:
 	if reduce_motion():
 		return null
-	var base: Vector2 = node.position
+	var base := _rest(node, "position")
 	var t := node.create_tween()
 	for i in range(steps):
 		var fade := 1.0 - float(i) / steps
 		var dir := 1.0 if i % 2 == 0 else -1.0
 		t.tween_property(node, "position", base + Vector2(strength * fade * dir, 0), time / steps)
 	t.tween_property(node, "position", base, time / steps)
-	return t
+	return _track(node, "position", t, base)
 
 
 func bounce(node: CanvasItem, height := 30.0, time := 0.4) -> Tween:
 	if reduce_motion():
 		return null
-	var base: Vector2 = node.position
+	var base := _rest(node, "position")
 	var t := node.create_tween()
 	t.tween_property(node, "position", base - Vector2(0, height), time * 0.4) \
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	t.tween_property(node, "position", base, time * 0.6).set_trans(Tween.TRANS_BOUNCE) \
 			.set_ease(Tween.EASE_OUT)
-	return t
+	return _track(node, "position", t, base)
 
 
 ## Idle life: a looping, gentle back-and-forth move by `offset` from the current position
@@ -111,6 +113,22 @@ func breathe(node: CanvasItem, amount := 0.04, time := 1.6) -> Tween:
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_property(node, "scale", Vector2.ONE, time).set_trans(Tween.TRANS_SINE) \
 			.set_ease(Tween.EASE_IN_OUT)
+	return t
+
+
+## The rest value of a property for a new one-shot preset: the current value, or, while
+## an earlier one-shot still runs on it, that preset's rest value (the earlier one stops).
+func _rest(node: CanvasItem, property: String) -> Vector2:
+	var meta := "_feel_" + property
+	var last: Variant = node.get_meta(meta) if node.has_meta(meta) else null
+	if last is Array and last[0] is Tween and last[0].is_valid() and last[0].is_running():
+		last[0].kill()
+		return last[1]
+	return node.get(property)
+
+
+func _track(node: CanvasItem, property: String, t: Tween, rest: Vector2) -> Tween:
+	node.set_meta("_feel_" + property, [t, rest])
 	return t
 
 

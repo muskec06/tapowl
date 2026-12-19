@@ -32,6 +32,16 @@ func _run() -> void:
 		check(node.scale.is_equal_approx(Vector2.ONE), "%s restores scale" % preset)
 		check(node.position.is_equal_approx(Vector2(10, 20)), "%s restores position" % preset)
 
+	# Repeated taps: a preset started mid-flight keeps the rest value (no creep).
+	for preset in ["bounce", "shake", "slide_in", "pop", "squash"]:
+		var last: Tween
+		for i in 6:
+			last = feel.call(preset, node)
+			await create_timer(0.05).timeout
+		await last.finished
+		check(node.position.is_equal_approx(Vector2(10, 20)), "repeated %s keeps position" % preset)
+		check(node.scale.is_equal_approx(Vector2.ONE), "repeated %s keeps scale" % preset)
+
 	for preset in ["drift", "breathe"]:
 		var loop: Tween = feel.call(preset, node, Vector2(0, -6) if preset == "drift" else 0.05, 0.1)
 		check(loop != null and loop.is_valid(), "%s returns a tween" % preset)
