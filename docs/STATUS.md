@@ -3,8 +3,8 @@
 Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
-**Next step:** phase-7/07-privacy
-**Report counter:** 0 completed steps (interim report at 4; phase report at phase end)
+**Next step:** phase-7/08-closed-test (needs the user's Play Console account)
+**Report counter:** 1 completed steps (interim report at 4; phase report at phase end)
 **Last report:** docs/reports/2026-12-18-phase-7-interim.md
 **Completed phases:** 0, 1, 2, 3, 4, 5, 6 (tables in docs/history/phase-0.md … phase-6.md; 4/06 open)
 
@@ -38,11 +38,18 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [04-ads-provider](steps/phase-7/04-ads-provider.md) | done (test IDs) | f7b88fc |
 | [05-billing-provider](steps/phase-7/05-billing-provider.md) | done (no account) | 236583d |
 | [06-signing](steps/phase-7/06-signing.md) | done (dry run verified) | 5127e07 |
-| [07-privacy](steps/phase-7/07-privacy.md) | pending | |
+| [07-privacy](steps/phase-7/07-privacy.md) | done | cc53737 |
 | [08-closed-test](steps/phase-7/08-closed-test.md) | pending | |
 | [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 07-privacy — done (cc53737)
+- Has: tools/privacy.py (render, write, problems, sections, DATA_SAFETY, plugin_gaps), docs/publisher.json, pages via export_web.build_site, store gate + CI "privacy.py check", RELEASE.md data safety table
+- Next step uses: policy URL https://muskec06.github.io/tapowl/<id>/privacy/ (live for patchwork, EN + TR); DATA_SAFETY for the console form
+- Run: `python3 tools/privacy.py check`
+- Decision: D-061 (publisher "tapowl (Mustafa Keceli)", contact chosen by the user); also kit 0.11.1 Feel fix (D-060, 7372810) from the user's hint bug report
+- Open/issue: policy wording and the "not for children under 13" line await the user's review
 
 ### 06-signing — done, store run waits for keystore (5127e07)
 - Has: .github/workflows/release.yml (dispatch: game, dry_run), tools/release_check.py (problems), export_android `--upload-key` (upload_key, signing_env, check_signed), tools/test_signing.py
@@ -58,13 +65,6 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Run: `python3 -m unittest discover -s tools -p test_kit.py`
 - Decision: D-058; feel reviews renewed (13/13 x3)
 - Open/issue: real purchase test with a license tester waits for Play Console (user); emulator smoke does not open settings
-
-### 04-ads-provider — done with test IDs (f7b88fc)
-- Has: kit 0.10.0 money/admob_provider.gd (create, show, _load, _warm; TEST_UNITS), Ads picks it when plugin singletons exist; export_android.py ad_ids/check_ad_ids/secret_names/project_settings/candidate_settings, `--store`; kit test_money MockCore/MockFormat
-- Next step uses: same pattern for billing (singleton check in create(), mock plugin in kit test), `export_android.project_settings`
-- Run: `python3 tools/export_android.py patchwork --aab --out aab` (test IDs); `--store` needs ADMOB_*_PATCHWORK env
-- Decision: D-057; secret wiring in RELEASE.md; feel reviews renewed (13/13 x3)
-- Open/issue: real IDs wait for the user's AdMob account; emulator smoke does not reach an ad (level 1 only); store build workflow comes with 06
 
 ## Tried and dropped
 

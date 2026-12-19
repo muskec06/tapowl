@@ -47,3 +47,10 @@
 - Run: `python3 -m unittest discover -s tools -p test_kit.py` (kit test_money/test_flow)
 - Emulator smoke: patchwork "consent not_required via ump", others via fake; feel reviews renewed (13/13 x3)
 - Decision: D-056
+
+### 04-ads-provider — done with test IDs (f7b88fc)
+- Has: kit 0.10.0 money/admob_provider.gd (create, show, _load, _warm; TEST_UNITS), Ads picks it when plugin singletons exist; export_android.py ad_ids/check_ad_ids/secret_names/project_settings/candidate_settings, `--store`; kit test_money MockCore/MockFormat
+- Next step uses: same pattern for billing (singleton check in create(), mock plugin in kit test), `export_android.project_settings`
+- Run: `python3 tools/export_android.py patchwork --aab --out aab` (test IDs); `--store` needs ADMOB_*_PATCHWORK env
+- Decision: D-057; secret wiring in RELEASE.md; feel reviews renewed (13/13 x3)
+- Open/issue: real IDs wait for the user's AdMob account; emulator smoke does not reach an ad (level 1 only); store build workflow comes with 06
