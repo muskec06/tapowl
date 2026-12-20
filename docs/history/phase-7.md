@@ -54,3 +54,10 @@
 - Run: `python3 tools/export_android.py patchwork --aab --out aab` (test IDs); `--store` needs ADMOB_*_PATCHWORK env
 - Decision: D-057; secret wiring in RELEASE.md; feel reviews renewed (13/13 x3)
 - Open/issue: real IDs wait for the user's AdMob account; emulator smoke does not reach an ad (level 1 only); store build workflow comes with 06
+
+### 05-billing-provider — done without account (236583d)
+- Has: kit 0.11.0 money/play_billing_provider.gd (buy, restore, price; acknowledges), Iap (last_result, pending signal, store_available, price_text; restores at start with Play), FakeIap (queue, store_owned), settings "Remove ads"/"Restore purchases" (6 EN/TR keys); kit test MockBilling
+- Next step uses: export_android `--store` (signing joins it), RELEASE.md secrets list
+- Run: `python3 -m unittest discover -s tools -p test_kit.py`
+- Decision: D-058; feel reviews renewed (13/13 x3)
+- Open/issue: real purchase test with a license tester waits for Play Console (user); emulator smoke does not open settings
