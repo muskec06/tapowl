@@ -9,10 +9,18 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | greybox | done |
 | content | done |
 | polish | done |
-| verified | pending |
+| verified | done |
 | demo | pending |
 
 ## Latest handoff notes
+
+### verified — done (manual run)
+- store/listing.json EN/TR: title (TR "Baharat Pazarı"), short (76/69 chars), full text from
+  game.json/brief: 30 levels, 3 undos, rewarded hint/+3 undos, interstitials 5 then every 3, remove ads
+- store/screenshots: 4 JPG (menu, level start, level mid, result) by `store.py shots`
+- Gates: 14/14 pass (store added); game folder 1.2 MB
+- Run: `python3 tools/store.py spice-bazaar check`
+- Next step: demo
 
 ### polish — done (scheduled advance run)
 - Art (authored SVG): clay pot item.svg, wooden stall shelf tube.svg (same nine-patch margins),
@@ -30,14 +38,6 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Gates: launch, rules, solvable, size, difficulty, i18n (53 keys, 60 texts fit), monetization, assets
 - Run: `python3 tools/stage.py spice-bazaar todo`
 - Next step: polish (bazaar SVG art for pots/shelves, sounds, feel shots)
-
-### greybox — done (scheduled advance run)
-- Generator matches the brief plan: `levels.py --dump 30` gives 30 levels, 3→7 spices,
-  2 empty shelves, 4 per shelf, 7→25 moves, never drops; playtest.levels already 30
-- No rules or generator change needed (template sort as scaffolded)
-- Gates: launch, rules, solvable (greedy 300/300), size 0.20 MB; difficulty checked: pass
-- Run: `python3 tools/stage.py spice-bazaar todo`
-- Next step: content (EN/TR bazaar text, intro lines at levels 1/4/16, bazaar map meta)
 
 ## Tried and dropped
 (none)

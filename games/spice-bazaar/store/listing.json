@@ -3,13 +3,13 @@
   "locales": {
     "en": {
       "title": "Spice Bazaar",
-      "short": "TODO: one line, at most 80 characters",
-      "full": "TODO: what the player does, why it feels good, what is free; at most 4000 characters"
+      "short": "Sort clay spice pots onto lantern-lit stall shelves in a calm bazaar puzzle.",
+      "full": "Dusk falls over the caravan bazaar and the merchants' stalls are a mess. Move the clay spice pots between the shelves until every shelf holds a single spice.\n\nHOW TO PLAY\n- Tap a shelf to pick up its top pots, then tap another shelf to set them down.\n- Pots only go onto an empty shelf or onto the same spice.\n- Fill each shelf with one spice to tidy the stall.\n\nWHY IT FEELS GOOD\n- 30 levels, from 3 spices to 7; every level is proven solvable.\n- Every spice has its own symbol on the pot (star anise, chili, bay leaf, saffron and more), so play never depends on color alone.\n- Light the bazaar map: each tidy stall lights a lantern, ten lanterns light a street.\n- Soft clay taps, spice-dust bursts and gentle haptics; a reduce-motion setting is included.\n\nWHAT IS FREE\n- The whole game is free to play. Undo (3 per level) and restart are always there.\n- Optional rewarded videos give a hint (the next move) or three more undos; no level needs them.\n- Ads appear only between levels, from level 5 and then every 3 levels, never during play.\n- One optional purchase removes the ads.\n\nAvailable in English and Turkish."
     },
     "tr": {
-      "title": "Spice Bazaar",
-      "short": "TODO: tek satır, en fazla 80 karakter",
-      "full": "TODO: oyuncu ne yapar, neden keyifli, neler ücretsiz; en fazla 4000 karakter"
+      "title": "Baharat Pazarı",
+      "short": "Fener ışığındaki pazar tezgâhlarında kil baharat çömleklerini sırala.",
+      "full": "Kervan pazarına akşam iniyor ve tüccarların tezgâhları karmakarışık. Kil baharat çömleklerini raflar arasında taşı; her rafta tek bir baharat kalsın.\n\nNASIL OYNANIR\n- Bir rafa dokun, üstteki çömlekleri al; sonra başka bir rafa dokunup bırak.\n- Çömlekler yalnızca boş bir rafa ya da aynı baharatın üstüne gider.\n- Her rafı tek baharatla doldur, tezgâhı topla.\n\nNEDEN KEYİFLİ\n- 3 baharattan 7 baharata 30 bölüm; her bölümün çözülebildiği kanıtlanmış.\n- Her baharatın çömleğinde kendi simgesi var (yıldız anason, biber, defne, safran ve dahası); oyun yalnızca renge dayanmaz.\n- Pazar haritasını aydınlat: her toplanan tezgâh bir fener yakar, on fener bir sokağı aydınlatır.\n- Yumuşak kil sesleri, baharat tozu efektleri ve hafif titreşim; hareketi azaltma ayarı da var.\n\nNELER ÜCRETSİZ\n- Oyunun tamamı ücretsiz. Geri alma (bölüm başına 3) ve yeniden başlatma her zaman var.\n- İsteğe bağlı ödüllü videolar bir ipucu (sıradaki hamle) ya da üç geri alma daha verir; hiçbir bölüm bunlara ihtiyaç duymaz.\n- Reklamlar yalnızca bölümler arasında, 5. bölümden başlayarak her 3 bölümde bir çıkar; oyun sırasında asla.\n- Tek bir isteğe bağlı satın alma reklamları kaldırır.\n\nİngilizce ve Türkçe olarak oynanabilir."
     }
   }
 }
