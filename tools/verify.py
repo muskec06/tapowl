@@ -16,6 +16,7 @@ from pathlib import Path
 
 import assets
 import feel
+import playconsole
 import privacy
 import font
 import godot
@@ -488,11 +489,13 @@ def gate_onboarding(ctx):
 
 def gate_store(ctx):
     """Store listing complete and within limits in every locale; 9:16 screenshots present."""
-    found = store.check(ctx.dir, ctx.data["locales"])
+    found = store.check(ctx.dir, ctx.data["locales"], privacy.candidate(ctx.data))
     if not privacy.candidate(ctx.data):
         return found
     # A store candidate also needs its privacy policy page (phase-7/07).
     bad = privacy.problems(ctx.dir)
+    old = playconsole.stale(ctx.data["id"], ctx.root)
+    bad += [old] if old else []
     if bad:
         return False, "; ".join(bad)
     return found

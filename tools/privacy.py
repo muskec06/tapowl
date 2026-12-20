@@ -3,8 +3,9 @@
 
 Usage:
   python3 tools/privacy.py <id> --out DIR    write DIR/index.html (en) and DIR/tr/index.html
-  python3 tools/privacy.py check [<id>]      every candidate renders; data safety covers
-                                             every plugin in tools/plugins.json
+  python3 tools/privacy.py check [<id>]      every candidate renders, has its Play
+                                             graphics and an up-to-date console.md; data
+                                             safety covers every plugin in plugins.json
 
 The page is generated from game.json (ads, purchases), store/listing.json (titles) and
 docs/publisher.json (publisher, contact, date). The web site puts it at
@@ -238,7 +239,12 @@ def main(argv=None):
         for gid in ids:
             data = manifest.load(ROOT / "games" / gid / "game.json")
             if candidate(data):
+                import playconsole
+                import store
                 bad += [f"{gid}: {p}" for p in problems(ROOT / "games" / gid)]
+                bad += [f"{gid}: {p}" for p in store.graphics_problems(ROOT / "games" / gid)]
+                old = playconsole.stale(gid)
+                bad += [f"{gid}: {old}"] if old else []
         for line in bad:
             print(f"FAIL {line}", file=sys.stderr)
         print("privacy ok" if not bad else f"{len(bad)} problem(s)")

@@ -1,0 +1,10 @@
+{
+  "icon-512.png": {
+    "source": "project/icon.svg",
+    "sha256": "c0d96c6deec1ed66fbd25d79e10969ac550489a9b667ac5509aa89e98ddbe7db"
+  },
+  "feature-1024x500.png": {
+    "source": "store/feature.svg",
+    "sha256": "08d146ebc16331736438976af8071ce30fe581548d5f7181532ac6cf56f54607"
+  }
+}

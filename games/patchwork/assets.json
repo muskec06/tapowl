@@ -4,9 +4,9 @@
     {
       "path": "project/icon.svg",
       "kind": "image",
-      "source": "drawn by hand as SVG for tapowl (placeholder)",
+      "source": "drawn by hand as SVG for tapowl (Patchwork icon: four fabric patches in a hoop)",
       "license": "AGPL-3.0-or-later",
-      "sha256": "3c8ea598f08d5d7d5495cc87c6e09eb2ff8a5b1dcd3bc0b2c183d215109e707d"
+      "sha256": "c0d96c6deec1ed66fbd25d79e10969ac550489a9b667ac5509aa89e98ddbe7db"
     },
     {
       "path": "project/art/star.svg",

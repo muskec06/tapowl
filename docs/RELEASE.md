@@ -17,7 +17,7 @@ with all 14 gates passing. Nothing here publishes on its own.
 | 05 billing | Play Billing provider behind kit Iap; restore purchases | Play Console product remove_ads, price, license testers |
 | 06 signing | manual release workflow, signed AAB artifact | upload keystore + passwords → GitHub Secrets; Play App Signing |
 | 07 privacy | privacy page per game on Pages; data safety answers | publisher name, contact, final wording |
-| 08 closed test | listing from store/listing.json; optional API upload | create the app, content rating, testers, start the closed test |
+| 08 closed test | 08a: icon, feature graphic, store/console.md; 08b: optional API upload | create the app, content rating, testers, start the closed test |
 
 ## Secrets (GitHub Secrets only, never in the repo or logs, D-006)
 - `ANDROID_UPLOAD_KEYSTORE` (base64), `ANDROID_UPLOAD_KEYSTORE_PASSWORD`,
@@ -82,6 +82,12 @@ The repo holds only Google's public test ad unit IDs.
   (no accounts); ads: yes; target audience: not children (matches the policy text).
 - Before submitting, the user compares the AdMob row with Google's current "Mobile Ads
   SDK data disclosure" page; the policy wording is the user's decision.
+
+### Store kit (phase-7/08a)
+- `games/<id>/store/console.md` (from `python3 tools/playconsole.py <id>`) holds every
+  value to type into Play Console; graphics are `store/icon-512.png` and
+  `store/feature-1024x500.png` (`python3 tools/store.py <id> graphics` after an SVG change).
+  The store gate and CI fail when either is stale.
 
 ## Rules that stay true
 - Web demos and Android builds without the plugins run the fake providers: rewarded
