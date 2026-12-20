@@ -4,10 +4,10 @@
   "title": "Spice Bazaar",
   "template": "sort",
   "theme": "a lantern-lit caravan bazaar; each shelf is a merchant's stall, jars are spices with their own color and shape",
-  "stage": "polish",
+  "stage": "verified",
   "state": "active",
   "created": "2026-12-18",
-  "updated": "2026-12-19",
+  "updated": "2026-12-20",
   "version": "0.1.0",
   "kit_version": "0.11.1",
   "locales": [
@@ -55,6 +55,10 @@
     "difficulty": "pass",
     "i18n": "pass",
     "monetization": "pass",
-    "assets": "pass"
+    "assets": "pass",
+    "input": "pass",
+    "onboarding": "pass",
+    "readability": "pass",
+    "feel": "pass"
   }
 }

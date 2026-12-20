@@ -4,47 +4,9 @@
     {
       "path": "project/icon.svg",
       "kind": "image",
-      "source": "drawn by hand as SVG for tapowl (placeholder)",
+      "source": "drawn by hand as SVG for Spice Bazaar (bazaar stall, lantern, spice pots)",
       "license": "AGPL-3.0-or-later",
-      "sha256": "3c8ea598f08d5d7d5495cc87c6e09eb2ff8a5b1dcd3bc0b2c183d215109e707d"
-    },
-    {
-      "path": "synth:tap",
-      "kind": "sfx",
-      "source": "generated in code (kit/audio/synth.gd)",
-      "license": "AGPL-3.0-or-later"
-    },
-    {
-      "path": "synth:pop",
-      "kind": "sfx",
-      "source": "generated in code (kit/audio/synth.gd)",
-      "license": "AGPL-3.0-or-later"
-    },
-    {
-      "path": "synth:success",
-      "kind": "sfx",
-      "source": "generated in code (kit/audio/synth.gd)",
-      "license": "AGPL-3.0-or-later"
-    },
-    {
-      "path": "synth:fail",
-      "kind": "sfx",
-      "source": "generated in code (kit/audio/synth.gd)",
-      "license": "AGPL-3.0-or-later"
-    },
-    {
-      "path": "project/art/item.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "57b1f0dfb87499ba051098ac9b59e3146d16a06f49eb4810a90d21fface92577"
-    },
-    {
-      "path": "project/art/tube.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "a51dbd86faeac6e579fcd46e108c97d71241b09dccae53ac88ebb173dbc55433"
+      "sha256": "d6eeceda652ee06bb7527cbe09259de053aacd6fa8491fb0e528e435be7f7f45"
     },
     {
       "path": "project/art/star.svg",
@@ -54,67 +16,109 @@
       "sha256": "26389b32ae785775a39894c993ba580a042ade64a1b7406c552773f2ad588e6a"
     },
     {
-      "path": "project/art/shape_0.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "3cf8c80c381fe644ff12fab1f342a836ac47780a63565d258f3dec184649ddc2"
-    },
-    {
-      "path": "project/art/shape_1.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "b18688a994509ef81cb2f28d1c6e40d7ee8f6e6e0ac7b6b1f3e47c060bfb1f3b"
-    },
-    {
-      "path": "project/art/shape_2.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "415f59952d1fefa20645c446f40173b388f9ae4ec56b777ffa6850eb9a29706d"
-    },
-    {
-      "path": "project/art/shape_3.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "d729b0bc31501590513376dfb671c1f999a1b196858bc47f5485fed57b7a6546"
-    },
-    {
-      "path": "project/art/shape_4.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "2b880bfc9bab3fdc393bdf026a25faba032374d0d1a558cba55a7810a4069c07"
-    },
-    {
-      "path": "project/art/shape_5.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "3f1c7b936b23864ca68c0e9a95815bd2394532bf8d30b8b9f88e544367ee1eb5"
-    },
-    {
-      "path": "project/art/shape_6.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "8813af2d0ff378f610fba63e846e75e5e2e3e87e73eb5a5e0fc4e2eb27561a79"
-    },
-    {
-      "path": "project/art/shape_7.svg",
-      "kind": "image",
-      "source": "authored for the tapowl sort template (vector, hand-written SVG)",
-      "license": "AGPL-3.0-or-later",
-      "sha256": "616b618e2297522e1a22e97847755edd891226ef3b6fbe09920514aba8628c77"
-    },
-    {
       "path": "project/art/pointer.svg",
       "kind": "image",
       "source": "authored for the tapowl sort template (vector, hand-written SVG)",
       "license": "AGPL-3.0-or-later",
       "sha256": "818cbdca9777ef9be86f275105357f38b26502478350e78c1e559634ef404d9e"
+    },
+    {
+      "path": "project/audio/tap.ogg",
+      "kind": "sfx",
+      "source": "rendered from the kit synth preset 'tap' (kit/audio/synth.gd), converted to OGG",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "d044f49dbb36154f9e272f9f2b6e4bcf9da370f72ad7a40e7d50e75d9817cec6"
+    },
+    {
+      "path": "project/audio/pop.ogg",
+      "kind": "sfx",
+      "source": "rendered from the kit synth preset 'pop' (kit/audio/synth.gd), converted to OGG",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "a50c7f65dc21ec171af04c3d0e0c0b114a7fd0c5e2830a10f8b1cc481b8a9fbd"
+    },
+    {
+      "path": "project/audio/success.ogg",
+      "kind": "sfx",
+      "source": "rendered from the kit synth preset 'success' (kit/audio/synth.gd), converted to OGG",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "12ff533401b632f70e88ae5eb8d1aee674099de738457f2ab090e3d0591afd8a"
+    },
+    {
+      "path": "project/audio/fail.ogg",
+      "kind": "sfx",
+      "source": "rendered from the kit synth preset 'fail' (kit/audio/synth.gd), converted to OGG",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "e41823fc8d4a3ebf7dc5ceb8c0c5f7a8623dca1f739200e1c094689a769d8da0"
+    },
+    {
+      "path": "project/art/item.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "a82e230eb4a28db1c9828f0c6542b6ceed741d6d49e3b0beeafa29504baf7fde"
+    },
+    {
+      "path": "project/art/tube.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "7ee37cd5a200cc741b8b90d1e234935b88fcb28d048631c001519f1ef0f1ba82"
+    },
+    {
+      "path": "project/art/shape_0.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "d0241fedd4e767cbd125ea648fcf0257d1a3ba13255881e2e1906b7761bc4f10"
+    },
+    {
+      "path": "project/art/shape_1.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "6b749ca1e94fb2d4121d04bca9a7d6fa10b9978fa29bdada03d1086bbc181b8c"
+    },
+    {
+      "path": "project/art/shape_2.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "e463b03408c92446d25748680ee68915e89840c65d54b269619d75c8c78639ec"
+    },
+    {
+      "path": "project/art/shape_3.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "9f6ea33d73c2c3f9420e6bdf97c2ad82ba7414cec38fb19eae60e5366aa85097"
+    },
+    {
+      "path": "project/art/shape_4.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "b1b5b30464f791a61422cd5fab202ac471e5825a595371fd88972c61ab514ea9"
+    },
+    {
+      "path": "project/art/shape_5.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "ce872164f319b99b90c86597fc00a0d10b63093ea2aef74b2125baf940338fb5"
+    },
+    {
+      "path": "project/art/shape_6.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "a4cc389db190a144ad27ca7838a8dcfce397b8d5405a347a13ee022b4e0af7bc"
+    },
+    {
+      "path": "project/art/shape_7.svg",
+      "kind": "image",
+      "source": "authored for tapowl (vector, hand-written SVG)",
+      "license": "AGPL-3.0-or-later",
+      "sha256": "0bd2d2c2f9f977ca77b19ffa888e542d2b3addd4313dc46744c7ef82fe3cf900"
     }
   ]
 }

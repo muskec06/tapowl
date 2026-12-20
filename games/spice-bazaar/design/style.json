@@ -3,13 +3,13 @@
   "colors": {
     "white": "#ffffff",
     "black": "#000000",
-    "icon_night": "#24313f",
-    "icon_sky": "#5cc8ff",
-    "icon_cloud": "#e8eef5",
-    "icon_sun": "#ffb454",
-    "ink": "#14202f"
+    "ink": "#14202f",
+    "dusk": "#2b2552",
+    "sand": "#e9c48a",
+    "terracotta": "#c8643b",
+    "brass": "#f2b84b"
   },
-  "notes": "Write the game's art style here: shapes, strokes, corner radius, mood. Every SVG color must be listed in colors (or come from project/ui/palette.json and items.json).",
+  "notes": "Lantern-lit caravan bazaar at dusk. Jars are round clay pots drawn in white and tinted by the spice color; each spice has a bold ink symbol (star anise, chili, bay leaf, saffron flower, cinnamon sticks, pepper grains, clove, cardamom pod) at 0.75 opacity so play never depends on color. Shelves are wooden stall frames (posts, lintel, carved base plank) drawn in white for tinting. Rounded corners (3-8 px), soft 4 px outlines, flat fills with one highlight; icon in dusk indigo, sand, terracotta and brass.",
   "contrast": [
     {
       "fg": "ink",
@@ -22,6 +22,48 @@
       "bg": "background",
       "min": 3.0,
       "why": "items on the screen background"
+    },
+    {
+      "fg": "text",
+      "bg": "background",
+      "min": 4.5,
+      "why": "body text and titles"
+    },
+    {
+      "fg": "text_muted",
+      "bg": "background",
+      "min": 4.5,
+      "why": "hints and secondary text"
+    },
+    {
+      "fg": "text",
+      "bg": "surface",
+      "min": 4.5,
+      "why": "text on panels and buttons"
+    },
+    {
+      "fg": "text_muted",
+      "bg": "surface",
+      "min": 4.5,
+      "why": "muted text on panels"
+    },
+    {
+      "fg": "on_primary",
+      "bg": "primary",
+      "min": 4.5,
+      "why": "text on the main button"
+    },
+    {
+      "fg": "accent",
+      "bg": "background",
+      "min": 4.5,
+      "why": "lit street and intro lines"
+    },
+    {
+      "fg": "danger",
+      "bg": "background",
+      "min": 3.0,
+      "why": "fail text (>= 24 px only)"
     }
   ]
 }

@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "date": "2026-12-20",
+  "reviewer": "independent agent: checklist, screenshots and events.md only",
+  "project_sha256": "e8c3da3daf9c4e115e75f4757ea5fc233800e1b4c804b61e4864d297e8686821",
+  "items": {
+    "press_feedback": {
+      "ok": true,
+      "note": "All 9 UI buttons use TapButton (light haptic, tap sound, scale tween), and tapping a shelf plays the tap sound with a light haptic (level.gd:253-254, 295)."
+    },
+    "move_motion": {
+      "ok": true,
+      "note": "A move squashes the grid and bounces the destination shelf through Feel.squash and Feel.bounce (level.gd:306, 318); there is no explicit slide or lift of the pot itself."
+    },
+    "completion_burst": {
+      "ok": true,
+      "note": "Filling a shelf plays a pop sound, pops the pots and fires a 'burst' particle with a medium haptic (level.gd:270-279)."
+    },
+    "win_celebration": {
+      "ok": true,
+      "note": "A win fires confetti, a heavy haptic and the success sound, and result.png shows a clear 'Stall tidy!' screen with three popped-in stars and the move count."
+    },
+    "fail_feedback": {
+      "ok": true,
+      "note": "A wrong tap shakes the shelf (Feel.shake, 8.0) with a medium haptic, and a lost level adds a screen shake and the fail sound (level.gd:264-265, 333-335)."
+    },
+    "sound_events": {
+      "ok": true,
+      "note": "Tap ('tap'), move/complete ('pop'), win ('success') and fail ('fail') each have an Audio.play call."
+    },
+    "haptics": {
+      "ok": true,
+      "note": "Light, medium and heavy Feel.haptic calls are tied to taps, wrong moves, completions, wins and fails."
+    },
+    "reduce_motion": {
+      "ok": true,
+      "note": "Shakes, bounces, squash and pops all go through kit Feel calls, and level.gd:208 checks Feel.reduce_motion(); TapButton's small press-scale tween is a raw tween, though inside the kit."
+    },
+    "glanceable": {
+      "ok": true,
+      "note": "Five shelves with large high-contrast pots, a highlighted selected shelf and a yellow arrow hint make the state readable at a glance at 390x844."
+    },
+    "shape_coding": {
+      "ok": true,
+      "note": "Each spice has its own icon on the pot (burst/star for red, leaf for blue, chili for green), so the kinds differ by shape as well as color, although the pot silhouettes are identical."
+    },
+    "palette": {
+      "ok": true,
+      "note": "Menu, level and result share the same navy background, green buttons and font, so they read as one game, though the cool navy and glass-tube shelves do not evoke the clay-and-wood bazaar theme."
+    },
+    "clear_next": {
+      "ok": true,
+      "note": "The menu leads with 'Open the bazaar', the level shows an instruction line plus an arrow at the shelf to tap, and the result offers 'Next stall' first."
+    },
+    "idle_life": {
+      "ok": false,
+      "note": "No idle animation (ambient particles, breathing pots, bobbing arrow) appears in the event list, and the screenshots give no sign of one."
+    }
+  }
+}
