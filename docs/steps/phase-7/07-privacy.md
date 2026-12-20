@@ -17,6 +17,6 @@ match what the build actually does.
 
 **Done (2026-12-19):** tools/privacy.py (render, write, problems, DATA_SAFETY), pages in
 build_site and linked from the index, store gate + CI check, RELEASE.md data safety table.
-Publisher and contact chosen by the user; wording still open for the user's review.
+Publisher, contact and wording approved by the user (2026-12-20).
 
 **Out of scope:** store upload (08).

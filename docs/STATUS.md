@@ -49,7 +49,7 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Next step uses: policy URL https://muskec06.github.io/tapowl/<id>/privacy/ (live for patchwork, EN + TR); DATA_SAFETY for the console form
 - Run: `python3 tools/privacy.py check`
 - Decision: D-061 (publisher "tapowl (Mustafa Keceli)", contact chosen by the user); also kit 0.11.1 Feel fix (D-060, 7372810) from the user's hint bug report
-- Open/issue: policy wording and the "not for children under 13" line await the user's review
+- Wording approved by the user (2026-12-20), including "not directed at children under 13"; Play target audience must match
 
 ### 06-signing — done, store run waits for keystore (5127e07)
 - Has: .github/workflows/release.yml (dispatch: game, dry_run), tools/release_check.py (problems), export_android `--upload-key` (upload_key, signing_env, check_signed), tools/test_signing.py
