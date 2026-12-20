@@ -8,11 +8,20 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 | brief | done |
 | greybox | done |
 | content | done |
-| polish | pending |
+| polish | done |
 | verified | pending |
 | demo | pending |
 
 ## Latest handoff notes
+
+### polish — done (scheduled advance run)
+- Art (authored SVG): clay pot item.svg, wooden stall shelf tube.svg (same nine-patch margins),
+  spice symbols shape_0-7 (star anise, chili, bay leaf, saffron, cinnamon, pepper, clove, cardamom), bazaar icon.svg
+- design/style.json: bazaar colors + notes; text contrast pairs (danger 4.48 → 3.0, particles only)
+- Sounds: OGG set in project/audio (sounds.json), synth: entries dropped from assets.json
+- Feel review 12/13 (design/feel.json); optional idle_life no; reviewer: shelves still read cool/navy
+- Gates: all 14 polish gates pass; Run: `python3 tools/stage.py spice-bazaar todo`
+- Next step: verified
 
 ### content — done (scheduled advance run)
 - i18n/en.po, tr.po: bazaar text (stalls, shelves, spices); TR title "Baharat Pazarı"
@@ -30,12 +39,5 @@ Rules: CLAUDE.md → "Session order" (same limits as docs/STATUS.md).
 - Run: `python3 tools/stage.py spice-bazaar todo`
 - Next step: content (EN/TR bazaar text, intro lines at levels 1/4/16, bazaar map meta)
 
-### brief — phase-6/06 advance dry run (59d8060)
-- Started from ideas/0001-spice-bazaar.md by `ideas.py start` (idea kept in design/idea.md);
-  theme from the idea, no user question
-- design/brief.md: 30 levels as the sort generator makes them (3→7 spices, 2 empty shelves,
-  4 per shelf, 7→25 moves); pot symbols per spice; bazaar map meta (3 streets of 10)
-- Review 28/30 (first review 28 flagged a wrong level-16 line; fixed, reviewed again)
-- Next step: greybox: levels.py --dump 30 matches the plan; launch/rules/solvable gates
-
 ## Tried and dropped
+(none)
