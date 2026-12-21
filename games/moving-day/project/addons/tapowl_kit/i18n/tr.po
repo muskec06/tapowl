@@ -1,0 +1,94 @@
+msgid ""
+msgstr ""
+"Language: tr\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "KIT_OK"
+msgstr "Tamam"
+
+msgid "KIT_BACK"
+msgstr "Geri"
+
+msgid "KIT_SETTINGS"
+msgstr "Ayarlar"
+
+msgid "KIT_LANG_NAME"
+msgstr "Türkçe"
+
+msgid "KIT_LANGUAGE"
+msgstr "Dil: %s"
+
+msgid "KIT_PRIVACY_OPTIONS"
+msgstr "Gizlilik seçenekleri"
+
+msgid "KIT_REMOVE_ADS"
+msgstr "Reklamları kaldır (%s)"
+
+msgid "KIT_RESTORE_PURCHASES"
+msgstr "Satın alımları geri yükle"
+
+msgid "KIT_ADS_REMOVED"
+msgstr "Reklamlar kaldırıldı"
+
+msgid "KIT_PURCHASE_PENDING"
+msgstr "Ödeme bekleniyor"
+
+msgid "KIT_PURCHASE_FAILED"
+msgstr "Satın alma tamamlanmadı"
+
+msgid "KIT_RESTORED"
+msgstr "Satın alımlar geri yüklendi"
+
+msgid "KIT_SOUND_ON"
+msgstr "Ses: açık"
+
+msgid "KIT_SOUND_OFF"
+msgstr "Ses: kapalı"
+
+msgid "KIT_MUSIC_ON"
+msgstr "Müzik: açık"
+
+msgid "KIT_MUSIC_OFF"
+msgstr "Müzik: kapalı"
+
+msgid "KIT_HAPTICS_ON"
+msgstr "Titreşim: açık"
+
+msgid "KIT_HAPTICS_OFF"
+msgstr "Titreşim: kapalı"
+
+msgid "KIT_MOTION_FULL"
+msgstr "Hareket: tam"
+
+msgid "KIT_MOTION_REDUCED"
+msgstr "Hareket: azaltılmış"
+
+msgid "KIT_SAVED"
+msgstr "İlerleme kaydedildi"
+
+msgid "KIT_AD_OFFER"
+msgstr "Kısa bir video izler misin?"
+
+msgid "KIT_AD_WATCH"
+msgstr "İzle"
+
+msgid "KIT_AD_NO"
+msgstr "Hayır, teşekkürler"
+
+msgid "KIT_AD_REWARD_HINT"
+msgstr "Bir ipucu kazanırsın."
+
+msgid "KIT_AD_REWARD_UNDO"
+msgstr "Bir geri alma kazanırsın."
+
+msgid "KIT_AD_REWARD_EXTRA_MOVE"
+msgstr "Bir ek hamle kazanırsın."
+
+msgid "KIT_AD_REWARD_CONTINUE"
+msgstr "Devam edebilirsin."
+
+msgid "KIT_AD_REWARD_EXTRA_CONTAINER"
+msgstr "Bir ek kap kazanırsın."
+
+msgid "KIT_AD_REWARD_DOUBLE_REWARD"
+msgstr "Ödülün iki katına çıkar."

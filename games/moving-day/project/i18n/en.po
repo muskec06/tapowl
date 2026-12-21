@@ -1,0 +1,61 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "TITLE"
+msgstr "Moving Day"
+
+msgid "WON"
+msgstr "Board filled!"
+
+msgid "LOST"
+msgstr "Not yet"
+
+msgid "PLAY"
+msgstr "Play"
+
+msgid "NEXT"
+msgstr "Next"
+
+msgid "RETRY"
+msgstr "Retry"
+
+msgid "MENU"
+msgstr "Menu"
+
+msgid "GOAL"
+msgstr "Cover every cell with the pieces."
+
+msgid "HELP"
+msgstr "How to play"
+
+msgid "HOW"
+msgstr "Tap a piece, then a board cell to put it there. Tap a placed piece to take it back. Fill every cell to win."
+
+msgid "LEVEL_N"
+msgstr "Level %d"
+
+msgid "STEPS_ONE"
+msgstr "{n} move"
+
+msgid "STEPS_OTHER"
+msgstr "{n} moves"
+
+msgid "HINT"
+msgstr "Hint"
+
+msgid "UNDO_N"
+msgstr "Undo (%d)"
+
+msgid "RESTART"
+msgstr "Restart"
+
+msgid "ROTATE"
+msgstr "Turn"
+
+msgid "STARS"
+msgstr "Stars: %d of 3"
+
+msgid "TUTORIAL"
+msgstr "Tap what the arrow points at."

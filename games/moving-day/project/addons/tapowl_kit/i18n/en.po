@@ -1,0 +1,94 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "KIT_OK"
+msgstr "OK"
+
+msgid "KIT_BACK"
+msgstr "Back"
+
+msgid "KIT_SETTINGS"
+msgstr "Settings"
+
+msgid "KIT_LANG_NAME"
+msgstr "English"
+
+msgid "KIT_LANGUAGE"
+msgstr "Language: %s"
+
+msgid "KIT_PRIVACY_OPTIONS"
+msgstr "Privacy options"
+
+msgid "KIT_REMOVE_ADS"
+msgstr "Remove ads (%s)"
+
+msgid "KIT_RESTORE_PURCHASES"
+msgstr "Restore purchases"
+
+msgid "KIT_ADS_REMOVED"
+msgstr "Ads removed"
+
+msgid "KIT_PURCHASE_PENDING"
+msgstr "Payment pending"
+
+msgid "KIT_PURCHASE_FAILED"
+msgstr "Purchase did not complete"
+
+msgid "KIT_RESTORED"
+msgstr "Purchases restored"
+
+msgid "KIT_SOUND_ON"
+msgstr "Sound: on"
+
+msgid "KIT_SOUND_OFF"
+msgstr "Sound: off"
+
+msgid "KIT_MUSIC_ON"
+msgstr "Music: on"
+
+msgid "KIT_MUSIC_OFF"
+msgstr "Music: off"
+
+msgid "KIT_HAPTICS_ON"
+msgstr "Vibration: on"
+
+msgid "KIT_HAPTICS_OFF"
+msgstr "Vibration: off"
+
+msgid "KIT_MOTION_FULL"
+msgstr "Motion: full"
+
+msgid "KIT_MOTION_REDUCED"
+msgstr "Motion: reduced"
+
+msgid "KIT_SAVED"
+msgstr "Progress saved"
+
+msgid "KIT_AD_OFFER"
+msgstr "Watch a short video?"
+
+msgid "KIT_AD_WATCH"
+msgstr "Watch"
+
+msgid "KIT_AD_NO"
+msgstr "No thanks"
+
+msgid "KIT_AD_REWARD_HINT"
+msgstr "You get a hint."
+
+msgid "KIT_AD_REWARD_UNDO"
+msgstr "You get an undo."
+
+msgid "KIT_AD_REWARD_EXTRA_MOVE"
+msgstr "You get an extra move."
+
+msgid "KIT_AD_REWARD_CONTINUE"
+msgstr "You can continue."
+
+msgid "KIT_AD_REWARD_EXTRA_CONTAINER"
+msgstr "You get an extra container."
+
+msgid "KIT_AD_REWARD_DOUBLE_REWARD"
+msgstr "Your reward is doubled."
