@@ -51,7 +51,7 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Next step uses: RELEASE.md "Order" (stage release before the store build); a new plugin needs an entry in kit/legal/notices.json (test fails otherwise)
 - Run: `python3 -m unittest discover -s tools -p test_kit.py` (kit test_money/test_flow)
 - Decision: D-063, D-064, D-065; feel reviews renewed (13/13 x3, spice-bazaar 12/13)
-- Open/issue: ad and price fixes are tested with mocks only, not on a device with real ads; target audience 13-17 vs 18+ waits for the user (UMP runs with under-age tag false); a refunded purchase is not revoked
+- Open/issue: ad and price fixes are tested with mocks only, not on a device with real ads; target audience stays 13+ (user, D-066), so before the store build ads need teen handling: max ad content rating set before initialize, and under-age treatment (UMP + request configuration) either from an age question or for everyone; waits for the user's choice; a refunded purchase is not revoked
 
 ### 08a-store-kit — done (5f7ff64)
 - Has: patchwork project/icon.svg (own icon), store/feature.svg, store.py (graphics, graphics_problems, png_info), tools/playconsole.py (packet, stale), games/patchwork/store/console.md
