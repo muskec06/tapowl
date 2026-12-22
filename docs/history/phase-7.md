@@ -61,3 +61,11 @@
 - Run: `python3 -m unittest discover -s tools -p test_kit.py`
 - Decision: D-058; feel reviews renewed (13/13 x3)
 - Open/issue: real purchase test with a license tester waits for Play Console (user); emulator smoke does not open settings
+
+### 06-signing — done, store run waits for keystore (5127e07)
+- Has: .github/workflows/release.yml (dispatch: game, dry_run), tools/release_check.py (problems), export_android `--upload-key` (upload_key, signing_env, check_signed), tools/test_signing.py
+- Next step uses: RELEASE.md secrets list; game.json version → version_code; store/releases.json for used codes
+- Run: `gh api -X POST repos/muskec06/tapowl/actions/workflows/release.yml/dispatches -f ref=main -f "inputs[game]=patchwork" -F "inputs[dry_run]=true"`
+- Decision: D-059; report docs/reports/2026-12-18-phase-7-interim-2.md
+- Verified: dry run 50388980133 (owner-approved) built a signed AAB, version_code 100, signer = upload key, bundletool valid, 33.6 MB artifact; no secret in the log
+- Open/issue: runs dispatched from a session need the owner's approval in Actions; store run waits for keystore secrets + stage release

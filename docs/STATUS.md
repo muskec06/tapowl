@@ -4,8 +4,8 @@ Each session runs the first "pending" or "partial" step in the table below.
 Rules: CLAUDE.md → "Session order".
 
 **Next step:** phase-7/08b-closed-test (needs the user's Play Console account)
-**Report counter:** 2 completed steps (interim report at 4; phase report at phase end)
-**Last report:** docs/reports/2026-12-18-phase-7-interim.md
+**Report counter:** 3 completed steps (interim report at 4; phase report at phase end)
+**Last report:** docs/reports/2026-12-18-phase-7-interim-2.md
 **Completed phases:** 0, 1, 2, 3, 4, 5, 6 (tables in docs/history/phase-0.md … phase-6.md; 4/06 open)
 
 ## Phases
@@ -40,10 +40,18 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [06-signing](steps/phase-7/06-signing.md) | done (dry run verified) | 5127e07 |
 | [07-privacy](steps/phase-7/07-privacy.md) | done | cc53737 |
 | [08a-store-kit](steps/phase-7/08a-store-kit.md) | done | 5f7ff64 |
+| [08a2-pre-release-fixes](steps/phase-7/08a2-pre-release-fixes.md) | done | ea9e655 |
 | [08b-closed-test](steps/phase-7/08b-closed-test.md) | pending (user's Play account) | |
 | [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
 ## Latest handoff notes
+
+### 08a2-pre-release-fixes — done (ea9e655)
+- Has: kit 0.12.0: Ads.preload_ads, provider is_ready/prepare/show_failed (AdMob, FakeAds), Consent.is_gathering, Iap.load_prices + prices_changed, flow/screens/licenses.tscn, legal/notices.json; ci.yml games base = last passed ci push
+- Next step uses: RELEASE.md "Order" (stage release before the store build); a new plugin needs an entry in kit/legal/notices.json (test fails otherwise)
+- Run: `python3 -m unittest discover -s tools -p test_kit.py` (kit test_money/test_flow)
+- Decision: D-063, D-064, D-065; feel reviews renewed (13/13 x3, spice-bazaar 12/13)
+- Open/issue: ad and price fixes are tested with mocks only, not on a device with real ads; target audience 13-17 vs 18+ waits for the user (UMP runs with under-age tag false); a refunded purchase is not revoked
 
 ### 08a-store-kit — done (5f7ff64)
 - Has: patchwork project/icon.svg (own icon), store/feature.svg, store.py (graphics, graphics_problems, png_info), tools/playconsole.py (packet, stale), games/patchwork/store/console.md
@@ -58,14 +66,6 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 - Run: `python3 tools/privacy.py check`
 - Decision: D-061 (publisher "tapowl (Mustafa Keceli)", contact chosen by the user); also kit 0.11.1 Feel fix (D-060, 7372810) from the user's hint bug report
 - Wording approved by the user (2026-12-20), including "not directed at children under 13"; Play target audience must match
-
-### 06-signing — done, store run waits for keystore (5127e07)
-- Has: .github/workflows/release.yml (dispatch: game, dry_run), tools/release_check.py (problems), export_android `--upload-key` (upload_key, signing_env, check_signed), tools/test_signing.py
-- Next step uses: RELEASE.md secrets list; game.json version → version_code; store/releases.json for used codes
-- Run: `gh api -X POST repos/muskec06/tapowl/actions/workflows/release.yml/dispatches -f ref=main -f "inputs[game]=patchwork" -F "inputs[dry_run]=true"`
-- Decision: D-059; report docs/reports/2026-12-18-phase-7-interim-2.md
-- Verified: dry run 50388980133 (owner-approved) built a signed AAB, version_code 100, signer = upload key, bundletool valid, 33.6 MB artifact; no secret in the log
-- Open/issue: runs dispatched from a session need the owner's approval in Actions; store run waits for keystore secrets + stage release
 
 ## Tried and dropped
 
