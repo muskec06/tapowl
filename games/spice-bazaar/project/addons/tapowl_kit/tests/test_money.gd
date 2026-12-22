@@ -227,6 +227,8 @@ func _run() -> void:
 	for i in 4:
 		await process_frame
 	check(rewards == [1], "failed video gives no reward")
+	check(host.find_child("Toast", true, false) != null, "failed video tells the player")
+	await _slow_ads(host)
 	check(ads.offer_rewarded(host, "free_coins", func(): pass) == null, "unconfigured placement")
 
 	var now := [0.0]
@@ -234,6 +236,18 @@ func _run() -> void:
 	check(ads.interstitial_block(4) == "before first_level", "no interstitial before level 5")
 	check(ads.interstitial_block(5) == "first minutes", "quiet first minutes")
 	now[0] = 400.0
+	ads.provider.loaded = false
+	ads.provider.no_fill = true
+	var frame: int = Engine.get_process_frames()
+	var shown: int = ads.provider.shown.size()
+	check(not await ads.on_level_end(5) and Engine.get_process_frames() == frame
+			and ads.provider.shown.size() == shown, "a level end never waits for a missing ad")
+	check(ads.interstitial_block(6) == "", "a skipped ad does not count as shown")
+	ads.provider.no_fill = false
+	ads.provider.load_frames = 1
+	ads.preload_ads()
+	for i in 3:
+		await process_frame
 	check(await ads.on_level_end(5), "interstitial at level 5")
 	check(ads.interstitial_block(6) == "too soon", "spacing")
 	save.data.purchases.payer = true
@@ -265,18 +279,63 @@ func _admob_provider() -> void:
 			and rewarded.log.has(["destroy", 1]), "admob loads the test unit and frees the ad")
 	for i in 5:
 		await process_frame
-	check(p._loaded.has("rewarded"), "admob preloads the next rewarded ad")
+	check(p.is_ready("rewarded"), "admob preloads the next rewarded ad")
+	p._loaded.rewarded.at -= Admob.MAX_AGE + 1.0
+	check(not p.is_ready("rewarded") and rewarded.log.has(["destroy", 2]), "old ads are dropped")
+	# Two callers while one ad loads share it.
+	var loads: int = rewarded.log.filter(func(e): return e[0] == "load").size()
+	p.prepare("rewarded", self)
+	check(await p.prepare("rewarded", self), "prepare joins a running load")
+	check(rewarded.log.filter(func(e): return e[0] == "load").size() == loads + 1, "one load only")
 	rewarded.earn = false
-	check(not await p.show("rewarded", "hint", self), "closing early earns nothing")
+	check(not await p.show("rewarded", "hint", self) and not p.show_failed,
+			"closing early earns nothing and is not a failure")
 	check(await p.show("interstitial", "level_end", self), "admob interstitial")
 	inter.fail_load = true
 	for i in 5:
 		await process_frame
 	p._loaded.erase("interstitial")
-	check(not await p.show("interstitial", "level_end", self), "no fill shows nothing")
+	check(not await p.show("interstitial", "level_end", self) and p.show_failed,
+			"no fill shows nothing")
+	check(inter.log.back()[0] == "destroy", "a failed load is freed")
 	check(not await p.show("banner", "x", self), "unknown format refused")
 	for o in [core, rewarded, inter]:
 		o.free()
+
+
+## A rewarded ad that is not loaded: wait popup, cancel, no fill, then success.
+func _slow_ads(host: Control) -> void:
+	var ads: Node = root.get_node("Ads")
+	var rewards := []
+	var offer := func() -> void:
+		var popup: Control = ads.offer_rewarded(host, "hint", func(): rewards.append(1))
+		popup.find_children("*", "Button", true, false)[0].pressed.emit()
+	var shown: int = ads.provider.shown.size()
+	ads.provider.loaded = false
+	ads.provider.load_frames = 6
+	offer.call()
+	await process_frame
+	var wait: Node = host.find_child("AdLoading", true, false)
+	check(wait != null, "a loading ad shows a wait popup")
+	wait.find_children("*", "Button", true, false)[0].pressed.emit()
+	for i in 10:
+		await process_frame
+	check(rewards.is_empty() and ads.provider.shown.size() == shown
+			and host.find_child("AdLoading", true, false) == null, "a cancelled offer shows no ad")
+	ads.provider.loaded = false
+	ads.provider.no_fill = true
+	offer.call()
+	for i in 10:
+		await process_frame
+	check(rewards.is_empty() and ads.provider.shown.size() == shown
+			and host.find_child("AdLoading", true, false) == null, "no fill closes the wait popup")
+	ads.provider.no_fill = false
+	offer.call()
+	for i in 14:
+		await process_frame
+	check(rewards == [1] and host.find_child("AdLoading", true, false) == null,
+			"a slow ad still gives its reward")
+	ads.provider.loaded = true
 
 
 func _play_provider() -> void:
@@ -285,6 +344,14 @@ func _play_provider() -> void:
 	var mock := MockBilling.new()
 	p._plugin = mock
 	p.product_ids = ["remove_ads"]
+	var iap: Node = root.get_node("Iap")
+	iap.provider = p
+	check(iap.price_text("remove_ads") == "", "no USD price while Play has not answered")
+	var told := []
+	iap.prices_changed.connect(func(): told.append(1))
+	await iap.load_prices()
+	check(iap.price_text("remove_ads") == "€2,99" and told == [1], "Play price before any purchase")
+	iap.provider = Fakes.FakeIap.new()
 	check(await p.buy("remove_ads", self) == "purchased" and mock.acked == ["t-remove_ads"],
 			"play purchase is acknowledged")
 	check(p.price("remove_ads") == "€2,99", "play price from product details")

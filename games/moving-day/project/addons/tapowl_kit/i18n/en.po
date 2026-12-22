@@ -92,3 +92,18 @@ msgstr "You get an extra container."
 
 msgid "KIT_AD_REWARD_DOUBLE_REWARD"
 msgstr "Your reward is doubled."
+
+msgid "KIT_REMOVE_ADS_PLAIN"
+msgstr "Remove ads"
+
+msgid "KIT_AD_LOADING"
+msgstr "Loading video…"
+
+msgid "KIT_AD_FAILED"
+msgstr "No video available right now"
+
+msgid "KIT_CANCEL"
+msgstr "Cancel"
+
+msgid "KIT_LICENSES"
+msgstr "Licenses"

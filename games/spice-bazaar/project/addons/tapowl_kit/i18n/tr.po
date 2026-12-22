@@ -92,3 +92,18 @@ msgstr "Bir ek kap kazanırsın."
 
 msgid "KIT_AD_REWARD_DOUBLE_REWARD"
 msgstr "Ödülün iki katına çıkar."
+
+msgid "KIT_REMOVE_ADS_PLAIN"
+msgstr "Reklamları kaldır"
+
+msgid "KIT_AD_LOADING"
+msgstr "Video yükleniyor…"
+
+msgid "KIT_AD_FAILED"
+msgstr "Şu anda video yok"
+
+msgid "KIT_CANCEL"
+msgstr "Vazgeç"
+
+msgid "KIT_LICENSES"
+msgstr "Lisanslar"

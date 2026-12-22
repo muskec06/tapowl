@@ -2,6 +2,8 @@
 # Default settings screen (a template may provide its own res://scenes/settings.tscn).
 extends Control
 
+var _buy: Button
+
 
 func _ready() -> void:
 	var box: VBoxContainer = UI.screen_root(self)
@@ -27,6 +29,9 @@ func _ready() -> void:
 				func(): get_node("/root/Consent").open_privacy_options())
 		privacy.name = "PrivacyOptions"
 		box.add_child(privacy)
+	var legal := UI.button(tr("KIT_LICENSES"), func(): Flow.goto("licenses"))
+	legal.name = "Licenses"
+	box.add_child(legal)
 	box.add_child(UI.button(tr("KIT_BACK"), func(): Flow.back()))
 
 
@@ -54,7 +59,12 @@ func _purchases(box: Container) -> void:
 	if iap.owns("remove_ads"):
 		box.add_child(UI.label(tr("KIT_ADS_REMOVED"), "body"))
 	else:
-		var buy := UI.button(tr("KIT_REMOVE_ADS") % iap.price_text("remove_ads"))
+		var buy := UI.button("")
+		_buy = buy
+		_price_text()
+		iap.prices_changed.connect(_price_text)
+		if iap.price_text("remove_ads") == "":
+			iap.load_prices()
 		buy.name = "RemoveAds"
 		buy.pressed.connect(func():
 			buy.disabled = true
@@ -75,3 +85,12 @@ func _purchases(box: Container) -> void:
 		await iap.restore()
 		UI.toast(self, tr("KIT_RESTORED"), 1.5))
 	box.add_child(restore)
+
+
+## The price joins the button once the store has answered.
+func _price_text() -> void:
+	var iap: Node = get_node("/root/Iap")
+	if iap.owns("remove_ads"):
+		return
+	var price: String = iap.price_text("remove_ads")
+	_buy.text = tr("KIT_REMOVE_ADS_PLAIN") if price == "" else tr("KIT_REMOVE_ADS") % price

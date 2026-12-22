@@ -4,7 +4,8 @@
 # in games without the plugin; create() returns null there. Same show() as FakeAds.
 # Ad unit IDs come from project settings written into the export copy by
 # tools/export_android.py (store builds: GitHub Secrets; every other build: Google's
-# public test IDs below). The SDK starts on the first show(), after Consent allowed it.
+# public test IDs below). The SDK starts on the first prepare(), after Consent allowed it.
+# prepare() loads an ad ahead of time; show() only then needs no waiting.
 extends RefCounted
 
 const CORE := "PoingGodotAdMob"
@@ -16,6 +17,7 @@ const TEST_UNITS := {"interstitial": "ca-app-pub-3940256099942544/1033173712",
 		"rewarded": "ca-app-pub-3940256099942544/5224354917"}
 const SETTING := "tapowl/ads/%s_unit"
 const TIMEOUT := 15.0
+const MAX_AGE := 55.0 * 60.0  # Google drops loaded ads after an hour
 const REQUEST_AGENT := "Godot-PoingStudios-5.1.0"
 
 var name := "admob"
@@ -23,7 +25,11 @@ var units := {}
 var _core: Object
 var _plugins := {}
 var _started := false
-var _loaded := {}  # kind -> uid of a loaded, unshown ad
+var _starting := false
+var _loaded := {}  # kind -> {"uid", "at"} of a loaded, unshown ad
+var _loading := {}
+## True when the last show() could not show an ad (not: the player closed it early).
+var show_failed := false
 
 
 static func create() -> Object:
@@ -40,17 +46,44 @@ static func create() -> Object:
 	return p
 
 
-## Shows an ad; returns true when it completed (rewarded: reward earned).
-func show(kind: String, placement: String, tree: SceneTree) -> bool:
+## True when an ad of this kind is loaded and can show without waiting.
+func is_ready(kind: String) -> bool:
+	if not _loaded.has(kind):
+		return false
+	if Time.get_unix_time_from_system() - _loaded[kind].at > MAX_AGE:
+		_plugins[kind].destroy(_loaded[kind].uid)
+		_loaded.erase(kind)
+		return false
+	return true
+
+
+## Loads an ad for a later show(); a call while one is loading waits for that one.
+## Returns is_ready(). At most about 30 s (SDK start and load, each with a timeout).
+func prepare(kind: String, tree: SceneTree) -> bool:
 	if not _plugins.has(kind):
 		return false
+	if _loading.has(kind):
+		while _loading.has(kind):
+			await tree.process_frame
+		return is_ready(kind)
+	if is_ready(kind):
+		return true
+	_loading[kind] = true
 	await _start(tree)
-	var uid: int = _loaded.get(kind, -1)
-	_loaded.erase(kind)
-	if uid < 0:
-		uid = await _load(kind, tree)
-	if uid < 0:
+	var uid: int = await _load(kind, tree)
+	if uid >= 0:
+		_loaded[kind] = {"uid": uid, "at": Time.get_unix_time_from_system()}
+	_loading.erase(kind)
+	return uid >= 0
+
+
+## Shows an ad; returns true when it completed (rewarded: reward earned).
+func show(kind: String, placement: String, tree: SceneTree) -> bool:
+	show_failed = true
+	if not await prepare(kind, tree):
 		return false
+	var uid: int = _loaded[kind].uid
+	_loaded.erase(kind)
 	var plugin: Object = _plugins[kind]
 	var prefix: String = SIGNAL_PREFIX[kind]
 	var box := {"done": false, "earned": false, "failed": false}
@@ -79,16 +112,19 @@ func show(kind: String, placement: String, tree: SceneTree) -> bool:
 		if s[0].is_connected(s[1]):
 			s[0].disconnect(s[1])
 	plugin.destroy(uid)
-	_warm.call_deferred(kind, tree)
+	prepare.call_deferred(kind, tree)  # the next ad
+	show_failed = box.failed
 	if box.failed:
 		return false
 	return box.earned if kind == "rewarded" else true
 
 
 func _start(tree: SceneTree) -> void:
+	while _starting:
+		await tree.process_frame
 	if _started:
 		return
-	_started = true
+	_starting = true
 	var box := {"done": false}
 	var done := func(_status: Dictionary): box.done = true
 	Signal(_core, "on_initialization_complete").connect(done, CONNECT_ONE_SHOT)
@@ -96,16 +132,10 @@ func _start(tree: SceneTree) -> void:
 	var start := Time.get_ticks_msec()
 	while not box.done and Time.get_ticks_msec() - start < TIMEOUT * 1000.0:
 		await tree.process_frame
+	_started = true
+	_starting = false
 	print("tapowl-ads: admob started (%s units)" % (
 			"test" if units.values() == TEST_UNITS.values() else "store"))
-
-
-## Loads the next ad of a kind in the background, so the next show() is instant.
-func _warm(kind: String, tree: SceneTree) -> void:
-	if not _loaded.has(kind):
-		var uid: int = await _load(kind, tree)
-		if uid >= 0:
-			_loaded[kind] = uid
 
 
 ## Loads one ad; returns its uid, or -1 on failure or timeout.
@@ -134,4 +164,7 @@ func _load(kind: String, tree: SceneTree) -> int:
 		await tree.process_frame
 	ok_sig.disconnect(loaded)
 	fail_sig.disconnect(failed)
-	return uid if box.ok else -1
+	if not box.ok:
+		plugin.destroy(uid)
+		return -1
+	return uid

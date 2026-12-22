@@ -1,60 +1,60 @@
 {
   "schema": 1,
-  "date": "2026-12-20",
+  "date": "2026-12-22",
   "reviewer": "independent agent: checklist, screenshots and events.md only",
-  "project_sha256": "e8c3da3daf9c4e115e75f4757ea5fc233800e1b4c804b61e4864d297e8686821",
+  "project_sha256": "d6b5d86f177ebc740dade0a34f49daeae75af8fcb1d4bf16e5e8fca5b2dff32d",
   "items": {
     "press_feedback": {
       "ok": true,
-      "note": "All 9 UI buttons use TapButton (light haptic, tap sound, scale tween), and tapping a shelf plays the tap sound with a light haptic (level.gd:253-254, 295)."
+      "note": "All 9 buttons use TapButton (light haptic, tap sound, scale tween) and shelf taps play tap plus a light haptic (level.gd:253-254)."
     },
     "move_motion": {
       "ok": true,
-      "note": "A move squashes the grid and bounces the destination shelf through Feel.squash and Feel.bounce (level.gd:306, 318); there is no explicit slide or lift of the pot itself."
+      "note": "Moves call Feel.pop on pots and Feel.bounce on the target shelf (level.gd:274, 318), and the selected pots appear lifted in level-mid."
     },
     "completion_burst": {
       "ok": true,
-      "note": "Filling a shelf plays a pop sound, pops the pots and fires a 'burst' particle with a medium haptic (level.gd:270-279)."
+      "note": "A particle burst at a shelf's centre with a medium haptic is called at level.gd:278-279, separate from the win confetti."
     },
     "win_celebration": {
       "ok": true,
-      "note": "A win fires confetti, a heavy haptic and the success sound, and result.png shows a clear 'Stall tidy!' screen with three popped-in stars and the move count."
+      "note": "Confetti, heavy haptic and success sound (level.gd:328-331) lead to a clear 'Stall tidy!' result screen with popping stars."
     },
     "fail_feedback": {
       "ok": true,
-      "note": "A wrong tap shakes the shelf (Feel.shake, 8.0) with a medium haptic, and a lost level adds a screen shake and the fail sound (level.gd:264-265, 333-335)."
+      "note": "A shelf shake with a medium haptic (level.gd:264-265) reads as the wrong-tap response, and failing adds a screen shake and fail sound."
     },
     "sound_events": {
       "ok": true,
-      "note": "Tap ('tap'), move/complete ('pop'), win ('success') and fail ('fail') each have an Audio.play call."
+      "note": "Tap, pop, success and fail sounds are all played in level.gd (253, 270, 331, 335)."
     },
     "haptics": {
       "ok": true,
-      "note": "Light, medium and heavy Feel.haptic calls are tied to taps, wrong moves, completions, wins and fails."
+      "note": "Light, medium and heavy haptics cover taps, wrong moves, completed shelves, win and fail."
     },
     "reduce_motion": {
       "ok": true,
-      "note": "Shakes, bounces, squash and pops all go through kit Feel calls, and level.gd:208 checks Feel.reduce_motion(); TapButton's small press-scale tween is a raw tween, though inside the kit."
+      "note": "Every listed shake, bounce, squash and pop is a kit Feel call, and level.gd:208 checks Feel.reduce_motion() explicitly."
     },
     "glanceable": {
       "ok": true,
-      "note": "Five shelves with large high-contrast pots, a highlighted selected shelf and a yellow arrow hint make the state readable at a glance at 390x844."
+      "note": "Five large, well-separated shelves with high-contrast pots and a gold highlight on the selected shelf read at once at 390x844."
     },
     "shape_coding": {
       "ok": true,
-      "note": "Each spice has its own icon on the pot (burst/star for red, leaf for blue, chili for green), so the kinds differ by shape as well as color, although the pot silhouettes are identical."
+      "note": "Each pot colour carries its own icon: star anise on red, leaf on blue, chili on green."
     },
     "palette": {
       "ok": true,
-      "note": "Menu, level and result share the same navy background, green buttons and font, so they read as one game, though the cool navy and glass-tube shelves do not evoke the clay-and-wood bazaar theme."
+      "note": "Menu, level and result share the navy background, green buttons, yellow accents and the same font."
     },
     "clear_next": {
       "ok": true,
-      "note": "The menu leads with 'Open the bazaar', the level shows an instruction line plus an arrow at the shelf to tap, and the result offers 'Next stall' first."
+      "note": "The menu leads with 'Open the bazaar', the level has an arrow and instruction, and the result leads with 'Next stall', though primary and secondary buttons share one style."
     },
     "idle_life": {
       "ok": false,
-      "note": "No idle animation (ambient particles, breathing pots, bobbing arrow) appears in the event list, and the screenshots give no sign of one."
+      "note": "Only the tutorial arrow shifts slightly between the level shots; no idle motion is evident on the menu, result or outside the tutorial."
     }
   }
 }

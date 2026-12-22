@@ -10,12 +10,28 @@ class FakeAds:
 	var fail_next := false
 	var fail_all := false
 	var shown: Array = []
+	var show_failed := false
+	## Scripted loading: not loaded until prepare() ran for load_frames; no_fill fails it.
+	var loaded := true
+	var load_frames := 1
+	var no_fill := false
+
+	func is_ready(_kind: String) -> bool:
+		return loaded
+
+	func prepare(_kind: String, tree: SceneTree) -> bool:
+		if not loaded:
+			for i in load_frames:
+				await tree.process_frame
+			loaded = not no_fill
+		return loaded
 
 	## Shows an ad; returns true when it completed (rewarded: reward earned).
 	func show(kind: String, placement: String, tree: SceneTree) -> bool:
 		await tree.process_frame
 		var ok := not (fail_all or fail_next)
 		fail_next = false
+		show_failed = not ok
 		shown.append({"kind": kind, "placement": placement, "ok": ok})
 		return ok
 
@@ -56,6 +72,9 @@ class FakeIap:
 
 	func price(_product_id: String) -> String:
 		return ""
+
+	func load_prices(tree: SceneTree) -> void:
+		await tree.process_frame
 
 
 class FakeAnalytics:

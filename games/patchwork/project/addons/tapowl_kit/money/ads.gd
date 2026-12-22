@@ -4,6 +4,8 @@
 # placement rules come from res://monetization.json (written from game.json by kit_sync):
 # interstitial not before first_level, then every every_levels levels, never for payers,
 # and not during the first QUIET_SECONDS of the player's first session.
+# Ads load ahead of time once Consent allows it. A level end never waits for an ad that
+# is not loaded (it is skipped); a rewarded offer waits in a popup the player can cancel.
 extends Node
 
 const Fakes := preload("res://addons/tapowl_kit/money/fake_providers.gd")
@@ -19,6 +21,7 @@ var config := {}
 var clock: Callable = func() -> float: return Time.get_ticks_msec() / 1000.0
 var history: Array = []
 var _last_interstitial_level := 0
+var _offer := 0  # number of the current rewarded offer; a cancelled one is outdated
 
 
 func _ready() -> void:
@@ -30,6 +33,27 @@ func _ready() -> void:
 	if save != null:
 		save.data.stats.sessions = int(save.data.stats.sessions) + 1
 		save.save_data()
+	_watch_consent.call_deferred()  # Consent is a later autoload
+
+
+func _watch_consent() -> void:
+	var consent := get_node_or_null("/root/Consent")
+	if consent != null and provider.name != "fake":
+		consent.changed.connect(func(_state): preload_ads())
+		if consent.gathered:
+			preload_ads()
+
+
+## Loads the kinds of ads this game shows, if Consent allows requests (never waits).
+func preload_ads() -> void:
+	var consent := get_node_or_null("/root/Consent")
+	if consent != null and not consent.can_request_ads():
+		return
+	if not rewarded_placements().is_empty():
+		provider.prepare("rewarded", get_tree())
+	var payer: bool = has_node("/root/Iap") and get_node("/root/Iap").is_payer()
+	if not config.get("interstitial", {}).is_empty() and not payer:
+		provider.prepare("interstitial", get_tree())
 
 
 func rewarded_placements() -> Array:
@@ -57,20 +81,28 @@ func offer_rewarded(parent: Node, placement: String, on_reward: Callable) -> Con
 		return null
 	var ui := get_node("/root/UI")
 	return ui.popup(parent, tr("KIT_AD_OFFER"), tr("KIT_AD_REWARD_" + placement.to_upper()), [
-		[tr("KIT_AD_WATCH"), func(): _rewarded(placement, on_reward)],
+		[tr("KIT_AD_WATCH"), func(): _rewarded(parent, placement, on_reward)],
 		[tr("KIT_AD_NO"), null],
 	])
 
 
-## Call when a level ends; shows an interstitial when the rules allow. Returns shown.
+## Call when a level ends; shows an interstitial when the rules allow and one is loaded
+## (else it loads one for a later level and returns at once). Returns shown.
 func on_level_end(level: int) -> bool:
 	if demo_mode():
 		return false
 	var reason := interstitial_block(level)
 	if reason != "":
 		return false
+	var consent := get_node_or_null("/root/Consent")
+	if consent != null and consent.is_gathering():
+		return false
+	if not provider.is_ready("interstitial"):
+		preload_ads()
+		return false
+	if not await _show("interstitial", "level_end", level):
+		return false
 	_last_interstitial_level = level
-	await _show("interstitial", "level_end", level)
 	return true
 
 
@@ -92,9 +124,41 @@ func interstitial_block(level: int) -> String:
 	return ""
 
 
-func _rewarded(placement: String, on_reward: Callable) -> void:
-	if await _show("rewarded", placement, -1):
+func _rewarded(parent: Node, placement: String, on_reward: Callable) -> void:
+	_offer += 1
+	var mine := _offer
+	var ui := get_node("/root/UI")
+	if not provider.is_ready("rewarded"):
+		var wait: Control = ui.popup(parent, tr("KIT_AD_LOADING"), "", [
+			[tr("KIT_CANCEL"), func(): _offer += 1],
+		])
+		wait.name = "AdLoading"
+		var ready := await _prepare_rewarded()
+		# Cancelled, or the screen is gone: the loaded ad waits for the next offer.
+		if mine != _offer or not is_instance_valid(parent) or not parent.is_inside_tree():
+			return
+		wait.queue_free()
+		if not ready:
+			ui.toast(parent, tr("KIT_AD_FAILED"), 2.0)
+			return
+	var earned := await _show("rewarded", placement, -1)
+	if not is_instance_valid(parent) or not parent.is_inside_tree():
+		return
+	if earned:
 		on_reward.call()
+	elif provider.show_failed or _refused():
+		ui.toast(parent, tr("KIT_AD_FAILED"), 2.0)
+
+
+func _prepare_rewarded() -> bool:
+	var consent := get_node_or_null("/root/Consent")
+	if consent != null and not await consent.gather():
+		return false
+	return await provider.prepare("rewarded", get_tree())
+
+
+func _refused() -> bool:
+	return not history.is_empty() and history.back().has("refused")
 
 
 func _show(kind: String, placement: String, level: int) -> bool:

@@ -8,6 +8,8 @@ extends Node
 signal purchased(product_id: String)
 ## A purchase waits for payment (Play "pending"); it is granted by a later restore.
 signal pending(product_id: String)
+## Store prices arrived; read them with price_text().
+signal prices_changed
 
 const Fakes := preload("res://addons/tapowl_kit/money/fake_providers.gd")
 const Play := preload("res://addons/tapowl_kit/money/play_billing_provider.gd")
@@ -28,7 +30,12 @@ func _ready() -> void:
 	if provider == null:
 		provider = Fakes.FakeIap.new()
 	else:
-		restore.call_deferred()
+		_start_store.call_deferred()
+
+
+func _start_store() -> void:
+	await restore()
+	await load_prices()
 
 
 func product(product_id: String) -> Dictionary:
@@ -50,10 +57,17 @@ func store_available() -> bool:
 	return provider.name != "fake" or OS.has_feature("editor")
 
 
-## Localized price from the store, else the game.json USD price.
+## Asks the store for localized prices (at start; settings asks again when one is missing).
+func load_prices() -> void:
+	await provider.load_prices(get_tree())
+	prices_changed.emit()
+
+
+## Localized price from the store; "" while a real store has not answered (never a wrong
+## currency). The fake store shows the game.json USD price.
 func price_text(product_id: String) -> String:
 	var text: String = provider.price(product_id)
-	if text == "" and products.has(product_id):
+	if text == "" and provider.name == "fake" and products.has(product_id):
 		text = "$%.2f" % float(products[product_id].get("price_usd", 0.0))
 	return text
 

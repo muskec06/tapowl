@@ -95,6 +95,11 @@ func restore(owned: Array, tree: SceneTree) -> Array:
 	return out
 
 
+## Asks Play for the products' details, so price() knows the localized prices.
+func load_prices(tree: SceneTree) -> void:
+	await _ready_for(tree, product_ids)
+
+
 ## Localized price from Play ("" until the product details arrived).
 func price(product_id: String) -> String:
 	var offers = _details.get(product_id, {}).get("one_time_purchase_offer_details_list")

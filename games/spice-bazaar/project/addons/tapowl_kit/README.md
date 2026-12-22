@@ -46,7 +46,8 @@ inside a scaffolded game (tools/test_kit.py).
   locale = saved, else OS language if supported, else en; `set_locale()` saves and calls
   `Flow.reload()`; `next_locale()`, `plural(key, n)` (key_ONE/key_OTHER with `{n}`), `number(n)`.
 - `flow/screens/settings.tscn`: default settings screen (sound, music, vibration, motion,
-  language, back); Flow uses kit screens when `res://scenes/<name>.tscn` is missing.
+  language, licenses, back); `licenses.tscn`: third-party notices (`legal/notices.json`
+  plus the engine's own list); Flow uses kit screens when `res://scenes/<name>.tscn` is missing.
 - `bridge/i18n_measure.gd`: builds each screen per locale at 390x844 and prints OVERFLOW
   lines (used by the i18n gate).
 - `money/` (D-008, fake providers until Phase 7; each autoload has a swappable `provider`):
@@ -58,9 +59,13 @@ inside a scaffolded game (tools/test_kit.py).
     settings `tapowl/ads/*_unit`, Google test IDs by default) on store candidates, else
     `FakeAds`. `demo_mode()` (fake provider outside the editor: web demo, other games):
     rewarded placements are free without a popup and no interstitial runs (D-051).
+    Providers have `is_ready(kind)`, `await prepare(kind, tree)`, `await show(...)`: ads
+    load once consent allows; a level end skips an ad that is not loaded, a rewarded
+    offer waits in a popup with Cancel and tells the player when no video came (D-063).
   - `Iap`: `products`, `await buy(id)` (true when owned now; `last_result` purchased,
     pending, cancelled, owned or error), `await restore()`, `owns(id)`, `is_payer()`,
-    `store_available()`, `price_text(id)`, signals `purchased(id)`, `pending(id)`.
+    `store_available()`, `price_text(id)`, signals `purchased(id)`, `pending(id)`,
+    `prices_changed` (`price_text` is "" until Play has answered).
     Provider: Play Billing (`money/play_billing_provider.gd`, plugin singleton,
     acknowledges purchases, restores at start) on store candidates, else `FakeIap`
     (scripted `queue`, `store_owned`). Settings offer "Remove ads" and "Restore

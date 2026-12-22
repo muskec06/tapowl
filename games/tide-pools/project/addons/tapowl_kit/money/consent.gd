@@ -60,6 +60,11 @@ func gather() -> bool:
 	return can_request_ads()
 
 
+## True while the consent flow of this session is still running.
+func is_gathering() -> bool:
+	return _gathering
+
+
 func can_request_ads() -> bool:
 	return state == "not_required" or state == "obtained"
 

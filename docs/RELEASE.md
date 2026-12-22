@@ -5,8 +5,11 @@ with all 14 gates passing. Nothing here publishes on its own.
 
 ## Candidate
 - First candidate: **patchwork** (block template), chosen by the user on 2026-12-18.
-- It moves to stage `release` with `python3 tools/stage.py patchwork release
-  --confirmed-by-user` once its AAB is in a closed test track (step 08).
+- Order (D-065): the user confirms the closed test → `python3 tools/stage.py patchwork
+  release --confirmed-by-user` → release workflow (store mode needs stage `release`) →
+  the user uploads the AAB to the closed test track → a session records the version code
+  in store/releases.json. Stage `release` means "goes to a store track", not "live in
+  production"; production stays a separate decision of the user after the closed test.
 
 ## Steps and who does what
 | Step | Claude (in the repo / CI) | The user (accounts, consoles) |

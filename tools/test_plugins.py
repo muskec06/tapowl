@@ -3,6 +3,7 @@
 
 import copy
 import hashlib
+import json
 import os
 import sys
 import tempfile
@@ -93,6 +94,22 @@ class InstallTest(unittest.TestCase):
             self.assertIn('"v1"', (project / "addons/admob/ios/bin/package.gd").read_text())
             self.assertTrue((project / "addons/admob/csharp/.gdignore").exists())
             self.assertIn("res://addons/admob/plugin.cfg", (project / "project.godot").read_text())
+
+
+class NoticesTest(unittest.TestCase):
+    def test_every_plugin_and_the_font_have_a_notice(self):
+        kit = Path(__file__).resolve().parent.parent / "kit"
+        notices = json.loads((kit / "legal" / "notices.json").read_text())["notices"]
+        by_plugin = {n["plugin"]: n for n in notices if "plugin" in n}
+        pins = json.loads((Path(__file__).resolve().parent / "plugins.json").read_text())["plugins"]
+        self.assertEqual(set(by_plugin), set(pins))
+        for key, pin in pins.items():
+            self.assertEqual(by_plugin[key]["license"], pin["license"])
+            self.assertIn("Copyright", by_plugin[key]["text"])
+            self.assertIn("Permission is hereby granted", by_plugin[key]["text"])
+        font = (kit / "ui" / "fonts" / "OFL.txt").read_text().strip()
+        self.assertIn(font, [n["text"] for n in notices])
+
 
 
 class CandidateExportTest(unittest.TestCase):

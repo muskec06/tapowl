@@ -39,6 +39,7 @@ func _run() -> void:
 	if flow.has_screen("settings"):
 		var consent: Node = root.get_node("Consent")
 		consent.privacy_options = true
+		root.get_node("Save").data.purchases = {"owned": {}, "payer": false}
 		check(await flow.goto("settings"), "goto settings")
 		check(flow.back_action() == "back", "back button in settings goes back")
 		check(current_scene.find_child("PrivacyOptions", true, false) != null,
@@ -48,6 +49,16 @@ func _run() -> void:
 					and current_scene.find_child("RestorePurchases", true, false) != null,
 					"remove ads and restore purchases in settings")
 		consent.privacy_options = false
+		check(current_scene.find_child("Licenses", true, false) != null, "licenses entry in settings")
+		check(await flow.goto("licenses"), "goto licenses")
+		var texts := []
+		for l in current_scene.find_children("*", "Label", true, false):
+			texts.append(l.text)
+		var all := "\n".join(texts)
+		check("Nunito Project Authors" in all and "Juan Linietsky" in all and "FreeType" in all
+				and not "Poing" in all, "licenses: font, engine and only the plugins present")
+		check(flow.back_action() == "back" and await flow.back() and flow.current == "settings",
+				"back to settings")
 		flow.go_back()
 		while flow.busy or flow.current != "menu":
 			await process_frame
