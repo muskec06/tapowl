@@ -69,3 +69,10 @@
 - Decision: D-059; report docs/reports/2026-12-18-phase-7-interim-2.md
 - Verified: dry run 50388980133 (owner-approved) built a signed AAB, version_code 100, signer = upload key, bundletool valid, 33.6 MB artifact; no secret in the log
 - Open/issue: runs dispatched from a session need the owner's approval in Actions; store run waits for keystore secrets + stage release
+
+### 07-privacy — done (cc53737)
+- Has: tools/privacy.py (render, write, problems, sections, DATA_SAFETY, plugin_gaps), docs/publisher.json, pages via export_web.build_site, store gate + CI "privacy.py check", RELEASE.md data safety table
+- Next step uses: policy URL https://muskec06.github.io/tapowl/<id>/privacy/ (live for patchwork, EN + TR); DATA_SAFETY for the console form
+- Run: `python3 tools/privacy.py check`
+- Decision: D-061 (publisher "tapowl (Mustafa Keceli)", contact chosen by the user); also kit 0.11.1 Feel fix (D-060, 7372810) from the user's hint bug report
+- Wording approved by the user (2026-12-20), including "not directed at children under 13"; Play target audience must match
