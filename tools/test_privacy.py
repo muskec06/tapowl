@@ -36,6 +36,8 @@ class PrivacyTest(unittest.TestCase):
         self.assertEqual(set(pages), {"en", "tr"})
         self.assertIn("Patchwork — Privacy policy", pages["en"])
         self.assertIn("Yamalı Yorgan — Gizlilik politikası", pages["tr"])
+        self.assertIn("asks whether you are under 18", pages["en"])  # D-067
+        self.assertIn("18 yaşından küçük olup olmadığınızı", pages["tr"])
         for page in pages.values():
             self.assertIn(f"mailto:{pub['email']}", page)
             self.assertIn("AdMob", page)

@@ -41,7 +41,7 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 | [07-privacy](steps/phase-7/07-privacy.md) | done | cc53737 |
 | [08a-store-kit](steps/phase-7/08a-store-kit.md) | done | 5f7ff64 |
 | [08a2-pre-release-fixes](steps/phase-7/08a2-pre-release-fixes.md) | done | ea9e655 |
-| [08a3-age-question](steps/phase-7/08a3-age-question.md) | done (policy sentence waits for the user) | a2fff63 |
+| [08a3-age-question](steps/phase-7/08a3-age-question.md) | done | a2fff63 |
 | [08b-closed-test](steps/phase-7/08b-closed-test.md) | pending (user's Play account) | |
 | [09-phase-8-plan](steps/phase-7/09-phase-8-plan.md) | pending | |
 
@@ -49,10 +49,10 @@ games meanwhile. Carried over: phase-4/06-external-providers waits on the user.
 
 ### 08a3-age-question — done (a2fff63)
 - Has: kit 0.13.0: flow/screens/age.tscn, Consent.needs_age/set_age/is_under_age, provider `asks_age`, admob_provider.request_configuration (PG for all, under-age tag); android_smoke plays as adult, then starts as under 18
-- Next step uses: console.md (audience 13+); store build only after the privacy sentence is published
+- Next step uses: console.md (audience 13+); the privacy page explains the age answer (user approved the wording)
 - Run: `python3 -m unittest discover -s tools -p test_kit.py`
 - Decision: D-066, D-067; feel reviews renewed (13/13 x3, spice-bazaar 12/13)
-- Open/issue: UMP answers "obtained" without a form for an under-18 EEA player (emulator, test IDs); the policy sentence about the age answer waits for the user's approval (tools/privacy.py "ads"); answer cannot be changed in settings
+- Open/issue: UMP answers "obtained" without a form for an under-18 EEA player (emulator, test IDs); check in 08b whether the under-18 flag sent to Google belongs in the data safety form; answer cannot be changed in settings
 
 ### 08a2-pre-release-fixes — done (ea9e655)
 - Has: kit 0.12.0: Ads.preload_ads, provider is_ready/prepare/show_failed (AdMob, FakeAds), Consent.is_gathering, Iap.load_prices + prices_changed, flow/screens/licenses.tscn, legal/notices.json; ci.yml games base = last passed ci push

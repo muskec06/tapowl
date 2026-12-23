@@ -88,7 +88,7 @@ Yamalı Yorgan ücretsizdir. İstediğin an yeniden başla, her karede üç haml
 
 | SDK | Data types | Shared | Purposes | Optional |
 | --- | --- | --- | --- | --- |
-| Google Mobile Ads SDK with UMP (AdMob) | Location: approximate location (from IP address); Device or other IDs: advertising ID, app set ID; App activity: app interactions (ad views and taps); App info and performance: diagnostics, crash logs | yes, with Google (ad serving and measurement) | Advertising or marketing, Analytics, Fraud prevention, security, and compliance | no (ads are part of the free game; personalization follows the consent form) |
+| Google Mobile Ads SDK with UMP (AdMob) | Location: approximate location (from IP address); Device or other IDs: advertising ID, app set ID; App activity: app interactions (ad views and taps); App info and performance: diagnostics, crash logs | yes, with Google (ad serving and measurement) | Advertising or marketing, Analytics, Fraud prevention, security, and compliance | no (ads are part of the free game; personalization follows the consent form and is off for players under 18) |
 | Google Play Billing Library | Financial info: purchase history (handled by Google Play) | no (Google Play processes the payment; the game keeps only the result on the device) | App functionality | yes (only when the player buys Remove ads) |
 
 Check the AdMob row against Google's current Mobile Ads SDK data disclosure.

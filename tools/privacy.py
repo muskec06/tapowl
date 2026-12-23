@@ -37,7 +37,8 @@ DATA_SAFETY = {
                       "App info and performance: diagnostics, crash logs"],
         "shared": "yes, with Google (ad serving and measurement)",
         "purposes": ["Advertising or marketing", "Analytics", "Fraud prevention, security, and compliance"],
-        "optional": "no (ads are part of the free game; personalization follows the consent form)",
+        "optional": "no (ads are part of the free game; personalization follows the consent "
+                    "form and is off for players under 18)",
         "encrypted": "yes",
     },
     "billing": {
@@ -63,7 +64,11 @@ TEXT = {
         "ads": "The Android version shows ads from Google AdMob: optional videos you choose to "
                "watch, and short ads between levels. To serve and measure ads, Google may "
                "collect your device's advertising ID, your IP address (approximate location) "
-               "and how you interact with ads. In the EEA, the UK and Switzerland the game asks "
+               "and how you interact with ads. On the first start the game asks whether you are "
+               "under 18. Your answer is stored on your device. If you are under 18, we tell "
+               "Google so with each ad request; Google then shows you no personalized ads and "
+               "your advertising ID is not sent. In that case the consent form is not shown "
+               "either. In the EEA, the UK and Switzerland the game asks "
                "for your consent through Google's consent form before any ad is requested; "
                "you can change your choice at any time under Settings → Privacy options. You "
                "can reset or delete your advertising ID in your device settings. See "
@@ -101,7 +106,11 @@ TEXT = {
         "ads": "Android sürümü Google AdMob reklamları gösterir: izlemeyi sizin seçtiğiniz "
                "isteğe bağlı videolar ve bölümler arasında kısa reklamlar. Reklamları sunmak ve "
                "ölçmek için Google, cihazınızın reklam kimliğini, IP adresinizi (yaklaşık konum) "
-               "ve reklamlarla etkileşiminizi toplayabilir. AEA, Birleşik Krallık ve İsviçre'de "
+               "ve reklamlarla etkileşiminizi toplayabilir. Oyun, ilk açılışta 18 yaşından küçük "
+               "olup olmadığınızı sorar. Yanıtınız cihazınızda saklanır. 18 yaşından küçükseniz "
+               "bunu Google'a reklam isteğiyle bildiririz; Google size kişiselleştirilmiş reklam "
+               "göstermez ve reklam kimliğiniz gönderilmez. Bu durumda onay formu da "
+               "gösterilmez. AEA, Birleşik Krallık ve İsviçre'de "
                "oyun, herhangi bir reklam istemeden önce Google'ın onay formuyla izninizi ister; "
                "seçiminizi istediğiniz zaman Ayarlar → Gizlilik seçenekleri bölümünden "
                "değiştirebilirsiniz. Reklam kimliğinizi cihaz ayarlarından sıfırlayabilir veya "
