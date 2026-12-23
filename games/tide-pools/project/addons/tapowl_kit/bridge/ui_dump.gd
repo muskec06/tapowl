@@ -5,7 +5,7 @@
 # Flow.dry_run, presses each enabled button of a fresh copy of the screen and prints
 # `LINKS {"screen":..,"targets":[..]}` with the navigation each press asked for.
 # Usage: godot --headless --path project --script res://addons/tapowl_kit/bridge/ui_dump.gd \
-#        -- [--screens menu,level,result,settings]
+#        -- [--screens menu,level,result,settings,age]
 extends SceneTree
 
 const PHONE := Vector2(390, 844)
@@ -22,7 +22,7 @@ func _run() -> void:
 	var flow: Node = root.get_node("Flow")
 	var ui: Node = root.get_node("UI")
 	var i18n: Node = root.get_node("I18n")
-	var screens := ["menu", "level", "result", "settings"]
+	var screens := ["menu", "level", "result", "settings", "age"]
 	var args := OS.get_cmdline_user_args()
 	var at := args.find("--screens")
 	if at >= 0 and at + 1 < args.size():

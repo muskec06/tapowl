@@ -93,6 +93,8 @@ class FakeConsent:
 	## answer: the status the form leaves ("obtained", or "required" when dismissed).
 	extends RefCounted
 	var name := "fake"
+	var asks_age := false
+	var under_age := false  # of the last update()
 	var geography := "not_eea"
 	var answer := "obtained"
 	var fail_update := false
@@ -109,7 +111,8 @@ class FakeConsent:
 	func privacy_options_required() -> bool:
 		return geography == "eea"
 
-	func update(tree: SceneTree) -> Dictionary:
+	func update(tree: SceneTree, for_under_age := false) -> Dictionary:
+		under_age = for_under_age
 		await tree.process_frame
 		if fail_update:
 			return {"ok": false, "error": "fake update error"}

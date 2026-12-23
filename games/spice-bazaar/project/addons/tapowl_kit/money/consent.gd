@@ -4,6 +4,9 @@
 # consent form when it is required, then Ads may request ads only if can_request_ads().
 # Providers: UMP through the AdMob plugin's Android singletons when present (store
 # candidates, D-054), else the scripted fake (web demos, tests, other games).
+# With a real provider (asks_age) the player first says once whether they are 18 or older
+# (screen "age", D-067); until then nothing is gathered and no ad is requested. Players
+# under 18 get no consent form and only ads for under-age users.
 # The last known state is saved, so a failed update falls back to it.
 extends Node
 
@@ -11,6 +14,7 @@ signal changed(state: String)
 
 const Fakes := preload("res://addons/tapowl_kit/money/fake_providers.gd")
 const Ump := preload("res://addons/tapowl_kit/money/ump_provider.gd")
+const AGES := ["under_18", "adult"]
 const STATES := ["unknown", "not_required", "required", "obtained"]
 
 var provider: Object = null
@@ -31,17 +35,19 @@ func _ready() -> void:
 
 ## Runs the consent flow once per session; returns can_request_ads().
 func gather() -> bool:
+	if needs_age():
+		return false
 	if gathered:
 		return can_request_ads()
 	if _gathering:
 		await changed
 		return can_request_ads()
 	_gathering = true
-	var result: Dictionary = await provider.update(get_tree())
+	var result: Dictionary = await provider.update(get_tree(), is_under_age())
 	if result.get("ok", false):
 		last_error = ""
 		var now: String = result.status
-		if now == "required":
+		if now == "required" and not is_under_age():
 			var form: Dictionary = await provider.show_form(get_tree())
 			now = form.status if form.get("ok", false) else provider.status()
 			if not form.get("ok", false):
@@ -58,6 +64,32 @@ func gather() -> bool:
 			"" if last_error == "" else " (error: %s)" % last_error])
 	changed.emit(state)
 	return can_request_ads()
+
+
+## True until the player has answered the age question of a real provider.
+func needs_age() -> bool:
+	return provider.asks_age and age() == ""
+
+
+## "under_18", "adult" or "" (not answered). Stored only on the device.
+func age() -> String:
+	var save := get_node_or_null("/root/Save")
+	var value := str(save.data.get("age_group", "")) if save != null else ""
+	return value if value in AGES else ""
+
+
+## Everyone who has not said "18 or older" counts as under age.
+func is_under_age() -> bool:
+	return provider.asks_age and age() != "adult"
+
+
+## Saves the answer of the age screen; call gather() next.
+func set_age(value: String) -> void:
+	var save := get_node_or_null("/root/Save")
+	if save == null or value not in AGES:
+		return
+	save.data["age_group"] = value
+	reset()
 
 
 ## True while the consent flow of this session is still running.

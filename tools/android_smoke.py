@@ -7,7 +7,9 @@ Installs the APK, starts it, waits for the Godot banner in logcat, then plays th
 tests/web_plan.gd taps (made for the emulator screen in dp) with `adb shell input tap`
 and expects the game's "TAPOWL won level 1" line (D-032); then presses the Android back
 button twice: the result screen must go to the menu, the menu must quit (kit Flow.go_back).
-Fails on a crash, an ANR or a Godot error line. Screenshots (adb screencap) and logcat go to DIR (default
+A build that asks the age question (kit screen "age", D-067) is played as an adult; then its
+data is cleared and it starts once more as a player under 18, which must end the consent
+flow without a form. Fails on a crash, an ANR or a Godot error line. Screenshots (adb screencap) and logcat go to DIR (default
 games/<id>/build/logs/android_smoke). Runs only where an emulator exists: GitHub Actions
 (D-005).
 """
@@ -31,6 +33,8 @@ BACK_WAIT = 4.0
 START_TIMEOUT = 90  # seconds until the Godot banner
 SETTLE = 15.0  # seconds after the banner before the first tap (splash, boot, menu; slow emulator)
 IDLE = 30  # seconds to let a freshly booted emulator settle (input devices, app installs)
+AGE_WAIT = 6.0  # seconds after the age answer (menu fade, consent update)
+CONSENT_TIMEOUT = 40  # seconds until UMP answered
 LAUNCHES = 3  # a fresh emulator can relaunch the activity once; Godot then quits itself
 # Errors the emulator's software GPU (SwiftShader, few uniforms) causes in Godot's 3D scene
 # shader; 2D canvas rendering is not affected. Matched against the error's "at:" line.
@@ -98,6 +102,15 @@ def consent_line(log):
     return found[-1] if found else ""
 
 
+def age_buttons(log):
+    """{"under_18": (x, y), "adult": (x, y)} in pixels from the kit's age screen, or {}."""
+    found = re.findall(r"TAPOWL age under_18=(\d+),(\d+) adult=(\d+),(\d+)", log)
+    if not found:
+        return {}
+    v = [int(n) for n in found[-1]]
+    return {"under_18": (v[0], v[1]), "adult": (v[2], v[3])}
+
+
 def godot_errors(log):
     """Godot error/warning lines from logcat, minus the known emulator-only ones."""
     lines = [l for l in log.splitlines() if re.search(r"/godot\s*\(", l)]
@@ -130,6 +143,55 @@ def _logcat():
     return adb("logcat", "-d", "-v", "brief").decode(errors="replace")
 
 
+def _launch(package):
+    for _ in range(LAUNCHES):
+        adb("shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1")
+        deadline = time.time() + START_TIMEOUT
+        while BANNER not in _logcat() and time.time() < deadline:
+            time.sleep(2)
+        time.sleep(SETTLE)
+        if _alive(package):
+            break
+
+
+def _answer_age(answer, shot):
+    """Tap the answer when the age screen is shown; False when the build does not ask."""
+    buttons = age_buttons(_logcat())
+    if not buttons:
+        return False
+    shot(f"age-{answer}")
+    adb("shell", "input", "tap", *(str(v) for v in buttons[answer]))
+    time.sleep(AGE_WAIT)
+    return True
+
+
+def _under_age_run(package, out, shot):
+    """Fresh start as a player under 18; returns (problems, consent text)."""
+    adb("shell", "pm", "clear", package)
+    adb("logcat", "-c")
+    _launch(package)
+    asked = _answer_age("under_18", shot)
+    deadline = time.time() + CONSENT_TIMEOUT
+    while asked and not consent_line(_logcat()) and time.time() < deadline:
+        time.sleep(2)
+    time.sleep(AGE_WAIT)  # an allowed ad starts loading
+    shot("under-18")
+    alive = _alive(package)
+    log = _logcat()
+    (Path(out) / "logcat-under-18.txt").write_text(log)
+    adb("shell", "am", "force-stop", package, check=False)
+    found = problems(log, package, expect_win=False)
+    if not alive:
+        found.append("app is not running")
+    if not asked:
+        found.append("no age question after clearing the data")
+    consent = consent_line(log)
+    if not consent:
+        found.append("no consent result")
+    ads = "ads started" if "tapowl-ads: admob started" in log else "no ads"
+    return [f"under 18: {p}" for p in found], f"{consent}, {ads}"
+
+
 def run(game_id, apk, out=None, play=True, root=ROOT):
     """Install, start and play one game; return {"problems", "shots", "log"}."""
     out = Path(out or Path(root) / "games" / game_id / "build" / "logs" / "android_smoke")
@@ -151,14 +213,7 @@ def run(game_id, apk, out=None, play=True, root=ROOT):
         check=False)
     adb("shell", "settings", "put", "global", "hide_error_dialogs", "1", check=False)
     time.sleep(IDLE)
-    for _ in range(LAUNCHES):
-        adb("shell", "monkey", "-p", package, "-c", "android.intent.category.LAUNCHER", "1")
-        deadline = time.time() + START_TIMEOUT
-        while BANNER not in _logcat() and time.time() < deadline:
-            time.sleep(2)
-        time.sleep(SETTLE)
-        if _alive(package):
-            break
+    _launch(package)
     shots = []
 
     def shot(name):
@@ -166,6 +221,7 @@ def run(game_id, apk, out=None, play=True, root=ROOT):
         path.write_bytes(adb("exec-out", "screencap", "-p"))
         shots.append(str(path))
 
+    asks_age = _answer_age("adult", shot)
     if plan:
         for step in plan["steps"]:
             if "tap" in step:
@@ -194,7 +250,12 @@ def run(game_id, apk, out=None, play=True, root=ROOT):
         found.append("app is not running at the end of the run")
     if plan:
         found += back_problems(log, quit_ok)
-    return {"problems": found, "consent": consent_line(log),
+    consent = consent_line(log)
+    if asks_age:
+        more, under = _under_age_run(package, out, shot)
+        found += more
+        consent += f"; under 18: {under}"
+    return {"problems": found, "consent": consent,
             "shots": shots, "screen": [w, h, density]}
 
 

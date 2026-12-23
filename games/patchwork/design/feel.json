@@ -1,60 +1,60 @@
 {
   "schema": 1,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "reviewer": "independent agent: checklist, screenshots and events.md only",
-  "project_sha256": "cf8c5f20ba9770aa4e38dc7288b52d60eb078518bd127bfbd7354a717f3da67f",
+  "project_sha256": "cdd3ed81234dc6a8ce3114becb0b2c9332d1c4aea8c2ec7e690c6b14aaa3bf4d",
   "items": {
     "press_feedback": {
       "ok": true,
-      "note": "The 10 kit buttons give haptic, tap sound and a scale tween; piece and cell taps play tap or pop with haptics."
+      "note": "All 10 UI.button controls use TapButton (haptic, tap sound, scale tween), and level.gd plays tap plus haptic for piece and cell input."
     },
     "move_motion": {
       "ok": true,
-      "note": "Feel.pop runs on board cells (level.gd:399), and squash and bounce calls animate pieces, cells and the board."
+      "note": "level.gd squashes the piece or board and bounces the affected cells (lines 410-456)."
     },
     "completion_burst": {
       "ok": true,
-      "note": "Feel.particles burst fires at the board center (level.gd:401), right after the cell pop; its exact trigger is not visible in the call list."
+      "note": "level.gd:399-401 pops cells and fires a burst at the board centre."
     },
     "win_celebration": {
       "ok": true,
-      "note": "Confetti, heavy haptic and success sound, then a clear 'Square sewn!' screen with three popping stars."
+      "note": "Confetti, heavy haptic and success sound lead to a clear 'Square sewn!' screen with three popping stars."
     },
     "fail_feedback": {
       "ok": true,
-      "note": "The tray or the cell shakes with a tap sound and medium haptic (level.gd:349-357)."
+      "note": "Wrong actions shake the tray or cell with a sound and medium haptic (level.gd:349-357), though the sound is the ordinary tap."
     },
     "sound_events": {
       "ok": true,
-      "note": "Separate tap, pop, success and fail sounds are played."
+      "note": "Audio.play is called with tap, pop, success and fail in level.gd."
     },
     "haptics": {
       "ok": true,
-      "note": "Light, medium and heavy haptics cover taps, moves, wrong actions, win and fail."
+      "note": "Light haptics on taps, medium on wrong actions and heavy on win and fail."
     },
     "reduce_motion": {
       "ok": true,
-      "note": "All listed shakes and bounces are Feel calls; the only direct tween is the kit button's press scale, which is neither."
+      "note": "Every listed shake, bounce, squash and pop is a kit Feel call; only the TapButton press scale is a direct tween, and the reduce-motion handling itself is not visible in this evidence."
     },
     "glanceable": {
       "ok": true,
-      "note": "Filled and empty cells, remaining pieces and the selected piece read clearly, though tray pieces are small."
+      "note": "Filled and empty cells and remaining pieces read clearly at 390x844, though tray pieces are small."
     },
     "shape_coding": {
       "ok": true,
-      "note": "Pieces differ by outline (1x2 vs 2x2) and by fabric pattern (dots vs diagonal lines) as well as color."
+      "note": "Pieces differ by outline (1x2 vs 2x2) and by pattern (dots vs diagonal stripes) as well as color; only two kinds are shown."
     },
     "palette": {
       "ok": true,
-      "note": "Menu, level and result share the linen background, brick-red buttons, brown accents and one font."
+      "note": "Menu, level and result share the linen background, brick-red buttons, brown text and typeface."
     },
     "clear_next": {
       "ok": true,
-      "note": "Play and Next come first on menu and result, and the level has an arrow with an instruction, though primary and secondary buttons look alike."
+      "note": "Play leads the menu, an arrow and instruction guide the level, and Next leads the result, though secondary buttons have equal visual weight."
     },
     "idle_life": {
       "ok": true,
-      "note": "The tutorial pointer drifts and a piece breathes in the level; no idle motion is listed for the menu or result screens."
+      "note": "The tutorial pointer drifts and a piece breathes in the level, but no idle motion is listed for the menu or result screens."
     }
   }
 }

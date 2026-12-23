@@ -2,7 +2,7 @@
 # Headless i18n layout check: builds each screen in every locale on a 390x844 phone
 # (viewport width x matching height) and reports text that does not fit.
 # Usage: godot --headless --path project --script res://addons/tapowl_kit/bridge/i18n_measure.gd \
-#        -- --screens menu,level,result,settings
+#        -- --screens menu,level,result,settings,age
 # Prints `OVERFLOW <locale> <screen> <node> <reason>` lines and one
 # `I18N MEASURE {"checked":..,"overflows":..,"locales":[..]}` line.
 extends SceneTree
@@ -21,7 +21,7 @@ func _run() -> void:
 	var flow: Node = root.get_node("Flow")
 	var ui: Node = root.get_node("UI")
 	var i18n: Node = root.get_node("I18n")
-	var screens := ["menu", "level", "result", "settings"]
+	var screens := ["menu", "level", "result", "settings", "age"]
 	var args := OS.get_cmdline_user_args()
 	var at := args.find("--screens")
 	if at >= 0 and at + 1 < args.size():

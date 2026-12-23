@@ -107,3 +107,15 @@ msgstr "Vazgeç"
 
 msgid "KIT_LICENSES"
 msgstr "Lisanslar"
+
+msgid "KIT_AGE_TITLE"
+msgstr "Kaç yaşındasın?"
+
+msgid "KIT_AGE_NOTE"
+msgstr "Uygun reklamları seçmek için bir kez soruyoruz."
+
+msgid "KIT_AGE_UNDER_18"
+msgstr "18 yaşından küçük"
+
+msgid "KIT_AGE_ADULT"
+msgstr "18 yaş ve üstü"

@@ -65,7 +65,11 @@ class MockBilling:
 class MockCore:
 	extends Object
 	signal on_initialization_complete(status: Dictionary)
+	var log: Array = []
+	func set_request_configuration(config: Dictionary, devices: Array) -> void:
+		log.append(["config", config, devices])
 	func initialize() -> void:
+		log.append(["initialize"])
 		on_initialization_complete.emit.call_deferred({})
 
 
@@ -172,8 +176,31 @@ func _run() -> void:
 	consent.provider = fake
 	consent.reset()
 	check(not await consent.gather() and consent.last_error == "fake form error", "form error refuses")
+	# Real providers ask the age first; under 18 never sees a form.
+	fake = Fakes.FakeConsent.new()
+	fake.asks_age = true
+	fake.geography = "eea"
+	consent.provider = fake
+	save.data.erase("age_group")
+	consent.reset()
+	check(consent.needs_age() and consent.is_under_age() and not await consent.gather()
+			and not consent.gathered, "nothing is gathered before the age answer")
+	consent.set_age("nonsense")
+	check(consent.needs_age(), "unknown age values are refused")
+	consent.set_age("under_18")
+	check(not consent.needs_age() and not await consent.gather() and fake.under_age
+			and fake.forms_shown == 0, "under 18: tagged, no form, no ads while UMP says required")
+	check(Admob.request_configuration(true).tag_for_under_age_of_consent == 1
+			and Admob.request_configuration(true).max_ad_content_rating == "PG", "under-age requests")
+	consent.set_age("adult")
+	check(await consent.gather() and not fake.under_age and fake.forms_shown == 1
+			and save.data.age_group == "adult", "adults get the normal form")
+	check(Admob.request_configuration(false).tag_for_under_age_of_consent == 0
+			and Admob.request_configuration(false).max_ad_content_rating == "PG", "adult requests")
+	save.data.erase("age_group")
 	consent.provider = Fakes.FakeConsent.new()
 	consent.reset()
+	check(not consent.needs_age(), "fake builds do not ask the age")
 
 	analytics.level_start(3)
 	analytics.level_end(3, true, 7)
@@ -274,7 +301,11 @@ func _admob_provider() -> void:
 	p._core = core
 	p._plugins = {"rewarded": rewarded, "interstitial": inter}
 	p.units = Admob.TEST_UNITS.duplicate()
+	root.get_node("Consent").provider.asks_age = true  # no answer: under age
 	check(await p.show("rewarded", "hint", self), "admob rewarded earns the reward")
+	root.get_node("Consent").provider.asks_age = false
+	check(core.log == [["config", Admob.request_configuration(true), []], ["initialize"]],
+			"the age treatment is set before the SDK starts")
 	check(rewarded.log[0] == ["load", Admob.TEST_UNITS.rewarded, Admob.REQUEST_AGENT]
 			and rewarded.log.has(["destroy", 1]), "admob loads the test unit and frees the ad")
 	for i in 5:

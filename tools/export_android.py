@@ -133,6 +133,8 @@ def uses_plugins(data):
 
 # UMP debug geography for emulator builds (the CI smoke runs "outside the EEA").
 DEBUG_GEOGRAPHY = "not_eea"
+# Players under 18 are tested as EEA users: UMP must answer without a consent form.
+DEBUG_GEOGRAPHY_UNDER_AGE = "eea"
 # Google's public AdMob test IDs (Android); every build but a store build uses them.
 TEST_PUBLISHER = "ca-app-pub-3940256099942544"
 TEST_ADS = {"app_id": "ca-app-pub-3940256099942544~3347511713",
@@ -205,6 +207,7 @@ def candidate_settings(game_id, abis, store=False):
               "tapowl/ads/rewarded_unit": ids["rewarded"]}
     if list(abis) == ["x86_64"]:
         values["tapowl/consent/debug_geography"] = DEBUG_GEOGRAPHY
+        values["tapowl/consent/debug_geography_under_age"] = DEBUG_GEOGRAPHY_UNDER_AGE
     return values
 
 

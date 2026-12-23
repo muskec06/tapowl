@@ -14,7 +14,10 @@ const STATUS := {0: "unknown", 1: "not_required", 2: "required", 3: "obtained"}
 const GEOGRAPHY := {"": 0, "eea": 1, "not_eea": 2}
 const DEBUG_SETTING := "tapowl/consent/debug_geography"
 
+const DEBUG_UNDER_AGE := "tapowl/consent/debug_geography_under_age"
+
 var name := "ump"
+var asks_age := true
 var _info: Object
 var _ump: Object
 
@@ -36,8 +39,9 @@ func privacy_options_required() -> bool:
 	return int(_info.get_privacy_options_requirement_status()) == 2
 
 
-func update(tree: SceneTree) -> Dictionary:
-	var geo := str(ProjectSettings.get_setting(DEBUG_SETTING, ""))
+## under_age: UMP must not ask for consent (Google's tag for under age of consent).
+func update(tree: SceneTree, under_age := false) -> Dictionary:
+	var geo := str(ProjectSettings.get_setting(DEBUG_UNDER_AGE if under_age else DEBUG_SETTING, ""))
 	var debug = null
 	if GEOGRAPHY.get(geo, 0) != 0:
 		debug = {"debug_geography": GEOGRAPHY[geo], "test_device_hashed_ids": {}}
@@ -48,7 +52,7 @@ func update(tree: SceneTree) -> Dictionary:
 		box.done = true
 	Signal(_info, "on_consent_info_updated_success").connect(ok_cb, CONNECT_ONE_SHOT)
 	Signal(_info, "on_consent_info_updated_failure").connect(fail_cb, CONNECT_ONE_SHOT)
-	_info.update({"tag_for_under_age_of_consent": false, "consent_debug_settings": debug})
+	_info.update({"tag_for_under_age_of_consent": under_age, "consent_debug_settings": debug})
 	await _wait(tree, box)
 	_disconnect(Signal(_info, "on_consent_info_updated_success"), ok_cb)
 	_disconnect(Signal(_info, "on_consent_info_updated_failure"), fail_cb)

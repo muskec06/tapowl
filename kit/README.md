@@ -47,7 +47,8 @@ inside a scaffolded game (tools/test_kit.py).
   `Flow.reload()`; `next_locale()`, `plural(key, n)` (key_ONE/key_OTHER with `{n}`), `number(n)`.
 - `flow/screens/settings.tscn`: default settings screen (sound, music, vibration, motion,
   language, licenses, back); `licenses.tscn`: third-party notices (`legal/notices.json`
-  plus the engine's own list); Flow uses kit screens when `res://scenes/<name>.tscn` is missing.
+  plus the engine's own list); `age.tscn`: the one-time age question of builds with real
+  ads (D-067); Flow uses kit screens when `res://scenes/<name>.tscn` is missing.
 - `bridge/i18n_measure.gd`: builds each screen per locale at 390x844 and prints OVERFLOW
   lines (used by the i18n gate).
 - `money/` (D-008, fake providers until Phase 7; each autoload has a swappable `provider`):
@@ -70,7 +71,8 @@ inside a scaffolded game (tools/test_kit.py).
     acknowledges purchases, restores at start) on store candidates, else `FakeIap`
     (scripted `queue`, `store_owned`). Settings offer "Remove ads" and "Restore
     purchases" when a store is available (not in web demos). `Analytics`: `event()`, `level_start()`, `level_end()`.
-    `Consent`: `await gather()` once per session (boot starts it; UMP form when
+    `Consent`: `needs_age()`, `set_age("under_18"|"adult")`, `is_under_age()` (real provider
+    only; under 18: no consent form, under-age ad requests); `await gather()` once per session (boot starts it; UMP form when
     required), `can_request_ads()`, `privacy_options_required()` (settings shows "Privacy
     options"), `await open_privacy_options()`, `state`. Ads refuses every request until
     consent allows it. Provider: UMP (`money/ump_provider.gd`) when the AdMob plugin's

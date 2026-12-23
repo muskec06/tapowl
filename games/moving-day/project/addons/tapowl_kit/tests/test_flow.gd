@@ -63,6 +63,29 @@ func _run() -> void:
 		while flow.busy or flow.current != "menu":
 			await process_frame
 		check(current_scene.name == "Menu", "back button returns to menu")
+	# Boot of a build with real ads: the age question comes first, once.
+	var gate: Node = root.get_node("Consent")
+	gate.provider.asks_age = true
+	root.get_node("Save").data.erase("age_group")
+	gate.reset()
+	flow.current = ""
+	change_scene_to_file("res://addons/tapowl_kit/flow/boot.tscn")
+	while flow.busy or flow.current != "age":
+		await process_frame
+	check(not gate.gathered and flow.back_action() == "quit", "age question before consent and menu")
+	current_scene.find_child("Adult", true, false).pressed.emit()
+	while flow.busy or flow.current != "menu":
+		await process_frame
+	check(gate.age() == "adult" and gate.gathered and flow.history == ["menu"],
+			"the answer starts consent and opens the menu")
+	flow.current = ""
+	change_scene_to_file("res://addons/tapowl_kit/flow/boot.tscn")
+	while flow.busy or flow.current == "":
+		await process_frame
+	check(flow.current == "menu", "the age is asked only once")
+	gate.provider.asks_age = false
+	root.get_node("Save").data.erase("age_group")
+	root.get_node("Save").save_data()
 	flow.dry_run = true
 	check(not await flow.goto("level", {"level": 4}) and not await flow.back(), "dry run moves")
 	check(flow.current == "menu" and flow.requests == [{"screen": "level", "params": {"level": 4}},

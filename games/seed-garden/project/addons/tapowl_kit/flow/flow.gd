@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Flow (autoload): screen changes with a fade, history for back, pause overlay, and the
-# Android back button (menu: quit; paused: resume; level/result: menu; others: back).
+# Android back button (menu, age: quit; paused: resume; level/result: menu; others: back).
 # Screens are scenes the template provides at res://scenes/<name>.tscn:
 # menu, level, result (required) and pause (optional). The kit supplies defaults in
 # res://addons/tapowl_kit/flow/screens/ (settings) when the template has none.
@@ -45,7 +45,7 @@ func back_action() -> String:
 		return ""
 	if is_paused():
 		return "resume"
-	if current == "" or current == "menu":
+	if current == "" or current == "menu" or current == "age":
 		return "quit"
 	if current == "level" or current == "result" or history.size() < 2:
 		return "menu"

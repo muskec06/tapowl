@@ -1,60 +1,60 @@
 {
   "schema": 1,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "reviewer": "independent agent: checklist, screenshots and events.md only",
-  "project_sha256": "428602db9351efd18f503e2732fc5656493a1b88788f9aa046415659d4415182",
+  "project_sha256": "781e1f06efda60214bcab5554adc7bb399c5b7f191b3e0602687f4407ee57658",
   "items": {
     "press_feedback": {
       "ok": true,
-      "note": "All 9 UI buttons are TapButtons with haptic, tap sound and scale tween; pool taps play tap plus a light haptic (level.gd:298-299)."
+      "note": "All 9 buttons use TapButton (haptic, tap sound, scale tween) and level.gd:298-299 plays a tap sound and light haptic in the level."
     },
     "move_motion": {
       "ok": true,
-      "note": "Moves pop the items and bounce the target pool (level.gd:319, 363), and level-mid.png shows the selected items lifted."
+      "note": "Feel.bounce on the move's destination tube (level.gd:363) and level-mid.png shows the selected stars lifted."
     },
     "completion_burst": {
       "ok": true,
-      "note": "A burst particle effect at a pool's center with a medium haptic is called at level.gd:323-324."
+      "note": "Feel.particles burst centred on a tube root with a medium haptic (level.gd:323-324)."
     },
     "win_celebration": {
       "ok": true,
-      "note": "Confetti, heavy haptic and success sound (level.gd:373-376) lead to a clear 'Pools sorted!' screen with popping stars."
+      "note": "Confetti, heavy haptic and success sound (level.gd:373-376), then a clear 'Pools sorted!' screen with popping stars."
     },
     "fail_feedback": {
       "ok": true,
-      "note": "A wrong action shakes the pool with a medium haptic (level.gd:309-310); no sound call is listed beside it, but the shake meets the item."
+      "note": "Feel.shake on the tapped tube with a medium haptic (level.gd:309-310); no sound call is listed beside it."
     },
     "sound_events": {
       "ok": true,
-      "note": "Separate calls exist for tap (298), pop on move (315), success (376) and fail (380) in level.gd."
+      "note": "Audio.play covers tap (298), pop (315) and tap (340) around moves, success (376) and fail (380); the move sound is inferred from call order."
     },
     "haptics": {
       "ok": true,
-      "note": "Light, medium and heavy haptics cover taps, wrong actions, completion, win and fail."
+      "note": "Light, medium and heavy haptics are called across taps, errors, bursts, win and fail."
     },
     "reduce_motion": {
       "ok": true,
-      "note": "All listed shakes, bounces, pops and drifts are Feel calls; only the kit TapButton press scale is a direct tween, which is not a shake or bounce."
+      "note": "Every listed shake, bounce, squash and screen shake is a kit Feel call; only the kit button's small press scale is a direct tween."
     },
     "glanceable": {
       "ok": true,
-      "note": "Five large, well-spaced pools with high-contrast items and a visible selected state read at once at 390x844."
+      "note": "Five separate tubes with large high-contrast tokens and a visibly highlighted selection read at once at 390x844."
     },
     "shape_coding": {
       "ok": true,
-      "note": "Coral items carry a shell, blue a spiral and green a star, so kinds differ without color."
+      "note": "Coral is a shell, blue a spiral and green a star, so kinds differ by icon as well as color."
     },
     "palette": {
       "ok": true,
-      "note": "All screens share dark teal, sand buttons, coral accents and one font, though menu and result are plain and lack the level's waves."
+      "note": "All screens share deep teal, sand buttons, coral accents and one font, though menu and result lack the level's wave scenery."
     },
     "clear_next": {
       "ok": true,
-      "note": "Play leads the menu, an arrow and instruction guide level 1, and Next leads the result; primary and secondary buttons are styled alike, so only order marks them."
+      "note": "Play leads the menu, an arrow and text guide the level, and Next leads the result, though primary and secondary buttons look the same."
     },
     "idle_life": {
       "ok": true,
-      "note": "Waves drift in the level and the tutorial pointer bobs (level.gd:106, 247); no idle motion is listed for menu or result."
+      "note": "Feel.drift moves the waves (level.gd:106) and the pointer (level.gd:247) in the level; menu and result show no idle motion."
     }
   }
 }

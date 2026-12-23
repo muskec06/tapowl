@@ -55,6 +55,11 @@ class SmokeTest(unittest.TestCase):
         self.assertEqual(smoke.consent_line(log), "not_required via ump")
         self.assertEqual(smoke.consent_line("nothing"), "")
 
+    def test_age_buttons(self):
+        log = "I/godot   ( 1): TAPOWL age under_18=540,1200 adult=540,1360\n"
+        self.assertEqual(smoke.age_buttons(log), {"under_18": (540, 1200), "adult": (540, 1360)})
+        self.assertEqual(smoke.age_buttons("nothing"), {})
+
     def test_back_problems(self):
         log = "I/godot ( 1): TAPOWL back menu\nI/godot ( 1): TAPOWL back quit\n"
         self.assertEqual(smoke.back_problems(log, True), [])

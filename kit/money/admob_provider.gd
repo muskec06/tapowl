@@ -119,6 +119,18 @@ func show(kind: String, placement: String, tree: SceneTree) -> bool:
 	return box.earned if kind == "rewarded" else true
 
 
+## Request configuration in the plugin's format (D-067): ads rated PG at most for everyone;
+## under-age treatment (no personalized ads, no advertising ID) for players under 18.
+static func request_configuration(under_age: bool) -> Dictionary:
+	return {"max_ad_content_rating": "PG", "tag_for_child_directed_treatment": -1,
+			"tag_for_under_age_of_consent": 1 if under_age else 0}
+
+
+func _under_age(tree: SceneTree) -> bool:
+	var consent := tree.root.get_node_or_null("Consent")
+	return consent == null or consent.is_under_age()
+
+
 func _start(tree: SceneTree) -> void:
 	while _starting:
 		await tree.process_frame
@@ -128,6 +140,8 @@ func _start(tree: SceneTree) -> void:
 	var box := {"done": false}
 	var done := func(_status: Dictionary): box.done = true
 	Signal(_core, "on_initialization_complete").connect(done, CONNECT_ONE_SHOT)
+	# Before initialize(), so that every request carries it.
+	_core.set_request_configuration(request_configuration(_under_age(tree)), [])
 	_core.initialize()
 	var start := Time.get_ticks_msec()
 	while not box.done and Time.get_ticks_msec() - start < TIMEOUT * 1000.0:

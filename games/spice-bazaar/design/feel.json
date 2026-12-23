@@ -1,60 +1,60 @@
 {
   "schema": 1,
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "reviewer": "independent agent: checklist, screenshots and events.md only",
-  "project_sha256": "d6b5d86f177ebc740dade0a34f49daeae75af8fcb1d4bf16e5e8fca5b2dff32d",
+  "project_sha256": "c39a95c8c5288c423c6d4e0b803e8309a1623c8a24baca02dfbbf31a1d8e2f99",
   "items": {
     "press_feedback": {
       "ok": true,
-      "note": "All 9 buttons use TapButton (light haptic, tap sound, scale tween) and shelf taps play tap plus a light haptic (level.gd:253-254)."
+      "note": "Kit buttons play a tap sound, light haptic and scale tween, and level.gd:253-254 gives a tap sound and haptic in the level."
     },
     "move_motion": {
       "ok": true,
-      "note": "Moves call Feel.pop on pots and Feel.bounce on the target shelf (level.gd:274, 318), and the selected pots appear lifted in level-mid."
+      "note": "level.gd calls Feel.pop on child items and Feel.bounce on the destination shelf, and the selected pots are lifted in level-mid.png."
     },
     "completion_burst": {
       "ok": true,
-      "note": "A particle burst at a shelf's centre with a medium haptic is called at level.gd:278-279, separate from the win confetti."
+      "note": "level.gd:278 fires burst particles at a shelf's center with a medium haptic."
     },
     "win_celebration": {
       "ok": true,
-      "note": "Confetti, heavy haptic and success sound (level.gd:328-331) lead to a clear 'Stall tidy!' result screen with popping stars."
+      "note": "Confetti, success sound and heavy haptic fire on a win, and result.png shows a clear 'Stall tidy!' with three stars that pop in."
     },
     "fail_feedback": {
       "ok": true,
-      "note": "A shelf shake with a medium haptic (level.gd:264-265) reads as the wrong-tap response, and failing adds a screen shake and fail sound."
+      "note": "level.gd:264-265 shakes the shelf with a medium haptic; no dedicated sound is listed for it, but the shake meets the item."
     },
     "sound_events": {
       "ok": true,
-      "note": "Tap, pop, success and fail sounds are all played in level.gd (253, 270, 331, 335)."
+      "note": "Audio.play is called with tap, pop (move), success (win) and fail."
     },
     "haptics": {
       "ok": true,
-      "note": "Light, medium and heavy haptics cover taps, wrong moves, completed shelves, win and fail."
+      "note": "Light haptics on taps, medium on shake and burst, heavy on the level-end events."
     },
     "reduce_motion": {
       "ok": true,
-      "note": "Every listed shake, bounce, squash and pop is a kit Feel call, and level.gd:208 checks Feel.reduce_motion() explicitly."
+      "note": "All listed shakes, bounces, pops and squashes are kit Feel calls and level.gd:208 checks Feel.reduce_motion(); the kit button's press scale is a direct tween whose handling is not visible here."
     },
     "glanceable": {
       "ok": true,
-      "note": "Five large, well-separated shelves with high-contrast pots and a gold highlight on the selected shelf read at once at 390x844."
+      "note": "Five large, well-spaced shelves with high-contrast pots and a gold selected shelf read at once at 390x844."
     },
     "shape_coding": {
       "ok": true,
-      "note": "Each pot colour carries its own icon: star anise on red, leaf on blue, chili on green."
+      "note": "Each color carries its own dark icon (star anise, leaf, chili), although the pot silhouette is the same."
     },
     "palette": {
       "ok": true,
-      "note": "Menu, level and result share the navy background, green buttons, yellow accents and the same font."
+      "note": "All screens share the navy background, green buttons, yellow accents and the same rounded font, though the menu is plain."
     },
     "clear_next": {
       "ok": true,
-      "note": "The menu leads with 'Open the bazaar', the level has an arrow and instruction, and the result leads with 'Next stall', though primary and secondary buttons share one style."
+      "note": "Menu leads with 'Open the bazaar', the level has an arrow and instruction, and the result leads with 'Next stall'; the hint text does not change between picking and placing."
     },
     "idle_life": {
       "ok": false,
-      "note": "Only the tutorial arrow shifts slightly between the level shots; no idle motion is evident on the menu, result or outside the tutorial."
+      "note": "Only the tutorial arrow appears to move (about 2 px between the level shots); no idle motion is evident on the menu, result screen or shelves."
     }
   }
 }

@@ -107,3 +107,15 @@ msgstr "Cancel"
 
 msgid "KIT_LICENSES"
 msgstr "Licenses"
+
+msgid "KIT_AGE_TITLE"
+msgstr "How old are you?"
+
+msgid "KIT_AGE_NOTE"
+msgstr "We ask once, to choose suitable ads."
+
+msgid "KIT_AGE_UNDER_18"
+msgstr "Under 18"
+
+msgid "KIT_AGE_ADULT"
+msgstr "18 or older"

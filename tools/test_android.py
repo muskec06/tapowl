@@ -52,6 +52,7 @@ class PresetTest(unittest.TestCase):
                 "patch-work", ["x86_64"]))
             text = pg.read_text()
             self.assertIn('consent/debug_geography="not_eea"', text)
+            self.assertIn('consent/debug_geography_under_age="eea"', text)
             self.assertIn('ads/rewarded_unit="ca-app-pub-3940256099942544/5224354917"', text)
             self.assertIn('[admob]\n\ngeneral/android/app_id="ca-app-pub-3940256099942544~', text)
             self.assertEqual(text.count("[tapowl]"), 1)
